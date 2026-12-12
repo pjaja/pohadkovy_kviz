@@ -767,7 +767,7 @@ function regionPicker(onChange) {
   const choose = (code) => {
     region = code;
     for (const r of REGIONS) for (const node of box.querySelectorAll(`[data-code="${r.code}"]`)) if (!node.matches("input")) node.classList.toggle("off", !lit(r));
-    if (code === "AS") showMap("AS"); else if (code === "EU" || code === "CZ") showMap("EU");
+    if (extraMaps.has(code)) showMap(code); else if (code === "EU" || code === "CZ") showMap("EU");
     for (const [key, radio] of radios) radio.checked = key === code;
     onChange();
   };
@@ -810,29 +810,35 @@ function regionPicker(onChange) {
     g.addEventListener("click", () => choose(region === area.code ? WORLD.code : area.code));
     return g;
   };
-  // Druhá mapa: Asie (ilustrace dodaná uživatelkou), jediný kroužek pro celý světadíl.
-  const asia = svgEl("svg", { viewBox: "0 0 1536 1024", class: "world", "aria-hidden": "true" });
-  asia.append(svgEl("image", { href: "obrazky/mapa-asie.jpg", width: 1536, height: 1024 }));
-  const asiaPins = svgEl("g", { class: "pins" });
-  asia.append(asiaPins);
+  // Další mapy: Asie a Afrika (ilustrace dodané uživatelkou), zatím jeden kroužek pro celý světadíl.
+  const extra = [["AS", "Asie", "obrazky/mapa-asie.jpg", 1536, 1024, [760, 430, "r"]], ["AF", "Afrika", "obrazky/mapa-afriky.jpg", 1312, 1199, [640, 360, "r"]]];
+  const extraMaps = new Map(), extraPins = new Map();
+  for (const [code, , img, w, h] of extra) {
+    const m = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, class: "world", "aria-hidden": "true" });
+    m.setAttribute("hidden", "");
+    const g = svgEl("g", { class: "pins" });
+    m.append(svgEl("image", { href: img, width: w, height: h }), g);
+    extraMaps.set(code, m); extraPins.set(code, g);
+  }
   const place = () => {
     pins.replaceChildren();
     for (const area of [...REGIONS].reverse()) if (spot[area.code]) pins.append(mkPin(area, spot[area.code]));
-    asiaPins.replaceChildren(mkPin(REGIONS.find((r) => r.code === "AS"), [760, 430, "r"]));
+    for (const [code, , , , , at] of extra) extraPins.get(code).replaceChildren(mkPin(REGIONS.find((r) => r.code === code), at));
   };
   const tabs = el("div", { class: "maptabs" });
   const showMap = (name) => {
-    svg.toggleAttribute("hidden", name !== "EU"); asia.toggleAttribute("hidden", name !== "AS");
+    svg.toggleAttribute("hidden", name !== "EU");
+    for (const [code, m] of extraMaps) m.toggleAttribute("hidden", name !== code);
     for (const t of tabs.children) t.setAttribute("aria-pressed", String(t.dataset.map === name));
   };
-  for (const [name, text] of [["EU", "Evropa"], ["AS", "Asie"]]) {
+  for (const [name, text] of [["EU", "Evropa"], ["AS", "Asie"], ["AF", "Afrika"]]) {
     const t = el("button", { type: "button", class: "maptab", onclick: () => showMap(name) }, text);
     t.dataset.map = name; tabs.append(t);
   }
-  showMap(region === "AS" ? "AS" : "EU");
+  showMap(extraMaps.has(region) ? region : "EU");
   const box = el("fieldset", { class: "regions" },
-    el("legend", {}, "Odkud pohádky pocházejí nebo kde se odehrávají? Přepínej mapu Evropy a Asie, vyber region kroužkem, nebo celý svět."),
-    tabs, svg, asia, el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
+    el("legend", {}, "Odkud pohádky pocházejí nebo kde se odehrávají? Přepínej mapy Evropy, Asie a Afriky, vyber region kroužkem, nebo celý svět."),
+    tabs, svg, ...extraMaps.values(), el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
   box.place = place;
   return box;
 }

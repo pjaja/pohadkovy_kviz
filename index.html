@@ -37,6 +37,11 @@
   .world .area.cz { fill: rgba(239, 167, 62, .18); stroke: var(--orange); stroke-width: 4; stroke-dasharray: 10 6; stroke-linejoin: round; }
   .world .area.cz:hover { fill: rgba(239, 167, 62, .42); }
   .world .area.cz.off { fill: rgba(23, 33, 59, .35); stroke: rgba(239, 167, 62, .6); }
+  .maptabs { clear: both; display: flex; gap: 8px; margin-bottom: 10px; }
+  .maptab { font: inherit; font-weight: 700; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--orange); background: transparent; color: var(--on-dark); cursor: pointer; }
+  .maptab[aria-pressed="true"] { background: var(--orange); color: var(--black); }
+  .world[hidden] { display: none; }
+  .world { cursor: default; }
   .world .pin { cursor: pointer; }
   .world .pin rect { fill: #f6ecd3; stroke: #6a4b26; stroke-width: 2; }
   .world .pin text { font: 700 24px Georgia, "Times New Roman", serif; fill: #3b2a14; }
@@ -761,7 +766,8 @@ function regionPicker(onChange) {
   const lit = (r) => region === WORLD.code || region === r.code || region === r.within;
   const choose = (code) => {
     region = code;
-    for (const r of REGIONS) for (const node of svg.querySelectorAll(`[data-code="${r.code}"]`)) node.classList.toggle("off", !lit(r));
+    for (const r of REGIONS) for (const node of box.querySelectorAll(`[data-code="${r.code}"]`)) if (!node.matches("input")) node.classList.toggle("off", !lit(r));
+    if (code === "AS") showMap("AS"); else if (code === "EU" || code === "CZ") showMap("EU");
     for (const [key, radio] of radios) radio.checked = key === code;
     onChange();
   };
@@ -786,32 +792,47 @@ function regionPicker(onChange) {
   // Štítky s počtem otázek (jako seznam zemí na mapě pohádek). Polohu štítků počítá place(), až je mapa v dokumentu.
   const shortName = { AS: "Asie", AF: "Afrika", EU: "Evropa", CZ: "Česko" };
   // Poloha štítku v mapě a strana, na které leží nápis (poslední číslo posouvá štítek svisle).
-  const spot = { EU: [...spots.EU, "l"], CZ: [...spots.CZ, "r", 40], AS: [...spots.AS, "l"] };
+  const spot = { EU: [...spots.EU, "l"], CZ: [...spots.CZ, "r", 40] };
   const pins = svgEl("g", { class: "pins" });
   const hint = svgEl("text", { class: "hint", x: width - 30, y: height - 30, "text-anchor": "end" });
   hint.textContent = "Další světadíly vyber v seznamu pod mapou ↓";
   svg.append(hint, pins);
+  const mkPin = (area, [cx, cy, side, dy = 0]) => {
+    const label = shortName[area.code];
+    const w = label.length * 13 + 34, left = side === "l";
+    // zlatý kroužek s počtem otázek jako na mapě pohádek, vedle něj název
+    const g = svgEl("g", { class: `pin${lit(area) ? "" : " off"}`, "data-code": area.code, transform: `translate(${cx} ${cy})` });
+    const text = svgEl("text", { x: left ? -32 : 32, y: 7 + dy, "text-anchor": left ? "end" : "start" }); text.textContent = label;
+    if (dy) g.append(svgEl("path", { d: `M0,0 L${left ? -16 : 16},${dy}`, stroke: "#6a4b26", "stroke-width": 3, fill: "none" }));
+    g.append(svgEl("rect", { x: left ? -w - 14 : 14, y: -17 + dy, width: w, height: 34, rx: 17 }), text, svgEl("circle", { r: 24 }));
+    const num = svgEl("text", { class: "num", y: 8, "text-anchor": "middle" }); num.textContent = count(area.code);
+    g.append(num);
+    g.addEventListener("click", () => choose(region === area.code ? WORLD.code : area.code));
+    return g;
+  };
+  // Druhá mapa: Asie (ilustrace dodaná uživatelkou), jediný kroužek pro celý světadíl.
+  const asia = svgEl("svg", { viewBox: "0 0 1536 1024", class: "world", "aria-hidden": "true" });
+  asia.append(svgEl("image", { href: "obrazky/mapa-asie.jpg", width: 1536, height: 1024 }));
+  const asiaPins = svgEl("g", { class: "pins" });
+  asia.append(asiaPins);
   const place = () => {
     pins.replaceChildren();
-    for (const area of [...REGIONS].reverse()) {
-      if (!spot[area.code]) continue;
-      const [cx, cy, side, dy = 0] = spot[area.code];
-      const label = shortName[area.code];
-      const w = label.length * 13 + 34, left = side === "l";
-      // zlatý kroužek s počtem otázek jako na mapě pohádek, vedle něj název
-      const g = svgEl("g", { class: `pin${lit(area) ? "" : " off"}`, "data-code": area.code, transform: `translate(${cx} ${cy})` });
-      const text = svgEl("text", { x: left ? -32 : 32, y: 7 + dy, "text-anchor": left ? "end" : "start" }); text.textContent = label;
-      if (dy) g.append(svgEl("path", { d: `M0,0 L${left ? -16 : 16},${dy}`, stroke: "#6a4b26", "stroke-width": 3, fill: "none" }));
-      g.append(svgEl("rect", { x: left ? -w - 14 : 14, y: -17 + dy, width: w, height: 34, rx: 17 }), text, svgEl("circle", { r: 24 }));
-      const num = svgEl("text", { class: "num", y: 8, "text-anchor": "middle" }); num.textContent = count(area.code);
-      g.append(num);
-      g.addEventListener("click", () => choose(region === area.code ? WORLD.code : area.code));
-      pins.append(g);
-    }
+    for (const area of [...REGIONS].reverse()) if (spot[area.code]) pins.append(mkPin(area, spot[area.code]));
+    asiaPins.replaceChildren(mkPin(REGIONS.find((r) => r.code === "AS"), [760, 430, "r"]));
   };
+  const tabs = el("div", { class: "maptabs" });
+  const showMap = (name) => {
+    svg.toggleAttribute("hidden", name !== "EU"); asia.toggleAttribute("hidden", name !== "AS");
+    for (const t of tabs.children) t.setAttribute("aria-pressed", String(t.dataset.map === name));
+  };
+  for (const [name, text] of [["EU", "Evropa"], ["AS", "Asie"]]) {
+    const t = el("button", { type: "button", class: "maptab", onclick: () => showMap(name) }, text);
+    t.dataset.map = name; tabs.append(t);
+  }
+  showMap(region === "AS" ? "AS" : "EU");
   const box = el("fieldset", { class: "regions" },
-    el("legend", {}, "Odkud pohádky pocházejí nebo kde se odehrávají? Vyber Evropu, Česko či jiný světadíl na mapě, nebo celý svět."),
-    svg, el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
+    el("legend", {}, "Odkud pohádky pocházejí nebo kde se odehrávají? Přepínej mapu Evropy a Asie, vyber region kroužkem, nebo celý svět."),
+    tabs, svg, asia, el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
   box.place = place;
   return box;
 }

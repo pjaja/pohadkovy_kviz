@@ -48,7 +48,11 @@
   .world .pin text.num { font-size: 24px; fill: #3b2a14; }
   .world .pin circle { fill: #e8b04a; stroke: #6a4b26; stroke-width: 3; }
   .world .pin:hover circle { fill: var(--orange); }
-  .world .pin.off { opacity: .6; }
+  .world .pin.off { opacity: .45; }
+  .world .pin.sel circle { fill: var(--orange); stroke: #fff6dc; stroke-width: 5; filter: drop-shadow(0 0 10px rgba(255, 214, 120, .95)); }
+  .world .pin.sel rect { fill: #fff6dc; stroke: var(--orange); stroke-width: 4; }
+  .world .dim { opacity: 0; transition: opacity .35s; pointer-events: none; }
+  .world .dim.on { opacity: 1; }
   .world .hint { font: italic 22px Georgia, serif; fill: #3b2a14; stroke: #f6ecd3; stroke-width: 6; paint-order: stroke; pointer-events: none; }
   @media (max-width: 640px) { .world .pin rect, .world .pin text:not(.num) { display: none; } .world .pin text.num { font-size: 30px; } .world .hint { display: none; } }
   .chips { clear: both; display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; }
@@ -938,7 +942,16 @@ function regionPicker(onChange) {
   // Je místo „rozsvícené“ (odpovídá výběru)? Bez výběru jsou rozsvícena všechna.
   const pinLit = (z) => region === WORLD.code || (country ? country === z : region === contOf(z) || (region === "EU" && contOf(z) === "CZ"));
   const chipLit = (r) => region === WORLD.code || region === r.code || region === r.within;
-  const refresh = () => { for (const [node, z] of nodes) node.classList.toggle("off", !pinLit(z)); };
+  const refresh = () => {
+    for (const [node, z] of nodes) { node.classList.toggle("off", !pinLit(z)); node.classList.toggle("sel", !!country && country === z); }
+    for (const [code, m] of Object.entries(maps)) {
+      const pin = country && m.pins.find((q) => q[0] === country);
+      const [dim, grad] = dimLayers[code] || [];
+      if (!dim) continue;
+      if (pin) { grad.setAttribute("cx", pin[1]); grad.setAttribute("cy", pin[2]); }
+      dim.classList.toggle("on", !!pin);
+    }
+  };
   const showMap = (name) => {
     for (const [code, m] of Object.entries(svgs)) m.toggleAttribute("hidden", code !== name);
     for (const t of tabs.children) t.setAttribute("aria-pressed", String(t.dataset.map === name));
@@ -955,6 +968,7 @@ function regionPicker(onChange) {
   const pick = (z) => choose(region === contOf(z) && country === z ? WORLD.code : contOf(z), z);
   const svgs = {};
   const pinLayers = {};
+  const dimLayers = {};
   for (const [code, m] of Object.entries(maps)) {
     const svg = svgEl("svg", { viewBox: `0 0 ${m.w} ${m.h}`, class: "world", "aria-hidden": "true" });
     if (m.image) svg.append(svgEl("image", { href: m.image, width: m.w, height: m.h })); else svg.innerHTML = art;
@@ -969,14 +983,25 @@ function regionPicker(onChange) {
       hint.textContent = "Severní a Jižní Amerika i Oceánie: vyber v seznamu pod mapou ↓";
       svg.append(hint);
     }
+    // Ztmavení: po výběru země zůstane světlý jen kruh kolem ní a zbytek mapy se zatemní.
+    const spotId = `spot-${code}`;
+    const defs = svgEl("defs"); const grad = svgEl("radialGradient", { id: spotId, gradientUnits: "userSpaceOnUse", cx: 0, cy: 0, r: m.w * 0.17 });
+    for (const [off, op] of [[0, 0], [0.55, 0], [1, 0.66]]) grad.append(svgEl("stop", { offset: off, "stop-color": "#0d1426", "stop-opacity": op }));
+    defs.append(grad); svg.append(defs);
+    const dim = svgEl("rect", { class: "dim", width: m.w, height: m.h, fill: `url(#${spotId})` });
+    dimLayers[code] = [dim, grad]; svg.append(dim);
     pinLayers[code] = svgEl("g", { class: "pins" });
     svg.append(pinLayers[code]);
     if (code !== "EU") svg.setAttribute("hidden", "");
     svgs[code] = svg;
   }
+  // Šířka nápisu se měří na plátně stejným písmem, jaké používá nápis na mapě, aby rámeček nikdy nepřesahoval ani nebyl zbytečně široký.
+  const measure = document.createElement("canvas").getContext("2d");
+  measure.font = '700 24px Georgia, "Times New Roman", serif';
+  const labelWidth = (t) => measure.measureText(t).width;
   const mkPin = ([z, cx, cy, side, dy = 0, , short]) => {
     const label = short || z;
-    const w = label.length * 13 + 34, left = side === "l";
+    const w = Math.ceil(labelWidth(label)) + 34, left = side === "l";
     // zlatý kroužek s počtem otázek jako na mapě pohádek, vedle něj název státu
     const g = svgEl("g", { class: "pin", transform: `translate(${cx} ${cy})` });
     const text = svgEl("text", { x: left ? -32 : 32, y: 7 + dy, "text-anchor": left ? "end" : "start" }); text.textContent = label;

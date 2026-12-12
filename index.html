@@ -728,9 +728,15 @@ const REGIONS = [
   { code: "SA", name: "Jižní Amerika", color: "#1f9a93" },
   { code: "OC", name: "Austrálie a Oceánie", color: "#a85a9f" },
 ];
+// Země původu: Wikipedie; zcela vymyšlené dílo = země vzniku, dílo podle skutečného příběhu či legendy = země, odkud příběh pochází.
+// Řádky [index, začátek odpovědi, země] platí pro původních 451 otázek; nové otázky mají pole z přímo v objektu.
+const CONTINENT_OF = {"Dánsko": "EU", "Německo": "EU", "Francie": "EU", "Itálie": "EU", "Spojené království": "EU", "Rusko": "EU", "Polsko": "EU", "Belgie": "EU", "Slovensko": "EU", "Spojené státy americké": "NA", "Argentina": "SA", "Kolumbie": "SA", "Austrálie": "OC", "Japonsko": "AS", "Čína": "AS", "Indie": "AS", "Blízký východ": "AS", "Egypt": "AF", "Tanzanie": "AF", "Jihoafrická republika": "AF"};
+const ORIGINS = [[0,"V labuť","Dánsko"],[1,"Pod 20","Dánsko"],[2,"Dítě","Dánsko"],[3,"Hans Christian","Dánsko"],[4,"Gerda","Dánsko"],[5,"V Odense","Dánsko"],[6,"Jacob a Wilhel","Německo"],[7,"Do Brém","Německo"],[8,"Jeníček a Maře","Německo"],[9,"Na sto let","Německo"],[10,"Od Charlese Pe","Francie"],[11,"Pohádky matky ","Francie"],[12,"Z Itálie","Itálie"],[13,"Lewis Carroll","Spojené království"],[14,"Matematik a lo","Spojené království"],[15,"James Matthew ","Spojené království"],[16,"Wendy","Spojené království"],[17,"Antoine de Sai","Francie"],[18,"Pilotem","Francie"],[19,"Toto","Spojené státy americké"],[20,"V Kansasu","Spojené státy americké"],[21,"Ze Sovětského ","Rusko"],[22,"1965","Rusko"],[52,"Na zámku Morit","Německo"],[65,"Na Bojnickém z","Slovensko"],[115,"Sněhurka a sed","Německo"],[116,"Druhý","Itálie"],[117,"Charlese Perra","Francie"],[118,"Ariel","Spojené státy americké"],[119,"Bella","Francie"],[120,"John Musker a ","Blízký východ"],[121,"Mufasa","Spojené státy americké"],[122,"Ze Shakespearo","Spojené státy americké"],[123,"Byl to první c","Spojené státy americké"],[124,"S Oslíkem","Spojené státy americké"],[125,"Williama Steig","Spojené státy americké"],[126,"Hajao Mijazaki","Japonsko"],[127,"Andrew Stanton","Spojené státy americké"],[128,"Pánvičkou","Německo"],[129,"Padesátý","Německo"],[130,"Sněhovou králo","Dánsko"],[131,"Olaf","Dánsko"],[132,"Pět","Spojené státy americké"],[133,"V Mexiku","Spojené státy americké"],[134,"Vzhůru do obla","Spojené státy americké"],[145,"Elton John","Spojené státy americké"],[146,"Ledové královs","Dánsko"],[147,"Popelka (1950)","Francie"],[148,"Coco","Spojené státy americké"],[149,"Alan Menken","Spojené státy americké"],[150,"Shrek","Spojené státy americké"],[151,"Od roku 2001","Spojené státy americké"],[152,"Cesta do fanta","Japonsko"],[153,"Za animovaný f","Dánsko"],[154,"Dva","Spojené státy americké"],[155,"Byla to první ","Francie"],[156,"Zlatého medvěd","Francie"],[160,"Wallace & Grom","Spojené království"],[161,"Zootropolis: M","Spojené státy americké"],[162,"Toy Story 3: P","Spojené státy americké"],[163,"Encanto","Spojené státy americké"],[221,"Z planety Guru","Slovensko"],[256,"Ze Sovětského ","Rusko"],[257,"Z Polska","Polsko"],[288,"Mrazík","Rusko"],[289,"Lví král","Spojené státy americké"],[290,"Ledové královs","Dánsko"],[291,"Hledá se Nemo","Spojené státy americké"],[292,"Shrek","Spojené státy americké"],[293,"Na vlásku","Německo"],[294,"V hlavě","Spojené státy americké"],[295,"Coco","Spojené státy americké"],[296,"Sněhurka a sed","Německo"],[297,"Kráska a zvíře","Francie"],[316,"Totoro","Japonsko"],[317,"V pozdním obdo","Japonsko"],[318,"Diany Wynne Jo","Japonsko"],[319,"Lidskou dívkou","Japonsko"],[320,"Isao Takahata","Japonsko"],[321,"Osamu Tezuka","Japonsko"],[322,"V Japonsku","Japonsko"],[323,"Z 22. století","Japonsko"],[324,"Přes 1300","Japonsko"],[325,"Naoko Takeuči","Japonsko"],[326,"Z kamenného ve","Čína"],[327,"Z broskve","Japonsko"],[328,"Z Indie","Indie"],[329,"Šeherezáda","Blízký východ"],[330,"Sedm","Blízký východ"],[331,"Francouzský or","Blízký východ"],[332,"Ze staré čínsk","Čína"],[333,"Jackie Chan","Spojené státy americké"],[334,"59.","Spojené státy americké"],[335,"V Bombaji","Indie"],[336,"Můj soused Tot","Japonsko"],[337,"Legenda o Mula","Čína"],[338,"Ali Baba a čty","Blízký východ"],[339,"Kiriku","Francie"],[340,"Ze svahilštiny","Tanzanie"],[341,"Žít v divočině","Spojené státy americké"],[342,"Madagaskar 2: ","Spojené státy americké"],[343,"Pralesní opice","Spojené státy americké"],[344,"Phil Collins","Spojené státy americké"],[345,"V Bloemfontein","Jihoafrická republika"],[346,"Christian Clav","Francie"],[347,"James Earl Jon","Spojené státy americké"],[348,"Jon Favreau","Spojené státy americké"],[349,"Ze Lvího krále","Spojené státy americké"],[350,"O Mojžíšovi","Egypt"],[351,"Madagaskar","Spojené státy americké"],[352,"Asterix a Obel","Francie"],[353,"Ara Spixův","Spojené státy americké"],[354,"Blue Sky Studi","Spojené státy americké"],[355,"Inckým císařem","Spojené státy americké"],[356,"Vladařova nová","Spojené státy americké"],[357,"V Peru","Spojené království"],[358,"Argentinský kr","Argentina"],[359,"Cenu kněžny as","Argentina"],[360,"Přezdívku bájn","Kolumbie"],[361,"Do Jižní Ameri","Spojené státy americké"],[362,"Rio","Spojené státy americké"],[363,"Není král jako","Spojené státy americké"],[364,"Maui","Spojené státy americké"],[365,"Lin-Manuel Mir","Spojené státy americké"],[366,"Moře","Spojené státy americké"],[367,"Práci ovčáka","Austrálie"],[368,"Sedm","Austrálie"],[369,"V Melbourne","Austrálie"],[370,"Harvie Krumpet","Austrálie"],[371,"Z Austrálie","Austrálie"],[372,"Klokanice","Austrálie"],[373,"91","Austrálie"],[374,"V Austrálii","Austrálie"],[375,"Z Austrálie a ","Austrálie"],[376,"Odvážná Vaiana","Spojené státy americké"],[377,"Babe – galantn","Austrálie"],[378,"Toni Colletteo","Austrálie"],[379,"Jeanne-Marie L","Francie"],[380,"René Goscinny ","Francie"],[381,"René Goscinny","Francie"],[382,"Z Belgie","Belgie"],[383,"Belgický autor","Belgie"],[384,"V Paříži","Spojené státy americké"],[385,"Ratatouille","Spojené státy americké"],[386,"Sylvain Chomet","Francie"],[387,"Luc Besson","Francie"],[388,"Cenu BAFTA","Francie"],[389,"Podle The Ramo","Francie"],[390,"Jak funguje li","Francie"],[391,"V roce 2015","Francie"],[392,"Freddie Highmo","Francie"],[393,"Ratatouille","Spojené státy americké"],[394,"Oggy a švábi","Francie"],[395,"Kocour v botác","Francie"],[396,"Červená Karkul","Francie"],[397,"Alan Alexander","Spojené království"],[398,"Podle londýnsk","Spojené království"],[399,"Ben Whishaw","Spojené království"],[400,"V Bradavicích","Spojené království"],[401,"C. S. Lewis","Spojené království"],[402,"V Cardiffu","Spojené království"],[403,"Beatrix Potter","Spojené království"],[404,"Tom","Spojené království"],[405,"Vede stavební ","Spojené království"],[406,"Ve Wallace a G","Spojené království"],[407,"Ťapka","Spojené království"],[408,"Na ostrově Sod","Spojené království"],[409,"Z legend o krá","Spojené království"],[410,"Nick Park a Pe","Spojené království"],[411,"Pět","Spojené státy americké"],[412,"Julie Andrewso","Spojené státy americké"],[413,"Medvídek Paddi","Spojené království"],[414,"Harry Potter","Spojené království"],[415,"Medvídek Pú","Spojené království"],[416,"Ratatouille","Spojené státy americké"],[418,"Příšerky s.r.o","Spojené státy americké"],[419,"Tom a Jerry","Spojené státy americké"],[421,"Medvídek Pú","Spojené království"],[423,"Bella","Francie"],[424,"Jasmína","Blízký východ"],[427,"Fiona","Spojené státy americké"],[428,"Sněhurka","Německo"],[429,"Popelka","Francie"],[430,"Úžasňákovi","Spojené státy americké"],[431,"Malá mořská ví","Dánsko"],[432,"Flintstoneovi","Spojené státy americké"],[433,"Shrek","Spojené státy americké"],[434,"Scooby-Doo","Spojené státy americké"],[435,"Medvídek Pú","Spojené království"],[436,"Ledové královs","Dánsko"],[438,"Raubíř Ralf","Spojené státy americké"],[440,"Lví král","Spojené státy americké"],[442,"Úžasňákovi","Spojené státy americké"],[444,"Auta","Spojené státy americké"],[445,"Shrek 2","Spojené státy americké"],[447,"Grinch","Spojené státy americké"],[449,"Madagaskar","Spojené státy americké"]];
+for (const [i, a, z] of ORIGINS) { const q = window.QUESTIONS[i]; if (q && String(q.a).startsWith(a)) { q.z = z; q.r = CONTINENT_OF[z]; } else console.warn("Země původu nesedí k otázce", i, a); }
+for (const q of window.QUESTIONS) { if (!q.z && q.r === "CZ") q.z = "Česko"; if (q.z && CONTINENT_OF[q.z] && !q.r) q.r = CONTINENT_OF[q.z]; }
 const Q = window.QUESTIONS;
 const app = document.getElementById("app");
-let region = WORLD.code, level = 2, era = 0, game = null;
+let region = WORLD.code, country = null, level = 2, era = 0, game = null;
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -749,96 +755,101 @@ const wiki = (title) => `https://cs.wikipedia.org/wiki/${encodeURIComponent(titl
 const imgUrl = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=800`;
 const imgPage = (file) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`;
 const regionName = (code) => (code === WORLD.code ? "celý svět" : REGIONS.find((r) => r.code === code).name);
+const placeName = () => country || regionName(region);
 // Evropa zahrnuje i Česko, stejně jako v původní hře.
-const inRegion = (q) => region === WORLD.code || q.r === region || (region === "EU" && q.r === "CZ");
+const inRegion = (q) => (region === WORLD.code || q.r === region || (region === "EU" && q.r === "CZ")) && (!country || q.z === country);
 const pool = (cat) => Q.filter((q) => (cat === "mix" || q.c === cat) && q.l <= level && (!era || eraOf(q.y) === era) && inRegion(q));
 
 function regionPicker(onChange) {
-  const { w: width, h: height, art, areas, spots } = window.EUROPE_MAP;
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("class", "world");
+  const { w: width, h: height, art, areas } = window.EUROPE_MAP;
   const svgEl = (name, attrs = {}) => { const n = document.createElementNS("http://www.w3.org/2000/svg", name); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
-  // Ilustrace Evropy je kreslená vlastním generátorem z dat Natural Earth (public domain).
-  svg.innerHTML = art;
+  const count = (code) => Q.filter((q) => code === WORLD.code || q.r === code || (code === "EU" && q.r === "CZ")).length;
+  const countOf = (z) => Q.filter((q) => q.z === z).length;
+  // Ilustrované mapy dodala uživatelka; kroužky po státech: [země, x, y, strana nápisu, svislý posun, kód světadílu, krátký název]
+  const maps = {
+    EU: { image: null, w: width, h: height, pins: [
+      ["Dánsko", 735, 345, "l"], ["Spojené království", 470, 360, "l", 0, "EU", "Británie"], ["Francie", 560, 535, "l"], ["Itálie", 940, 720, "r"],
+      ["Německo", 830, 440, "l", 52], ["Belgie", 640, 425, "l", -42], ["Polsko", 1010, 335, "r"], ["Česko", 1050, 452, "r", 42, "CZ"],
+      ["Slovensko", 1170, 525, "r"], ["Rusko", 1290, 265, "r"]] },
+    AS: { image: "obrazky/mapa-asie.jpg", w: 1536, h: 1024, pins: [["Japonsko", 1370, 430, "l"], ["Čína", 1060, 470, "l"], ["Indie", 570, 575, "r"], ["Blízký východ", 300, 340, "r"]] },
+    AF: { image: "obrazky/mapa-afriky.jpg", w: 1312, h: 1199, pins: [["Egypt", 830, 175, "r"], ["Tanzanie", 930, 395, "r"], ["Jihoafrická republika", 700, 1000, "r", 0, "AF", "JAR"]] },
+  };
+  const contOf = (z) => (z === "Česko" ? "CZ" : CONTINENT_OF[z]);
   const radios = new Map();
-  const lit = (r) => region === WORLD.code || region === r.code || region === r.within;
-  const choose = (code) => {
-    region = code;
-    for (const r of REGIONS) for (const node of box.querySelectorAll(`[data-code="${r.code}"]`)) if (!node.matches("input")) node.classList.toggle("off", !lit(r));
-    if (extraMaps.has(code)) showMap(code); else if (code === "EU" || code === "CZ") showMap("EU");
-    for (const [key, radio] of radios) radio.checked = key === code;
+  const nodes = [];
+  // Je místo „rozsvícené“ (odpovídá výběru)? Bez výběru jsou rozsvícena všechna.
+  const pinLit = (z) => region === WORLD.code || (country ? country === z : region === contOf(z) || (region === "EU" && contOf(z) === "CZ"));
+  const chipLit = (r) => region === WORLD.code || region === r.code || region === r.within;
+  const refresh = () => { for (const [node, z] of nodes) node.classList.toggle("off", !pinLit(z)); };
+  const showMap = (name) => {
+    for (const [code, m] of Object.entries(svgs)) m.toggleAttribute("hidden", code !== name);
+    for (const t of tabs.children) t.setAttribute("aria-pressed", String(t.dataset.map === name));
+  };
+  const choose = (code, z = null) => {
+    region = code; country = z;
+    refresh();
+    const cont = code === "CZ" ? "EU" : code;
+    if (svgs[cont]) showMap(cont);
+    for (const [key, radio] of radios) radio.checked = !z && key === code;
     onChange();
   };
-  for (const area of REGIONS) {
-    if (!areas[area.code]) continue;
-    const g = svgEl("g", { class: `area ${area.code === "CZ" ? "cz" : "eu"}`, "data-code": area.code });
-    g.innerHTML = areas[area.code];
-    g.classList.toggle("off", !lit(area));
-    const title = svgEl("title"); title.textContent = area.hint || area.name;
-    g.append(title);
-    // druhé kliknutí na vybraný region vrací celý svět
-    g.addEventListener("click", () => choose(region === area.code ? WORLD.code : area.code));
-    svg.append(g);
+  // druhé kliknutí na vybraný stát vrací celý svět
+  const pick = (z) => choose(region === contOf(z) && country === z ? WORLD.code : contOf(z), z);
+  const svgs = {};
+  const pinLayers = {};
+  for (const [code, m] of Object.entries(maps)) {
+    const svg = svgEl("svg", { viewBox: `0 0 ${m.w} ${m.h}`, class: "world", "aria-hidden": "true" });
+    if (m.image) svg.append(svgEl("image", { href: m.image, width: m.w, height: m.h })); else svg.innerHTML = art;
+    if (code === "EU") {
+      // oválek kolem Česka (klikací)
+      const g = svgEl("g", { class: "area cz" });
+      g.innerHTML = areas.CZ;
+      const title = svgEl("title"); title.textContent = "Česko"; g.append(title);
+      g.addEventListener("click", () => pick("Česko"));
+      svg.append(g); nodes.push([g, "Česko"]);
+      const hint = svgEl("text", { class: "hint", x: width - 30, y: height - 30, "text-anchor": "end" });
+      hint.textContent = "Severní a Jižní Amerika i Oceánie: vyber v seznamu pod mapou ↓";
+      svg.append(hint);
+    }
+    pinLayers[code] = svgEl("g", { class: "pins" });
+    svg.append(pinLayers[code]);
+    if (code !== "EU") svg.setAttribute("hidden", "");
+    svgs[code] = svg;
   }
-  const count = (code) => Q.filter((q) => code === WORLD.code || q.r === code || (code === "EU" && q.r === "CZ")).length;
+  const mkPin = ([z, cx, cy, side, dy = 0, , short]) => {
+    const label = short || z;
+    const w = label.length * 13 + 34, left = side === "l";
+    // zlatý kroužek s počtem otázek jako na mapě pohádek, vedle něj název státu
+    const g = svgEl("g", { class: "pin", transform: `translate(${cx} ${cy})` });
+    const text = svgEl("text", { x: left ? -32 : 32, y: 7 + dy, "text-anchor": left ? "end" : "start" }); text.textContent = label;
+    if (dy) g.append(svgEl("path", { d: `M0,0 L${left ? -16 : 16},${dy}`, stroke: "#6a4b26", "stroke-width": 3, fill: "none" }));
+    g.append(svgEl("rect", { x: left ? -w - 14 : 14, y: -17 + dy, width: w, height: 34, rx: 17 }), text, svgEl("circle", { r: 24 }));
+    const num = svgEl("text", { class: "num", y: 8, "text-anchor": "middle" }); num.textContent = countOf(z);
+    g.append(num);
+    const title = svgEl("title"); title.textContent = `${z}: ${countOf(z)} otázek`; g.append(title);
+    g.addEventListener("click", () => pick(z));
+    nodes.push([g, z]);
+    return g;
+  };
+  const place = () => {
+    for (const [code, m] of Object.entries(maps)) pinLayers[code].replaceChildren(...m.pins.filter((p) => countOf(p[0]) > 0).map(mkPin));
+    refresh();
+  };
   const chip = ({ code, name, hint, color }) => {
-    const radio = el("input", { type: "radio", name: "region", checked: code === region, onchange: () => choose(code) });
+    const radio = el("input", { type: "radio", name: "region", checked: code === region && !country, onchange: () => choose(code) });
     if (color) radio.style.accentColor = color;
     radios.set(code, radio);
     return el("label", { class: "chip", title: hint || "" }, radio, name, el("small", {}, `(${count(code)})`));
   };
-  // Štítky s počtem otázek (jako seznam zemí na mapě pohádek). Polohu štítků počítá place(), až je mapa v dokumentu.
-  const shortName = { AS: "Asie", AF: "Afrika", EU: "Evropa", CZ: "Česko" };
-  // Poloha štítku v mapě a strana, na které leží nápis (poslední číslo posouvá štítek svisle).
-  const spot = { EU: [...spots.EU, "l"], CZ: [...spots.CZ, "r", 40] };
-  const pins = svgEl("g", { class: "pins" });
-  const hint = svgEl("text", { class: "hint", x: width - 30, y: height - 30, "text-anchor": "end" });
-  hint.textContent = "Další světadíly vyber v seznamu pod mapou ↓";
-  svg.append(hint, pins);
-  const mkPin = (area, [cx, cy, side, dy = 0]) => {
-    const label = shortName[area.code];
-    const w = label.length * 13 + 34, left = side === "l";
-    // zlatý kroužek s počtem otázek jako na mapě pohádek, vedle něj název
-    const g = svgEl("g", { class: `pin${lit(area) ? "" : " off"}`, "data-code": area.code, transform: `translate(${cx} ${cy})` });
-    const text = svgEl("text", { x: left ? -32 : 32, y: 7 + dy, "text-anchor": left ? "end" : "start" }); text.textContent = label;
-    if (dy) g.append(svgEl("path", { d: `M0,0 L${left ? -16 : 16},${dy}`, stroke: "#6a4b26", "stroke-width": 3, fill: "none" }));
-    g.append(svgEl("rect", { x: left ? -w - 14 : 14, y: -17 + dy, width: w, height: 34, rx: 17 }), text, svgEl("circle", { r: 24 }));
-    const num = svgEl("text", { class: "num", y: 8, "text-anchor": "middle" }); num.textContent = count(area.code);
-    g.append(num);
-    g.addEventListener("click", () => choose(region === area.code ? WORLD.code : area.code));
-    return g;
-  };
-  // Další mapy: Asie a Afrika (ilustrace dodané uživatelkou), zatím jeden kroužek pro celý světadíl.
-  const extra = [["AS", "Asie", "obrazky/mapa-asie.jpg", 1536, 1024, [760, 430, "r"]], ["AF", "Afrika", "obrazky/mapa-afriky.jpg", 1312, 1199, [640, 360, "r"]]];
-  const extraMaps = new Map(), extraPins = new Map();
-  for (const [code, , img, w, h] of extra) {
-    const m = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, class: "world", "aria-hidden": "true" });
-    m.setAttribute("hidden", "");
-    const g = svgEl("g", { class: "pins" });
-    m.append(svgEl("image", { href: img, width: w, height: h }), g);
-    extraMaps.set(code, m); extraPins.set(code, g);
-  }
-  const place = () => {
-    pins.replaceChildren();
-    for (const area of [...REGIONS].reverse()) if (spot[area.code]) pins.append(mkPin(area, spot[area.code]));
-    for (const [code, , , , , at] of extra) extraPins.get(code).replaceChildren(mkPin(REGIONS.find((r) => r.code === code), at));
-  };
   const tabs = el("div", { class: "maptabs" });
-  const showMap = (name) => {
-    svg.toggleAttribute("hidden", name !== "EU");
-    for (const [code, m] of extraMaps) m.toggleAttribute("hidden", name !== code);
-    for (const t of tabs.children) t.setAttribute("aria-pressed", String(t.dataset.map === name));
-  };
   for (const [name, text] of [["EU", "Evropa"], ["AS", "Asie"], ["AF", "Afrika"]]) {
-    const t = el("button", { type: "button", class: "maptab", onclick: () => showMap(name) }, text);
+    const t = el("button", { type: "button", class: "maptab", onclick: () => choose(name) }, text);
     t.dataset.map = name; tabs.append(t);
   }
-  showMap(extraMaps.has(region) ? region : "EU");
+  showMap(svgs[region] ? region : "EU");
   const box = el("fieldset", { class: "regions" },
-    el("legend", {}, "Odkud pohádky pocházejí nebo kde se odehrávají? Přepínej mapy Evropy, Asie a Afriky, vyber region kroužkem, nebo celý svět."),
-    tabs, svg, ...extraMaps.values(), el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
+    el("legend", {}, "Odkud pohádky pocházejí? Vyber stát kroužkem na mapě (Evropa, Asie, Afrika), celý světadíl tlačítkem, nebo celý svět."),
+    tabs, ...Object.values(svgs), el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
   box.place = place;
   return box;
 }
@@ -887,7 +898,7 @@ function showHome() {
 function startGame(cat, only = null) {
   const questions = only || shuffle(pool(cat.id)).slice(0, ROUND);
   game = { cat, questions, total: questions.length, asked: 0, score: 0, history: [], only: !!only,
-    settings: `${cat.label} · Oblast: ${regionName(region)} · ${ERAS[era]} · Obtížnost: ${LEVELS[level][0]}` };
+    settings: `${cat.label} · Oblast: ${placeName()} · ${ERAS[era]} · Obtížnost: ${LEVELS[level][0]}` };
   nextQuestion();
 }
 
@@ -915,7 +926,7 @@ function nextQuestion() {
   // Nenačtený obrázek se jen skryje, otázka jde hrát i bez něj.
   const picture = (q.pic || q.img) ? el("img", { src: q.pic || imgUrl(q.img), alt: "Obrázek k otázce", className: "single", onerror: (e) => { e.target.remove(); card.dataset.noimg = "1"; } }) : null;
   card.append(...[prompt,
-    el("div", { class: "tags" }, el("span", { class: "tag" }, `${cat.icon} ${cat.label}`), el("span", { class: "tag" }, regionName(q.r))),
+    el("div", { class: "tags" }, el("span", { class: "tag" }, `${cat.icon} ${cat.label}`), el("span", { class: "tag" }, q.z || regionName(q.r))),
     q.c === "emoji"
       ? [el("div", { class: "prompt" }, "Který film nebo seriál je zašifrovaný v emoji?"), el("div", { class: "statement emojis", ariaLabel: "emoji" }, q.q)]
       : el("div", { class: "statement" }, el("span", { class: "emoji", ariaHidden: "true" }, q.e), q.q),

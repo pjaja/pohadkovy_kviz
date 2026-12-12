@@ -43,14 +43,14 @@
   .world[hidden] { display: none; }
   .world { cursor: default; }
   .world .pin { cursor: pointer; }
-  .world .pin rect { fill: #f6ecd3; stroke: #6a4b26; stroke-width: 2; }
-  .world .pin text { font: 700 24px Georgia, "Times New Roman", serif; fill: #3b2a14; }
-  .world .pin text.num { font-size: 24px; fill: #3b2a14; }
-  .world .pin circle { fill: #e8b04a; stroke: #6a4b26; stroke-width: 3; }
-  .world .pin:hover circle { fill: var(--orange); }
+  .world .pin rect { fill: #17213b; stroke: #efa73e; stroke-width: 2.5; }
+  .world .pin text { font: 700 22px Georgia, "Times New Roman", serif; fill: #fff; }
+  .world .pin text.num { font-size: 24px; fill: #17213b; }
+  .world .pin circle { fill: #efa73e; stroke: #17213b; stroke-width: 4; }
+  .world .pin:hover circle { fill: #ffd27a; }
   .world .pin.off { opacity: .45; }
-  .world .pin.sel circle { fill: var(--orange); stroke: #fff6dc; stroke-width: 5; filter: drop-shadow(0 0 10px rgba(255, 214, 120, .95)); }
-  .world .pin.sel rect { fill: #fff6dc; stroke: var(--orange); stroke-width: 4; }
+  .world .pin.sel circle { fill: #ffd27a; stroke: #fff6dc; stroke-width: 5; filter: drop-shadow(0 0 10px rgba(255, 214, 120, .95)); }
+  .world .pin.sel rect { stroke: #fff6dc; stroke-width: 3.5; }
   .world .dim { opacity: 0; transition: opacity .35s; pointer-events: none; }
   .world .dim.on { opacity: 1; }
   .world .hint { font: italic 22px Georgia, serif; fill: #3b2a14; stroke: #f6ecd3; stroke-width: 6; paint-order: stroke; pointer-events: none; }
@@ -997,16 +997,16 @@ function regionPicker(onChange) {
   }
   // Šířka nápisu se měří na plátně stejným písmem, jaké používá nápis na mapě, aby rámeček nikdy nepřesahoval ani nebyl zbytečně široký.
   const measure = document.createElement("canvas").getContext("2d");
-  measure.font = '700 24px Georgia, "Times New Roman", serif';
+  measure.font = '700 22px Georgia, "Times New Roman", serif';
   const labelWidth = (t) => measure.measureText(t).width;
   const mkPin = ([z, cx, cy, side, dy = 0, , short]) => {
     const label = short || z;
-    const w = Math.ceil(labelWidth(label)) + 34, left = side === "l";
+    const w = Math.ceil(labelWidth(label)) + 32, left = side === "l";
     // zlatý kroužek s počtem otázek jako na mapě pohádek, vedle něj název státu
     const g = svgEl("g", { class: "pin", transform: `translate(${cx} ${cy})` });
     const text = svgEl("text", { x: left ? -32 : 32, y: 7 + dy, "text-anchor": left ? "end" : "start" }); text.textContent = label;
     if (dy) g.append(svgEl("path", { d: `M0,0 L${left ? -16 : 16},${dy}`, stroke: "#6a4b26", "stroke-width": 3, fill: "none" }));
-    g.append(svgEl("rect", { x: left ? -w - 14 : 14, y: -17 + dy, width: w, height: 34, rx: 17 }), text, svgEl("circle", { r: 24 }));
+    g.append(svgEl("rect", { x: left ? -w - 14 : 14, y: -18 + dy, width: w, height: 36, rx: 9 }), text, svgEl("circle", { r: 26 }));
     const num = svgEl("text", { class: "num", y: 8, "text-anchor": "middle" }); num.textContent = countOf(z);
     g.append(num);
     const title = svgEl("title"); title.textContent = `${z}: ${countOf(z)} otázek`; g.append(title);

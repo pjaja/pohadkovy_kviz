@@ -37,9 +37,13 @@
   .world .area.cz { fill: rgba(239, 167, 62, .18); stroke: var(--orange); stroke-width: 4; stroke-dasharray: 10 6; stroke-linejoin: round; }
   .world .area.cz:hover { fill: rgba(239, 167, 62, .42); }
   .world .area.cz.off { fill: rgba(23, 33, 59, .35); stroke: rgba(239, 167, 62, .6); }
-  .maptabs { clear: both; display: flex; gap: 8px; margin-bottom: 10px; }
-  .maptab { font: inherit; font-weight: 700; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--orange); background: transparent; color: var(--on-dark); cursor: pointer; }
-  .maptab[aria-pressed="true"] { background: var(--orange); color: var(--black); }
+  /* Výběr světadílu pod mapou: stejné pilulky jako dřív záložky nad mapou */
+  .regions .chips { gap: 8px; margin-top: 14px; }
+  .regions .chip { min-height: 0; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--orange); background: transparent; color: var(--on-dark); font-weight: 700; position: relative; }
+  .regions .chip input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+  .regions .chip:has(input:checked) { background: var(--orange); color: var(--black); }
+  .regions .chip:not(:has(input:checked)):hover { background: rgba(239, 167, 62, .18); }
+  .regions .chip small { font-weight: 400; }
   .world[hidden] { display: none; }
   .world { cursor: default; }
   .world .pin { cursor: pointer; }
@@ -899,7 +903,7 @@ const LEVELS = {
 // Období = rok vydání filmu nebo seriálu, po dvaceti letech. Otázky bez filmu jsou jen ve „Všech obdobích“.
 const ERAS = { 0: "Všechna období", 1930: "1930–1949", 1950: "1950–1969", 1970: "1970–1989", 1990: "1990–2009", 2010: "2010–2029" };
 const eraOf = (y) => (y ? Math.floor((y - 1930) / 20) * 20 + 1930 : 0);
-const WORLD = { code: "WORLD", name: "🌍 Celý svět" };
+const WORLD = { code: "WORLD", name: "Celý svět" };
 const REGIONS = [
   { code: "EU", name: "Evropa", color: "#3f7fb5" },
   { code: "CZ", name: "Česko", color: "#c8463c", within: "EU" },
@@ -973,7 +977,6 @@ function regionPicker(onChange) {
   };
   const showMap = (name) => {
     for (const [code, m] of Object.entries(svgs)) m.toggleAttribute("hidden", code !== name);
-    for (const t of tabs.children) t.setAttribute("aria-pressed", String(t.dataset.map === name));
   };
   const choose = (code, z = null) => {
     region = code; country = z;
@@ -1043,15 +1046,10 @@ function regionPicker(onChange) {
     radios.set(code, radio);
     return el("label", { class: "chip", title: hint || "" }, radio, name, el("small", {}, `(${count(code)})`));
   };
-  const tabs = el("div", { class: "maptabs" });
-  for (const [name, text] of [["EU", "Evropa"], ["AS", "Asie"], ["AF", "Afrika"]]) {
-    const t = el("button", { type: "button", class: "maptab", onclick: () => choose(name) }, text);
-    t.dataset.map = name; tabs.append(t);
-  }
   showMap(svgs[region] ? region : "EU");
   const box = el("fieldset", { class: "regions" },
     el("legend", {}, "Odkud pohádky pocházejí? Vyber stát kroužkem na mapě (Evropa, Asie, Afrika), celý světadíl tlačítkem, nebo celý svět."),
-    tabs, ...Object.values(svgs), el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
+    ...Object.values(svgs), el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
   box.place = place;
   return box;
 }

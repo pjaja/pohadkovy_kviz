@@ -2,9 +2,30 @@
 (function (root) {
   "use strict";
   const KEY = "pohadkovy-kviz-v1";
-  const empty = () => ({ rounds: 0, answered: 0, correct: 0, bestStreak: 0, byCat: {}, records: {}, wrong: [], seen: [], countries: [], perfect: 0, daily: {}, badges: [] });
+  const empty = () => ({ rounds: 0, answered: 0, correct: 0, bestStreak: 0, byCat: {}, records: {}, wrong: [], seen: [], countries: [], perfect: 0, daily: {}, badges: [], mini: {} });
+  const GAME = `${KEY}-hra`;
+  const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+  // Z uložených dat se převezme jen to, co má správný typ; zbytek dostane výchozí hodnotu.
+  const clean = (raw) => {
+    const out = empty();
+    if (!isObj(raw)) return out;
+    for (const [k, v] of Object.entries(raw)) {
+      const d = out[k];
+      if (d === undefined) out[k] = v;
+      else if (Array.isArray(d)) { if (Array.isArray(v)) out[k] = v; }
+      else if (isObj(d)) { if (isObj(v)) out[k] = v; }
+      else if (Number.isFinite(v)) out[k] = v;
+    }
+    return out;
+  };
   let data = empty();
-  try { data = Object.assign(empty(), JSON.parse(root.localStorage.getItem(KEY) || "{}")); } catch { /* bez uložených dat */ }
+  try {
+    const text = root.localStorage.getItem(KEY);
+    if (text) {
+      try { data = clean(JSON.parse(text)); }
+      catch { root.localStorage.setItem(`${KEY}-poskozena`, text); } // poškozený záznam se neztratí
+    }
+  } catch { /* úložiště není dostupné */ }
   const save = () => { try { root.localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* bez ukládání */ } };
   const inGroup = (d, group) => root.Game.CATEGORIES.filter((c) => c.group === group).reduce((n, c) => n + ((d.byCat[c.id] || {}).correct || 0), 0);
   const BADGES = [
@@ -52,6 +73,15 @@
       save();
       return { badges: fresh, record };
     },
-    reset() { data = empty(); save(); },
+    mini(id, score, total) {
+      const old = data.mini[id];
+      const best = !old || score / total > old.score / old.total;
+      if (best) { data.mini[id] = { score, total }; save(); }
+      return best && !!old;
+    },
+    saveGame(g) { try { root.localStorage.setItem(GAME, JSON.stringify(g)); } catch { /* bez ukládání */ } },
+    loadGame() { try { return JSON.parse(root.localStorage.getItem(GAME)); } catch { return null; } },
+    clearGame() { try { root.localStorage.removeItem(GAME); } catch { /* bez ukládání */ } },
+    reset() { data = empty(); save(); this.clearGame(); },
   };
 })(window);

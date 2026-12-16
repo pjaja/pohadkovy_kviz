@@ -83,14 +83,18 @@ function showHome(focusTitle) {
   const wrong = Store.data.wrong.map((id) => byId.get(id)).filter(Boolean);
   const dailyDone = Store.data.daily[today()];
   const quick = (icon, title, text, onclick, disabled = false) => el("button", { class: "quick", type: "button", onclick, disabled }, iconEl(icon, 34), el("span", {}, el("b", {}, title), el("small", {}, text)));
+  const saved = savedGame();
   const title = header("Pohádkový kvíz", "Knížky, filmy i večerníčky. Vyber si místo, období, obtížnost a okruhy.");
   mount(
     title,
+    saved ? el("button", { class: "quick resume", type: "button", onclick: () => resumeGame(saved) }, iconEl("kostka", 34),
+      el("span", {}, el("b", {}, "Pokračovat v rozehrané hře"), el("small", {}, `${saved.label} · vyřízeno ${saved.index} z ${saved.questions.length}`))) : null,
     el("nav", { class: "quicks", "aria-label": "Rychlé hry" },
       quick("denni", "Denní výzva", dailyDone ? `dnes hotovo: ${dailyDone.score} z ${dailyDone.total}` : "10 otázek, každý den nové", startDaily),
       quick("kostka", "Náhodná výzva", "místo a oblast vybere los", startRandom),
       quick("chyby", "Procvičit chyby", wrong.length ? `čeká ${questionsWord(wrong.length)}` : "zatím žádné chyby", () => startGame(Game.shuffle(wrong).slice(0, 20), { label: "Procvičování chyb", repeat: true }), !wrong.length),
       quick("pohar", "Moje úspěchy", "rekordy a odznaky", showStats)),
+    miniMenu(),
     picker,
     el("div", { class: "filters" }, eraBox,
       radioGroup("Úroveň obtížnosti", "level", LEVELS, sel.level, (v) => { sel.level = v; }, render, "level"),
@@ -136,6 +140,28 @@ function startRandom() {
 }
 function startGame(questions, opts) {
   game = { ...opts, questions, total: questions.length, index: 0, score: 0, streak: 0, best: 0, history: [], skipped: 0, endless: opts.length === 0 };
+  saveGame(0);
+  nextQuestion();
+}
+// Ukládá se po každé odpovědi; „answered“ = kolik otázek je už vyřízených, aby se po obnovení nic nezapočítalo dvakrát.
+function saveGame(answered) {
+  const { questions, history, again, ...rest } = game;
+  Store.saveGame({ ...rest, index: answered, ids: questions.map((q) => q.id), history: history.map((h) => [h.q.id, h.right]),
+    kind: again === startDaily ? "daily" : again === startRandom ? "random" : again === startSelected ? "std" : "other",
+    sel: { ...sel, cats: [...sel.cats] } });
+}
+function savedGame() {
+  const s = Store.loadGame();
+  if (!s || !Array.isArray(s.ids) || !Array.isArray(s.history)) return null;
+  const questions = s.ids.map((id) => byId.get(id));
+  if (questions.includes(undefined) || s.history.some(([id]) => !byId.has(id)) || !(s.index < questions.length)) return null;
+  return { ...s, questions };
+}
+function resumeGame(s) {
+  const { ids, kind, sel: saved, history, questions, ...rest } = s;
+  if (saved) Object.assign(sel, saved, { cats: new Set(saved.cats) });
+  game = { ...rest, questions, total: questions.length, history: history.map(([id, right]) => ({ q: byId.get(id), right })),
+    again: { daily: startDaily, random: startRandom, std: startSelected }[kind] };
   nextQuestion();
 }
 
@@ -160,7 +186,7 @@ function nextQuestion() {
   const card = el("section", { class: hasPic ? "question has-pic" : "question" });
   const answers = el("div", { class: "answers", role: "group", "aria-label": "Možné odpovědi" });
   const buttons = Game.shuffle([q.a, ...q.w]).map((text, i) => {
-    const b = el("button", { class: "answer", type: "button", value: text, onclick: () => answer(q, text, buttons, card, shownAt) },
+    const b = el("button", { class: "answer", type: "button", value: text, onclick: (e) => answer(q, text, buttons, card, shownAt, e) },
       el("span", { class: "key", "aria-hidden": "true" }, String(i + 1)), el("span", { class: "text" }, text));
     return b;
   });
@@ -185,7 +211,7 @@ function nextQuestion() {
 function picture(q, card, buttons) {
   const box = el("figure", { class: "single" });
   const load = () => {
-    const img = el("img", { alt: q.pic ? window.PICS[q.pic] || "Obrázek k otázce" : "Ilustrační fotografie k otázce", decoding: "async" });
+    const img = el("img", { class: q.pic && q.pic.startsWith("obrazky/vyrez/") ? "cutout" : null, alt: q.pic ? window.PICS[q.pic] || "Obrázek k otázce" : "Ilustrační fotografie k otázce", decoding: "async" });
     img.addEventListener("error", () => {
       card.dataset.noimg = "1";
       if (!q.pic) return box.replaceChildren(el("p", { class: "noimg" }, "Obrázek se nenačetl. Otázku jde zodpovědět i bez něj."));
@@ -206,12 +232,14 @@ function skip() {
   game.questions.splice(game.index - 1, 1);
   game.index--;
   game.total--;
-  if (!game.total) return showHome(true);
+  if (!game.total) { Store.clearGame(); return showHome(true); }
+  saveGame(game.index);
   nextQuestion();
 }
 
-function answer(q, chosen, buttons, card, shownAt) {
-  if (card.dataset.done || performance.now() - shownAt < 400) return;
+function answer(q, chosen, buttons, card, shownAt, e) {
+  // Jedna odpověď na otázku hlídá dataset.done. Myš a dotyk navíc: druhý klik z dvojkliku na „Další otázka“ nesmí odpovědět.
+  if (card.dataset.done || (e && e.detail && (e.detail > 1 || performance.now() - shownAt < 350))) return;
   card.dataset.done = "1";
   const right = chosen === q.a;
   if (right) game.score++;
@@ -219,6 +247,7 @@ function answer(q, chosen, buttons, card, shownAt) {
   game.best = Math.max(game.best, game.streak);
   game.history.push({ q, right });
   Store.answer(q, right, game.streak);
+  saveGame(game.index);
   for (const b of buttons) {
     const correct = b.value === q.a;
     b.disabled = true;
@@ -251,7 +280,7 @@ function answer(q, chosen, buttons, card, shownAt) {
 
 // Klávesy 1–4 vybírají odpověď (Enter funguje na zaměřeném tlačítku sám).
 document.addEventListener("keydown", (e) => {
-  if (!game || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!app.querySelector(".question") || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const b = app.querySelectorAll(".question .answer")[Number(e.key) - 1];
   if (b && !b.disabled) b.click();
 });
@@ -272,6 +301,7 @@ function showResult() {
   const { badges, record } = Store.finish({ score: game.score, total, length: game.length, day: game.day, repeat: game.repeat });
   const g = game;
   game = null;
+  Store.clearGame();
   announce(`Konec kola. ${g.score} z ${total}, ${percent} procent. ${words}`);
   const again = g.again || (() => showHome(true));
   const btn = (cls, text, onclick) => el("button", { class: cls, type: "button", onclick }, text);
@@ -324,6 +354,8 @@ function showStats() {
       el("h2", {}, "Úspěšnost podle okruhů"),
       el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Okruh"), el("th", { scope: "col" }, "Odpovědi"), el("th", { scope: "col" }, "Úspěšnost"))),
         el("tbody", {}, ...CATEGORIES.map((c) => { const s = d.byCat[c.id] || { answered: 0, correct: 0 }; return el("tr", {}, el("th", { scope: "row" }, c.label), el("td", {}, String(s.answered)), el("td", {}, percent(s.correct, s.answered))); }))),
+      el("h2", {}, "Nové hry – nejlepší výsledky"),
+      el("ul", {}, ...Object.entries(MINI_NAMES).map(([id, name]) => el("li", {}, `${name}: ${d.mini[id] ? `${d.mini[id].score} z ${d.mini[id].total}` : "zatím nehráno"}`))),
       el("h2", {}, "Odznaky"),
       el("ul", { class: "badges" }, ...Store.BADGES.map((b) => {
         const got = d.badges.includes(b.id);

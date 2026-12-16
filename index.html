@@ -55,6 +55,7 @@
   .world .pin.cont circle { r: 40px; }
   .world .pin.cont text.num { font-size: 32px; }
   .world .pin.cont:hover rect { stroke: #fff6dc; }
+  .mlist { display: none; }
   .back { position: absolute; top: 12px; right: 12px; z-index: 2; min-height: 44px; padding: 6px 18px; border-radius: 999px; border: 2px solid var(--orange); background: #17213b; color: #fff; font: 700 16px Georgia, "Times New Roman", serif; cursor: pointer; }
   .back:hover { background: var(--orange); color: var(--black); }
   .back[hidden] { display: none; }
@@ -73,7 +74,16 @@
   .world .dim { opacity: 0; transition: opacity .35s; pointer-events: none; }
   .world .dim.on { opacity: 1; }
   .world .hint { font: italic 22px Georgia, serif; fill: #3b2a14; stroke: #f6ecd3; stroke-width: 6; paint-order: stroke; pointer-events: none; }
-  @media (max-width: 640px) { .world .pin rect, .world .pin text:not(.num) { display: none; } .world .pin text.num { font-size: 30px; } .world .hint { display: none; } .world .pin.cont .in { transform: scale(1.5); } .world .pin.cont text.num { font-size: 34px; } .back { top: 6px; right: 6px; min-height: 36px; padding: 2px 10px; font-size: 13px; } }
+  @media (max-width: 640px) { .world .pin rect, .world .pin text:not(.num) { display: none; } .world .pin text.num { font-size: 30px; } .world .hint { display: none; } .world .pin.cont .in { transform: scale(1.5); } .world .pin.cont text.num { font-size: 34px; } .back { top: 6px; right: 6px; min-height: 36px; padding: 2px 10px; font-size: 13px; }
+    .stage .world:not(.globe) .pin:not(.sel), .world .area.cz { display: none; }
+    .regions .chips { display: none; }
+    .mlist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .mlist button { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 6px 8px 6px 14px; border-radius: 12px; border: 2px solid var(--orange); background: #17213b; color: #fff; font: 700 15px Georgia, "Times New Roman", serif; text-align: left; cursor: pointer; }
+    .mlist button b { flex: none; min-width: 36px; padding: 3px 6px; border-radius: 999px; background: var(--orange); color: #17213b; text-align: center; }
+    .mlist button[aria-pressed="true"] { background: var(--orange); color: var(--black); }
+    .mlist button[aria-pressed="true"] b { background: #17213b; color: #fff; }
+    .mlist button.all { grid-column: 1 / -1; }
+    .mlist button:disabled { opacity: .45; cursor: default; } }
   .chips { clear: both; display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; }
   .options .chips { margin-top: 0; }
   .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 10px; background: var(--grey); color: var(--ink); border-radius: 12px; font-size: 16px; cursor: pointer; }
@@ -1028,7 +1038,27 @@ function regionPicker(onChange) {
   // Je místo „rozsvícené“ (odpovídá výběru)? Bez výběru jsou rozsvícena všechna.
   const pinLit = (z) => region === WORLD.code || (country ? country === z : region === contOf(z) || (region === "EU" && contOf(z) === "CZ"));
   const chipLit = (r) => region === WORLD.code || region === r.code || region === r.within;
+  // Na mobilu místo drobných kroužků: pod mapou tlačítka světadílů, po přiblížení tlačítka států.
+  const mlist = el("div", { class: "mlist" });
+  const countIn = (code) => Q.filter((q) => (code === WORLD.code || q.r === code || (code === "EU" && q.r === "CZ")) && q.l <= level).length;
+  const mkItem = (label, n, pressed, onclick, cls = "") => {
+    const b = el("button", { type: "button", class: cls, onclick, disabled: !n }, el("span", {}, label), el("b", {}, String(n)));
+    b.setAttribute("aria-pressed", String(pressed));
+    return b;
+  };
+  const list = () => {
+    const cont = region === "CZ" ? "EU" : region;
+    if (cont === WORLD.code) {
+      mlist.replaceChildren(mkItem("Celý svět", countIn(WORLD.code), true, () => choose(WORLD.code), "all"),
+        ...continents.map((c) => mkItem(regionName(c.code), countIn(c.code), false, () => choose(c.code))));
+      return;
+    }
+    const states = maps[cont].pins.filter((p) => totalOf(p[0]) > 0).sort((a, b) => countOf(b[0]) - countOf(a[0]));
+    mlist.replaceChildren(mkItem(`${regionName(cont)}: vše`, countIn(cont), !country, () => choose(cont), "all"),
+      ...states.map((p) => mkItem(p[6] || p[0], countOf(p[0]), country === p[0], () => pick(p[0]))));
+  };
   const refresh = () => {
+    list();
     for (const [node, z] of nodes) { node.classList.toggle("off", !pinLit(z)); node.classList.toggle("sel", !!country && country === z); }
     for (const [code, m] of Object.entries(maps)) {
       const pin = country && m.pins.find((q) => q[0] === country);
@@ -1106,6 +1136,7 @@ function regionPicker(onChange) {
   const dimLayers = {};
   for (const [code, m] of Object.entries(maps)) {
     const svg = svgEl("svg", { viewBox: `0 0 ${m.w} ${m.h}`, class: m.h > m.w ? "world portrait" : "world", "aria-hidden": "true" });
+    if (code === "WORLD") svg.classList.add("globe");
     if (m.image) svg.append(svgEl("image", { href: m.image, width: m.w, height: m.h })); else svg.innerHTML = art;
     if (code === "EU") {
       // oválek kolem Česka (klikací)
@@ -1190,7 +1221,7 @@ function regionPicker(onChange) {
   showMap(region === "CZ" ? "EU" : region);
   const box = el("fieldset", { class: "regions" },
     el("legend", {}, "Odkud pohádky pocházejí? Klikni na světadíl a mapa se přiblíží. Pak vyber stát, nebo hraj za celý světadíl."),
-    stage, el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
+    stage, mlist, el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
   box.place = place;
   return box;
 }

@@ -74,7 +74,7 @@
   .kingdoms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: clamp(10px, 1.6vw, 20px); margin-top: 24px; }
   .kingdom { background: var(--card); border: 3px solid var(--card); border-radius: 22px; padding: 20px 14px; text-align: center; font-weight: 700; font-size: 20px; color: var(--ink); transition: transform .12s, border-color .12s, background .12s; }
   .kingdom .icon { display: block; line-height: 0; margin-bottom: 8px; }
-  .tag .icon { display: inline-block; vertical-align: -6px; margin-right: 6px; }
+  .tag .icon { display: inline-flex; align-items: center; line-height: 0; }
   .ico .f{fill:#17213b}
   .ico .a{fill:#fff6dc}
   .ico .l{fill:none;stroke:#efa73e;stroke-width:3}
@@ -96,7 +96,7 @@
   .question { background: var(--card); border-radius: 22px; padding: clamp(14px, 2.4vw, 28px); max-width: 1100px; margin: 0 auto; }
   .prompt { color: var(--soft); font-weight: 700; margin-bottom: 8px; outline: none; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .tag { padding: 2px 10px; background: var(--grey); border-radius: 10px; font-size: 14px; color: var(--ink); font-weight: 700; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; line-height: 1.2; padding: 4px 12px; background: var(--grey); border-radius: 10px; font-size: 14px; color: var(--ink); font-weight: 700; }
   .statement { background: var(--grey); border-left: 6px solid var(--orange); border-radius: 10px; padding: 12px 14px; font-size: clamp(19px, 2.4vw, 24px); font-weight: 700; margin-bottom: 14px; }
   .statement .emoji { font-size: 32px; margin-right: 8px; vertical-align: middle; }
   .statement.emojis { font-size: clamp(34px, 6vw, 56px); letter-spacing: 6px; text-align: center; border-left-color: var(--navy); }

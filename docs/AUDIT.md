@@ -130,11 +130,12 @@ Ostatní otázky: redakčně bez zjištěné závady.
 ### Otázky, které vyžadují ověření (ponechány beze změny)
 | ID | Co ověřit |
 |---|---|
-| q0449 | Hláška „Odvolávám, co jsem odvolal…“ a její přiřazení k Pyšné princezně – nepodařilo se potvrdit. |
 | q0040 | Rok a počet pohádek v Drdových Českých pohádkách (zdroje se liší 1958/1959). |
 | q0030 | Rok 1860 u Tří zlatých vlasů potvrzen jen druhotným zdrojem. |
 | q0603, q0610, q0611 | Výkladové (spekulativní) otázky o původu příběhů – zvážit přeformulování nebo zařazení jako zajímavost. |
 | bez zdroje | q0452, q0453, q0454, q0455, q0456, q0457, q0458, q0459, q0460, q0603, q0604, q0606, q0607, q0608, q0609, q0610, q0611, q0612, q0613 |
+
+Potvrzeno autorkou (16. 12. 2026): q0449 – hláška „Odvolávám, co jsem odvolal…“ je z Pyšné princezny.
 
 ### Doporučení k obsahu (neprovedeno, rozhodnutí je na autorce)
 - Otázky o odborných databázích a webech (ATU, stránky D. L. Ashlimana, SurLaLune, Andersenovo centrum) netestují znalost pohádek. Doporučuji je dát do obtížnosti Znalec nebo vyřadit.

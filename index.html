@@ -30,6 +30,7 @@
   .regions { background: var(--black); color: var(--on-dark); border: 2px solid var(--orange); box-shadow: 0 0 0 5px var(--navy), 0 0 0 7px rgba(239, 167, 62, .45); margin: 22px 7px 0; }
   .regions legend { color: var(--on-dark); }
   .world { display: block; clear: both; width: 100%; height: auto; border-radius: 14px; background: #e9d9ac; }
+  .world.portrait { max-width: 600px; margin: 0 auto; }
   .world .area { fill: transparent; cursor: pointer; transition: fill .15s; }
   .world .area:hover { fill: rgba(255, 255, 255, .16); }
   .world .area.off { fill: rgba(23, 33, 59, .5); }
@@ -993,6 +994,8 @@ function regionPicker(onChange) {
       ["Německo", 830, 440, "l"], ["Belgie", 640, 425, "l"], ["Polsko", 1010, 335, "r"], ["Česko", 1050, 452, "r", 0, "CZ"],
       ["Slovensko", 1170, 525, "r"], ["Rusko", 1290, 265, "r"]] },
     AS: { image: "obrazky/mapa-asie.jpg", w: 1536, h: 1024, pins: [["Japonsko", 1370, 430, "l"], ["Korea", 1255, 505, "l"], ["Čína", 1060, 470, "l"], ["Indie", 570, 575, "r"], ["Irák", 250, 490, "r"]] },
+    NA: { image: "obrazky/mapa-severni-ameriky.jpg", w: 765, h: 1023, pins: [["Spojené státy americké", 440, 520, "r", 0, "NA", "USA"]] },
+    SA: { image: "obrazky/mapa-jizni-ameriky.jpg", w: 764, h: 1023, pins: [["Kolumbie", 235, 190, "r"], ["Argentina", 330, 640, "r"]] },
     AF: { image: "obrazky/mapa-afriky.jpg", w: 1312, h: 1199, pins: [["Egypt", 830, 175, "r"], ["Tanzanie", 930, 395, "r"], ["Jihoafrická republika", 700, 1000, "r", 0, "AF", "JAR"]] },
   };
   const contOf = (z) => (z === "Česko" ? "CZ" : CONTINENT_OF[z]);
@@ -1028,7 +1031,7 @@ function regionPicker(onChange) {
   const pinLayers = {};
   const dimLayers = {};
   for (const [code, m] of Object.entries(maps)) {
-    const svg = svgEl("svg", { viewBox: `0 0 ${m.w} ${m.h}`, class: "world", "aria-hidden": "true" });
+    const svg = svgEl("svg", { viewBox: `0 0 ${m.w} ${m.h}`, class: m.h > m.w ? "world portrait" : "world", "aria-hidden": "true" });
     if (m.image) svg.append(svgEl("image", { href: m.image, width: m.w, height: m.h })); else svg.innerHTML = art;
     if (code === "EU") {
       // oválek kolem Česka (klikací)
@@ -1038,7 +1041,7 @@ function regionPicker(onChange) {
       g.addEventListener("click", () => pick("Česko"));
       svg.append(g); nodes.push([g, "Česko"]);
       const hint = svgEl("text", { class: "hint", x: width - 30, y: height - 30, "text-anchor": "end" });
-      hint.textContent = "Severní a Jižní Amerika i Oceánie: vyber v seznamu pod mapou ↓";
+      hint.textContent = "Oceánie: vyber v seznamu pod mapou ↓";
       svg.append(hint);
     }
     // Ztmavení: po výběru země zůstane světlý jen kruh kolem ní a zbytek mapy se zatemní.
@@ -1085,7 +1088,7 @@ function regionPicker(onChange) {
   };
   showMap(svgs[region] ? region : "EU");
   const box = el("fieldset", { class: "regions" },
-    el("legend", {}, "Odkud pohádky pocházejí? Vyber stát kroužkem na mapě (Evropa, Asie, Afrika), celý světadíl tlačítkem, nebo celý svět."),
+    el("legend", {}, "Odkud pohádky pocházejí? Vyber stát kroužkem na mapě (Evropa, Asie, Afrika, Amerika), celý světadíl tlačítkem, nebo celý svět."),
     ...Object.values(svgs), el("div", { class: "chips" }, ...[WORLD, ...REGIONS].map(chip)));
   box.place = place;
   return box;

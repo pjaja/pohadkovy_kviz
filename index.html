@@ -46,10 +46,10 @@
   .regions .chip:not(:has(input:checked)):hover { background: rgba(239, 167, 62, .18); }
   .regions .chip small { font-weight: 400; }
   .world[hidden] { display: none; }
-  /* Plátno map: svět i světadíly leží přes sebe, při přechodu se mění jeho poměr stran */
-  .stage { position: relative; clear: both; width: 100%; margin: 0 auto; aspect-ratio: 3 / 2; transition: aspect-ratio .35s, max-width .35s; }
-  .stage .world { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transition: opacity .35s; }
-  .stage .world.fade { opacity: 0; }
+  .stage .world[hidden] { display: block; visibility: hidden; }
+  /* Plátno map: svět i světadíly leží přes sebe na plátně stále stejné velikosti */
+  .stage { position: relative; clear: both; width: 100%; margin: 0 auto; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 12px; background: #e9d9ac; }
+  .stage .world { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; background: none; border-radius: 0; transform-origin: 0 0; }
   .stage .pins { transition: opacity .25s; }
   .stage .zooming .pins, .stage .zooming .area { opacity: 0; pointer-events: none; }
   .world .pin.cont circle { r: 40px; }
@@ -59,7 +59,7 @@
   .back { position: absolute; top: 12px; right: 12px; z-index: 2; min-height: 44px; padding: 6px 18px; border-radius: 999px; border: 2px solid var(--orange); background: #17213b; color: #fff; font: 700 16px Georgia, "Times New Roman", serif; cursor: pointer; }
   .back:hover { background: var(--orange); color: var(--black); }
   .back[hidden] { display: none; }
-  @media (prefers-reduced-motion: reduce) { .stage, .stage .world, .stage .pins { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .stage .pins { transition: none; } }
   .world { cursor: default; }
   .world .pin { cursor: pointer; }
   .world .pin rect { fill: #17213b; stroke: #efa73e; stroke-width: 2.5; }
@@ -181,6 +181,45 @@
   .summary a { color: var(--navy); }
   footer { margin-top: 28px; font-size: 14px; color: var(--on-dark-soft); }
   footer a { color: var(--orange); }
+  /* Kompaktní vzhled: menší písmo i dlaždice, na počítači užší sloupec (mapy zhruba o třetinu menší) */
+  body { font-size: 15px; }
+  #app { padding: 12px; }
+  @media (min-width: 760px) { #app { max-width: min(940px, max(736px, 66.67vw)); } }
+  h1 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 2px; }
+  h2 { font-size: 20px; }
+  .lead { font-size: 15px; margin-bottom: 0; }
+  .regions, .options { margin-top: 10px; padding: 10px 12px; border-radius: 16px; }
+  .regions { margin: 12px 7px 0; }
+  .regions legend, .options legend { margin-bottom: 6px; font-size: 14px; }
+  .regions .chips { gap: 6px; margin-top: 8px; justify-content: center; }
+  .regions .chip { padding: 3px 10px; gap: 0; font-size: 12.5px; }
+  .back { top: 8px; right: 8px; min-height: 32px; padding: 3px 12px; font-size: 13px; }
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 10px; align-items: stretch; }
+  .options .chips { gap: 6px; }
+  .chip { min-height: 32px; padding: 3px 10px 3px 8px; font-size: 13px; border-radius: 9px; gap: 6px; }
+  .chip input { width: 16px; height: 16px; }
+  .level { flex: 1 1 100px; }
+  .level small { font-size: 11px; }
+  .kingdoms { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+  .kingdom { padding: 10px 6px; font-size: 14px; line-height: 1.25; border-radius: 14px; border-width: 2px; }
+  .kingdom .icon { margin-bottom: 4px; }
+  .kingdom small { font-size: 11.5px; line-height: 1.3; }
+  footer { font-size: 12px; }
+  .question { padding: 16px; border-radius: 16px; max-width: 760px; }
+  .question.has-pic { max-width: 100%; }
+  .statement { font-size: 18px; padding: 10px 12px; }
+  .statement .emoji { font-size: 24px; }
+  .statement.emojis { font-size: clamp(30px, 5vw, 42px); }
+  .excerpt { font-size: 16px; }
+  .single { max-height: 40vh; }
+  .answer { min-height: 44px; padding: 8px 12px; border-radius: 12px; border-width: 2px; }
+  .feedback { padding: 10px 12px; }
+  .feedback h2 { font-size: 18px; }
+  .primary { font-size: 16px; padding: 10px; border-radius: 12px; }
+  .secondary { font-size: 15px; padding: 8px; border-radius: 12px; }
+  .result .stars { font-size: 40px; }
+  .result .big { font-size: 34px; }
+  @media (max-width: 640px) { body { font-size: 14px; } #app { padding: 8px; } .mlist { gap: 6px; margin-top: 8px; } .mlist button { min-height: 40px; padding: 4px 6px 4px 10px; font-size: 13px; border-radius: 10px; } .kingdoms { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 </style>
 </head>
@@ -1007,7 +1046,6 @@ const pool = (cat) => Q.filter((q) => (cat === "mix" || q.c === cat) && q.l <= l
 function regionPicker(onChange) {
   const { w: width, h: height, art, areas } = window.EUROPE_MAP;
   const svgEl = (name, attrs = {}) => { const n = document.createElementNS("http://www.w3.org/2000/svg", name); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
-  const count = (code) => Q.filter((q) => code === WORLD.code || q.r === code || (code === "EU" && q.r === "CZ")).length;
   const totalOf = (z) => Q.filter((q) => q.z === z).length;
   const countOf = (z) => Q.filter((q) => q.z === z && q.l <= level).length;
   // Ilustrované mapy dodala uživatelka; kroužky po státech: [země, x, y, strana nápisu, svislý posun, kód světadílu, krátký název]
@@ -1068,58 +1106,49 @@ function regionPicker(onChange) {
       dim.classList.toggle("on", !!pin);
     }
   };
-  // Přechod mezi mapami: svět se přiblíží na světadíl a prolne do jeho podrobné mapy (a zpět obráceně).
+  // Přechod mezi mapami: svět se přibližuje ke světadílu a jeho podrobná mapa se v tomtéž pohybu prolíná z jeho místa na celé plátno (zpět obráceně).
+  // Animuje se jen transform a průhlednost celých vrstev, plátno nemění velikost, takže nic neposkočí ani neproblikne.
   const stage = el("div", { class: "stage" });
   const back = el("button", { class: "back", type: "button", onclick: () => choose(WORLD.code) }, "← Celý svět");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wait = (ms) => new Promise((done) => setTimeout(done, calm ? 0 : ms));
-  const FULL = [0, 0, 1536, 1024];
-  let shown = null, run = 0;
-  const setBox = (b) => svgs.WORLD.setAttribute("viewBox", b.join(" "));
-  const shape = (name) => {
-    const m = maps[name];
-    stage.style.aspectRatio = `${m.w} / ${m.h}`;
-    stage.style.maxWidth = m.h > m.w ? "600px" : "100%";
-  };
+  const ready = {};
+  for (const [code, m] of Object.entries(maps)) { const img = new Image(); img.src = m.image || "obrazky/mapa-evropy.jpg"; ready[code] = img.decode().catch(() => {}); }
+  let shown = null, run = 0, running = [];
   const only = (name) => {
-    for (const [code, m] of Object.entries(svgs)) { m.toggleAttribute("hidden", code !== name); m.classList.remove("fade", "zooming"); }
-    setBox(FULL); shape(name); back.hidden = name === "WORLD"; shown = name;
+    for (const a of running) a.cancel();
+    running = [];
+    for (const [code, m] of Object.entries(svgs)) { m.toggleAttribute("hidden", code !== name); m.classList.remove("zooming"); m.style.willChange = ""; }
+    back.hidden = name === "WORLD"; shown = name;
   };
-  const zoom = (from, to, ms, me) => new Promise((done) => {
-    const t0 = performance.now();
-    const step = (now) => {
-      if (me !== run) return done();
-      const t = calm ? 1 : Math.min(1, (now - t0) / ms), k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      setBox(from.map((v, i) => v + (to[i] - v) * k));
-      if (t < 1) requestAnimationFrame(step); else done();
-    };
-    requestAnimationFrame(step);
-  });
+  const smooth = (t, a, b) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const fly = (code, inward, ms) => {
+    const [bx, by, bw] = continents.find((c) => c.code === code).box, world = [], detail = [];
+    for (let n = 0; n <= 60; n++) {
+      const t = inward ? n / 60 : 1 - n / 60, e = (1 - Math.cos(Math.PI * t)) / 2;
+      // výřez světa: šířka se mění geometricky (rovnoměrný dojem přiblížení), střed přiblížení stojí na místě
+      const w = 1536 * Math.pow(bw / 1536, e), a = (1536 - w) / (1536 - bw), x = bx * a, y = by * a;
+      world.push({ transform: `scale(${1536 / w}) translate(${(-x / 1536) * 100}%, ${(-y / 1024) * 100}%)`, opacity: 1 - smooth(e, .82, 1) });
+      detail.push({ transform: `translate(${((bx - x) / w) * 100}%, ${((by - y) / (w / 1.5)) * 100}%) scale(${bw / w})`, opacity: smooth(e, .12, .75) });
+    }
+    const layers = [[svgs.WORLD, world], [svgs[code], detail]];
+    running = layers.map(([node, frames]) => {
+      node.removeAttribute("hidden"); node.classList.add("zooming"); node.style.willChange = "transform, opacity";
+      return node.animate(frames, { duration: calm ? 1 : ms, fill: "both", easing: "linear" });
+    });
+    return Promise.all(running.map((a) => a.finished));
+  };
   const showMap = async (name) => {
     if (!shown) return only(name);
     if (shown === name) return;
-    const prev = shown, me = ++run, world = svgs.WORLD;
+    const prev = shown, me = ++run;
+    only(prev);
     shown = name; back.hidden = name === "WORLD";
-    for (const [code, m] of Object.entries(svgs)) if (code !== "WORLD" && code !== prev) m.setAttribute("hidden", "");
-    if (prev !== "WORLD") {
-      // zpět: podrobná mapa se rozplyne a svět se oddálí
-      const box = continents.find((c) => c.code === prev).box;
-      shape("WORLD"); setBox(box); world.classList.add("zooming"); world.classList.remove("fade"); world.removeAttribute("hidden");
-      svgs[prev].classList.add("fade");
-      await wait(350); if (me !== run) return;
-      svgs[prev].setAttribute("hidden", "");
-      await zoom(box, FULL, name === "WORLD" ? 750 : 450, me); if (me !== run) return;
-      world.classList.remove("zooming");
-      if (name === "WORLD") return;
-    }
-    // dovnitř: přiblížení na světadíl, pak prolnutí do jeho mapy
-    world.removeAttribute("hidden"); world.classList.add("zooming");
-    await zoom(FULL, continents.find((c) => c.code === name).box, 850, me); if (me !== run) return;
-    const next = svgs[name];
-    next.classList.add("fade"); next.removeAttribute("hidden"); shape(name);
-    await wait(30); if (me !== run) return;
-    next.classList.remove("fade");
-    await wait(360); if (me !== run) return;
+    await Promise.race([ready[name], new Promise((done) => setTimeout(done, 1500))]);
+    if (me !== run) return;
+    try {
+      if (prev !== "WORLD") { await fly(prev, false, name === "WORLD" ? 1100 : 750); if (me !== run) return; only("WORLD"); shown = name; back.hidden = name === "WORLD"; }
+      if (name !== "WORLD") { await fly(name, true, 1200); if (me !== run) return; }
+    } catch { return; } // přechod přerušila další volba
     only(name);
   };
   const choose = (code, z = null) => {
@@ -1162,6 +1191,11 @@ function regionPicker(onChange) {
       svgs[code] = svg;
       continue;
     }
+    const f = Math.round(m.w * 0.022), soft = svgEl("mask", { id: `soft-${code}`, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: m.w, height: m.h });
+    const blur = svgEl("filter", { id: `blur-${code}`, filterUnits: "userSpaceOnUse", x: 0, y: 0, width: m.w, height: m.h }); blur.append(svgEl("feGaussianBlur", { stdDeviation: f / 2 }));
+    soft.append(svgEl("rect", { x: f, y: f, width: m.w - 2 * f, height: m.h - 2 * f, rx: f, fill: "#fff", filter: `url(#blur-${code})` }));
+    svg.prepend(blur, soft);
+    svg.querySelector("image").setAttribute("mask", `url(#soft-${code})`);
     // Ztmavení: po výběru země zůstane světlý jen kruh kolem ní a zbytek mapy se zatemní.
     const spotId = `spot-${code}`;
     const defs = svgEl("defs"); const grad = svgEl("radialGradient", { id: spotId, gradientUnits: "userSpaceOnUse", cx: 0, cy: 0, r: m.w * 0.17 });
@@ -1215,7 +1249,7 @@ function regionPicker(onChange) {
     const radio = el("input", { type: "radio", name: "region", checked: code === region && !country, onchange: () => choose(code) });
     if (color) radio.style.accentColor = color;
     radios.set(code, radio);
-    return el("label", { class: "chip", title: hint || "" }, radio, name, el("small", {}, `(${count(code)})`));
+    return el("label", { class: "chip", title: hint || "" }, radio, name);
   };
   stage.append(...Object.values(svgs), back);
   showMap(region === "CZ" ? "EU" : region);
@@ -1250,7 +1284,7 @@ function showHome() {
     cats.replaceChildren(...CATEGORIES.map((cat) => {
       const n = pool(cat.id).length;
       return el("button", { class: "kingdom", disabled: n === 0, onclick: () => startGame(cat) },
-        iconEl(cat.id, 72), cat.label,
+        iconEl(cat.id, 44), cat.label,
         el("small", {}, cat.hint), el("small", {}, n ? `${n} ${n === 1 ? "otázka" : n < 5 ? "otázky" : "otázek"}` : "pro tento výběr nejsou otázky"));
     }));
   };
@@ -1259,8 +1293,8 @@ function showHome() {
     el("h1", {}, "☀️ Pohádkový kvíz"),
     el("p", { class: "lead" }, "Znáš pohádky z knížek, filmů i večerníčků? Vyber si, co chceš hrát."),
     picker,
-    eraBox,
-    radioGroup("Úroveň obtížnosti", "level", LEVELS, level, (v) => { level = v; }, render, "level"),
+    el("div", { class: "filters" }, eraBox,
+      radioGroup("Úroveň obtížnosti", "level", LEVELS, level, (v) => { level = v; }, render, "level")),
     cats,
     el("footer", {}, `Celkem ${Q.length} otázek. Fakta pocházejí z české Wikipedie, z webů D. L. Ashlimana (Pittsburghská univerzita), SurLaLune Fairy Tales a BnF Fantasy, úryvky z Wikizdrojů (volná díla), obrázky z Wikimedia Commons (autor a licence se ukážou po odpovědi). Mapy: vlastní ilustrace. Vzhled vychází z kvízu Poznávání přírody.`),
   );

@@ -324,7 +324,80 @@
   }
  ],
  "zabiprinc": [],
- "kraska": [],
+ "kraska": [
+  {
+   "soubor": "Walter Crane Beauty and the Beast cover.jpg",
+   "autor": "Walter Crane",
+   "nazev": "Walter Crane Beauty and the Beast cover",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Walter_Crane_Beauty_and_the_Beast_cover.jpg",
+   "datum": "1874",
+   "cesta": "obrazky/odhal/kandidati/kraska-1.webp",
+   "sirka": 1021,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Walter Crane, illustration from Beauty and the Beast, 1875.jpg",
+   "autor": "Walter Crane",
+   "nazev": "Walter Crane, illustration from Beauty and the Beast, 1875",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Walter_Crane,_illustration_from_Beauty_and_the_Beast,_1875.jpg",
+   "datum": "1875",
+   "cesta": "obrazky/odhal/kandidati/kraska-2.webp",
+   "sirka": 1025,
+   "vyska": 1197
+  },
+  {
+   "soubor": "Beauty and the Beast MET DT11058.jpg",
+   "autor": "Walter Crane / Edmund Evans",
+   "nazev": "Beauty and the Beast",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Beauty_and_the_Beast_MET_DT11058.jpg",
+   "datum": "[ca. 1901]",
+   "cesta": "obrazky/odhal/kandidati/kraska-3.webp",
+   "sirka": 1025,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Beauty and the Beast, 1874.png",
+   "autor": "Walter Crane",
+   "nazev": "Beauty and the Beast, 1874",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Beauty_and_the_Beast,_1874.png",
+   "datum": "1874",
+   "cesta": "obrazky/odhal/kandidati/kraska-4.webp",
+   "sirka": 1200,
+   "vyska": 701
+  },
+  {
+   "soubor": "Beauty and the Beast-1874-0018.jpg",
+   "autor": "Walter Crane",
+   "nazev": "Beauty and the Beast-1874-0018",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Beauty_and_the_Beast-1874-0018.jpg",
+   "datum": "1874",
+   "cesta": "obrazky/odhal/kandidati/kraska-5.webp",
+   "sirka": 1040,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Beauty and the Beast-1874-0024.jpg",
+   "autor": "Walter Crane",
+   "nazev": "Beauty and the Beast-1874-0024",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Beauty_and_the_Beast-1874-0024.jpg",
+   "datum": "1874",
+   "cesta": "obrazky/odhal/kandidati/kraska-6.webp",
+   "sirka": 1029,
+   "vyska": 1200
+  }
+ ],
  "vila": [
   {
    "soubor": "Petite sirène de Copenhague (conforme à la loi danoise).JPG",
@@ -487,8 +560,154 @@
    "vyska": 798
   }
  ],
- "aladin": [],
- "alibaba": [],
+ "aladin": [
+  {
+   "soubor": "Arabian Nights - Letchford - 62.jpg",
+   "autor": "Albert Letchford",
+   "nazev": "Arabian Nights - Letchford - 62",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Arabian_Nights_-_Letchford_-_62.jpg",
+   "datum": "1897",
+   "cesta": "obrazky/odhal/kandidati/aladin-1.webp",
+   "sirka": 886,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Fairy tales from the Arabian nights - Batten illustration at page 407.png",
+   "autor": "John D. Batten",
+   "nazev": "Fairy tales from the Arabian nights - Batten illustration at page 407",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Fairy_tales_from_the_Arabian_nights_-_Batten_illustration_at_page_407.png",
+   "datum": "1915",
+   "cesta": "obrazky/odhal/kandidati/aladin-2.webp",
+   "sirka": 1200,
+   "vyska": 769
+  },
+  {
+   "soubor": "Fairy tales from the Arabian nights - Batten illustration at page 429.png",
+   "autor": "John D. Batten",
+   "nazev": "Fairy tales from the Arabian nights - Batten illustration at page 429",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Fairy_tales_from_the_Arabian_nights_-_Batten_illustration_at_page_429.png",
+   "datum": "1915",
+   "cesta": "obrazky/odhal/kandidati/aladin-3.webp",
+   "sirka": 1200,
+   "vyska": 1065
+  },
+  {
+   "soubor": "Fairy tales from the Arabian nights - Batten illustration at page 410.png",
+   "autor": "John D. Batten",
+   "nazev": "Fairy tales from the Arabian nights - Batten illustration at page 410",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Fairy_tales_from_the_Arabian_nights_-_Batten_illustration_at_page_410.png",
+   "datum": "1915",
+   "cesta": "obrazky/odhal/kandidati/aladin-4.webp",
+   "sirka": 879,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Fairy tales from the Arabian nights - Batten illustration at page 451.png",
+   "autor": "John D. Batten",
+   "nazev": "Fairy tales from the Arabian nights - Batten illustration at page 451",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Fairy_tales_from_the_Arabian_nights_-_Batten_illustration_at_page_451.png",
+   "datum": "1915",
+   "cesta": "obrazky/odhal/kandidati/aladin-5.webp",
+   "sirka": 1200,
+   "vyska": 1196
+  },
+  {
+   "soubor": "Fairy tales from the Arabian nights - Batten illustration at page 471.png",
+   "autor": "John D. Batten",
+   "nazev": "Fairy tales from the Arabian nights - Batten illustration at page 471",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Fairy_tales_from_the_Arabian_nights_-_Batten_illustration_at_page_471.png",
+   "datum": "1915",
+   "cesta": "obrazky/odhal/kandidati/aladin-6.webp",
+   "sirka": 1200,
+   "vyska": 1064
+  }
+ ],
+ "alibaba": [
+  {
+   "soubor": "5 Ali Baba 1314 Pierre Grosbois.jpg",
+   "autor": "Operacomique",
+   "nazev": "5 Ali Baba 1314 Pierre Grosbois",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:5_Ali_Baba_1314_Pierre_Grosbois.jpg",
+   "datum": "2014-05-10 20:41:40",
+   "cesta": "obrazky/odhal/kandidati/alibaba-1.webp",
+   "sirka": 1200,
+   "vyska": 759
+  },
+  {
+   "soubor": "Ali Baba 1911.jpg",
+   "autor": "Cines",
+   "nazev": "Ali Baba 1911",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Ali_Baba_1911.jpg",
+   "datum": "1911",
+   "cesta": "obrazky/odhal/kandidati/alibaba-2.webp",
+   "sirka": 1200,
+   "vyska": 826
+  },
+  {
+   "soubor": "Ali Baba in de schatkamer, RP-P-1950-806.jpg",
+   "autor": "Rijksmuseum",
+   "nazev": "Ali Baba in de schatkamer, RP-P-1950-806",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Ali_Baba_in_de_schatkamer,_RP-P-1950-806.jpg",
+   "datum": "1894",
+   "cesta": "obrazky/odhal/kandidati/alibaba-3.webp",
+   "sirka": 891,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Ali Baba ride, Trimper Amusements, Ocean City, Maryland LCCN2017712371.tif",
+   "autor": "John Margolies",
+   "nazev": "Ali Baba ride, Trimper Amusements, Ocean City, Maryland LCCN2017712371",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Ali_Baba_ride,_Trimper_Amusements,_Ocean_City,_Maryland_LCCN2017712371.tif",
+   "datum": "1985",
+   "cesta": "obrazky/odhal/kandidati/alibaba-4.webp",
+   "sirka": 846,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Apple II running game.jpg",
+   "autor": "Steven Walling",
+   "nazev": "Apple II running game",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Apple_II_running_game.jpg",
+   "datum": "2011-05-21",
+   "cesta": "obrazky/odhal/kandidati/alibaba-5.webp",
+   "sirka": 718,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Arabian Nights - Lalauze - 18 (cropped).jpg",
+   "autor": "Adolphe Lalauze",
+   "nazev": "Arabian Nights - Lalauze - 18 (cropped)",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Arabian_Nights_-_Lalauze_-_18_(cropped).jpg",
+   "datum": "1881",
+   "cesta": "obrazky/odhal/kandidati/alibaba-6.webp",
+   "sirka": 1012,
+   "vyska": 1200
+  }
+ ],
  "sindibad": [
   {
    "soubor": "Sinbad the sailor & other stories from the Arabian nights - Dulac color plate facing page 024.jpg",
@@ -651,7 +870,80 @@
    "vyska": 900
   }
  ],
- "anansi": [],
+ "anansi": [
+  {
+   "soubor": "Anansi-34.png",
+   "autor": "Pamela Colman Smith",
+   "nazev": "Anansi-34",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Anansi-34.png",
+   "datum": "1899",
+   "cesta": "obrazky/odhal/kandidati/anansi-1.webp",
+   "sirka": 918,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Kwaku Ananse Kintê 2026.jpg",
+   "autor": "Ananse1989",
+   "nazev": "Kwaku Ananse Kintê 2026",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Kwaku_Ananse_Kint%C3%AA_2026.jpg",
+   "datum": "2026-06-22",
+   "cesta": "obrazky/odhal/kandidati/anansi-2.webp",
+   "sirka": 900,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Ananse ntontan.png",
+   "autor": "Cropped by Pablo Busatto . Original file: Bosomba Amosah .",
+   "nazev": "Ananse ntontan",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Ananse_ntontan.png",
+   "datum": "2020-08-14",
+   "cesta": "obrazky/odhal/kandidati/anansi-3.webp",
+   "sirka": 896,
+   "vyska": 1024
+  },
+  {
+   "soubor": "Kwaku Ananse Kintê - Exposição ARPA - Vista 04.jpg",
+   "autor": "Ananse1989",
+   "nazev": "Kwaku Ananse Kintê - Exposição ARPA - Vista 04",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Kwaku_Ananse_Kint%C3%AA_-_Exposi%C3%A7%C3%A3o_ARPA_-_Vista_04.jpg",
+   "datum": "2023",
+   "cesta": "obrazky/odhal/kandidati/anansi-4.webp",
+   "sirka": 1200,
+   "vyska": 800
+  },
+  {
+   "soubor": "Kwaku Ananse Kintê - Exposição ARPA - Vista 03.jpg",
+   "autor": "Ananse1989",
+   "nazev": "Kwaku Ananse Kintê - Exposição ARPA - Vista 03",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Kwaku_Ananse_Kint%C3%AA_-_Exposi%C3%A7%C3%A3o_ARPA_-_Vista_03.jpg",
+   "datum": "2023",
+   "cesta": "obrazky/odhal/kandidati/anansi-5.webp",
+   "sirka": 1200,
+   "vyska": 800
+  },
+  {
+   "soubor": "KWAKU ANANSE ATELIÊ 05.jpg",
+   "autor": "Ananse1989",
+   "nazev": "KWAKU ANANSE ATELIÊ 05",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:KWAKU_ANANSE_ATELI%C3%8A_05.jpg",
+   "datum": "2026",
+   "cesta": "obrazky/odhal/kandidati/anansi-6.webp",
+   "sirka": 900,
+   "vyska": 1200
+  }
+ ],
  "saci": [
   {
    "soubor": "Saci perere.jpg",
@@ -1223,7 +1515,80 @@
    "vyska": 1200
   }
  ],
- "slavik": [],
+ "slavik": [
+  {
+   "soubor": "Edmund Dulac - The Nightingale 2.jpg",
+   "autor": "Edmund Dulac",
+   "nazev": "Edmund Dulac - The Nightingale 2",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Nightingale_2.jpg",
+   "datum": "1911",
+   "cesta": "obrazky/odhal/kandidati/slavik-1.webp",
+   "sirka": 960,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Edmund Dulac - The Nightingale 3.jpg",
+   "autor": "Edmund Dulac",
+   "nazev": "Edmund Dulac - The Nightingale 3",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Nightingale_3.jpg",
+   "datum": "1911",
+   "cesta": "obrazky/odhal/kandidati/slavik-2.webp",
+   "sirka": 957,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Edmund Dulac - The Nightingale 4.jpg",
+   "autor": "Edmund Dulac",
+   "nazev": "Edmund Dulac - The Nightingale 4",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Nightingale_4.jpg",
+   "datum": "1911",
+   "cesta": "obrazky/odhal/kandidati/slavik-3.webp",
+   "sirka": 951,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Edmund Dulac - The Nightingale 5.jpg",
+   "autor": "Edmund Dulac",
+   "nazev": "Edmund Dulac - The Nightingale 5",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Nightingale_5.jpg",
+   "datum": "1911",
+   "cesta": "obrazky/odhal/kandidati/slavik-4.webp",
+   "sirka": 957,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Stories from Hans Andersen - Edmund Dulac color plate at page 117.jpg",
+   "autor": "Edmund Dulac",
+   "nazev": "Stories from Hans Andersen - Edmund Dulac color plate at page 117",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Stories_from_Hans_Andersen_-_Edmund_Dulac_color_plate_at_page_117.jpg",
+   "datum": "1910",
+   "cesta": "obrazky/odhal/kandidati/slavik-5.webp",
+   "sirka": 955,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Stories from Hans Andersen - Edmund Dulac color plate at page 089.jpg",
+   "autor": "Edmund Dulac",
+   "nazev": "Stories from Hans Andersen - Edmund Dulac color plate at page 089",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Stories_from_Hans_Andersen_-_Edmund_Dulac_color_plate_at_page_089.jpg",
+   "datum": "1910",
+   "cesta": "obrazky/odhal/kandidati/slavik-6.webp",
+   "sirka": 956,
+   "vyska": 1200
+  }
+ ],
  "pinocchio": [
   {
    "soubor": "Carlo collodi, le avventura di pinocchio, con illustrazioni di attilio mussino, bemporad, firenze 1934.jpg",
@@ -1426,7 +1791,80 @@
    "vyska": 798
   }
  ],
- "rumpl": [],
+ "rumpl": [
+  {
+   "soubor": "\"Rumpelstiltskin's Parents,\" a painting by Nina Kossman.jpg",
+   "autor": "Nina Kossman (Нина Косман)",
+   "nazev": "\"Rumpelstiltskin's Parents,\" a painting by Nina Kossman",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:%22Rumpelstiltskin%27s_Parents,%22_a_painting_by_Nina_Kossman.jpg",
+   "datum": "2012-10-22",
+   "cesta": "obrazky/odhal/kandidati/rumpl-1.webp",
+   "sirka": 700,
+   "vyska": 499
+  },
+  {
+   "soubor": "25A6399 (32469634816).jpg",
+   "autor": "David from Washington, DC",
+   "nazev": "25A6399 (32469634816)",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:25A6399_(32469634816).jpg",
+   "datum": "2017-01-20 23:35",
+   "cesta": "obrazky/odhal/kandidati/rumpl-2.webp",
+   "sirka": 1200,
+   "vyska": 1014
+  },
+  {
+   "soubor": "Bernburg (Saale), der Märchengarten, Rumpelstilzchen-1.jpg",
+   "autor": "Dguendel",
+   "nazev": "Bernburg (Saale), der Märchengarten, Rumpelstilzchen-1",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Bernburg_(Saale),_der_M%C3%A4rchengarten,_Rumpelstilzchen-1.jpg",
+   "datum": "2023-06-18 10:34:32",
+   "cesta": "obrazky/odhal/kandidati/rumpl-3.webp",
+   "sirka": 800,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Bernburg (Saale), der Märchengarten, Rumpelstilzchen-2.jpg",
+   "autor": "Dguendel",
+   "nazev": "Bernburg (Saale), der Märchengarten, Rumpelstilzchen-2",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Bernburg_(Saale),_der_M%C3%A4rchengarten,_Rumpelstilzchen-2.jpg",
+   "datum": "2023-06-18 10:34:39",
+   "cesta": "obrazky/odhal/kandidati/rumpl-4.webp",
+   "sirka": 1200,
+   "vyska": 1124
+  },
+  {
+   "soubor": "Dülmen, Dernekamp, Holzskulptur -Märchenpfad- -- 2015 -- 7305.jpg",
+   "autor": "Dietmar Rabich",
+   "nazev": "Dülmen, Dernekamp, Holzskulptur -Märchenpfad- -- 2015 -- 7305",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Dernekamp,_Holzskulptur_-M%C3%A4rchenpfad-_--_2015_--_7305.jpg",
+   "datum": "Taken on 3 July 2015, 14:36",
+   "cesta": "obrazky/odhal/kandidati/rumpl-5.webp",
+   "sirka": 742,
+   "vyska": 1200
+  },
+  {
+   "soubor": "GermanClassroomWindows.jpg",
+   "autor": "jlwelsh",
+   "nazev": "GermanClassroomWindows",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:GermanClassroomWindows.jpg",
+   "datum": "2006-10-29 14:44",
+   "cesta": "obrazky/odhal/kandidati/rumpl-6.webp",
+   "sirka": 900,
+   "vyska": 1200
+  }
+ ],
  "zlatovlasky": [
   {
    "soubor": "Johnny Gruelle illustration - Rapunzel - Project Gutenberg etext 11027.jpg",

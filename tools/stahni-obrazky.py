@@ -34,7 +34,7 @@ def usable(page):
         return None
     meta = info.get("extmetadata", {})
     license_name = text(meta, "LicenseShortName")
-    if not OK_LICENSE.search(license_name) or info.get("width", 0) < 500 or info.get("height", 0) < 400:
+    if not OK_LICENSE.search(license_name) or info.get("width", 0) < 450 or info.get("height", 0) < 380:
         return None
     return {"soubor": page["title"][5:], "autor": text(meta, "Artist") or "neznámý autor", "nazev": text(meta, "ObjectName") or page["title"][5:],
             "licence": license_name, "licence_url": text(meta, "LicenseUrl"), "puvodni_url": info["descriptionurl"],
@@ -42,16 +42,22 @@ def usable(page):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    result = {}
+    meta_path = OUT + "/metadata.json"
+    result = json.load(open(meta_path, encoding="utf-8")) if os.path.exists(meta_path) else {}
     for story in json.load(open("tools/odhal-seznam.json", encoding="utf-8")):
         print(story["id"])
-        found, seen = [], set()
+        found = result.get(story["id"], [])
+        if len(found) >= 4:
+            continue
+        seen = {item["soubor"] for item in found}
         pages = []
         for name in story.get("files", []):
             pages += api(titles="File:" + name)
         for query in story["q"]:
-            pages += api(generator="search", gsrsearch="filetype:bitmap " + query, gsrnamespace="6", gsrlimit="8")
+            pages += api(generator="search", gsrsearch=query, gsrnamespace="6", gsrlimit="20")
         for page in pages:
+            if len(found) >= 6:
+                break
             item = usable(page)
             if not item or item["soubor"] in seen:
                 continue
@@ -66,9 +72,10 @@ def main():
             image.save(path, "WEBP", quality=82, method=6)
             item.update(cesta=path, sirka=image.width, vyska=image.height)
             found.append(item)
-            if len(found) == 4:
+            if len(found) >= 6:
                 break
         result[story["id"]] = found
+        print("  nalezeno", len(found))
     json.dump(result, open(OUT + "/metadata.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("celkem obrázků:", sum(map(len, result.values())), "· bez obrázku:", [k for k, v in result.items() if not v])
 

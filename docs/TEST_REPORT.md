@@ -16,7 +16,7 @@ Spuštěno na GitHub Actions (běh 50060288852, větev `atlas-3.0`, commit 36afd
 - Skutečný telefon a tablet, instalace na plochu, čtečka obrazovky.
 - Denní výzva a výběr sbírky ve hře Odhal pohádku nemají vlastní prohlížečový test.
 - Filtr mapy ověřen nastavením výběru v kódu, ne kliknutím do mapy.
-- Umístění všech nových států na mapě nebylo zkontrolováno pohledem.
+- Nové státy na mapách světadílů zkontrolovány jen částečně (Oceánie a jižní okraje map ne).
 - Věcná správnost starších otázek (viz CONTENT_REVIEW.md).
 
 ## Výpis z Chromia

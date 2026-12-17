@@ -38,7 +38,7 @@
     { code: "EU", name: "Evropa" }, { code: "CZ", name: "Česko" }, { code: "AS", name: "Asie" }, { code: "AF", name: "Afrika" },
     { code: "NA", name: "Severní Amerika" }, { code: "SA", name: "Jižní Amerika" }, { code: "OC", name: "Austrálie a Oceánie" },
   ];
-  const CONTINENT_OF = { "Dánsko": "EU", "Německo": "EU", "Francie": "EU", "Itálie": "EU", "Spojené království": "EU", "Rusko": "EU", "Polsko": "EU", "Belgie": "EU", "Slovensko": "EU", "Česko": "CZ", "Spojené státy americké": "NA", "Argentina": "SA", "Kolumbie": "SA", "Austrálie": "OC", "Japonsko": "AS", "Korea": "AS", "Čína": "AS", "Indie": "AS", "Irák": "AS", "Egypt": "AF", "Tanzanie": "AF", "Jihoafrická republika": "AF" };
+  const CONTINENT_OF = { "Dánsko": "EU", "Německo": "EU", "Francie": "EU", "Itálie": "EU", "Spojené království": "EU", "Rusko": "EU", "Polsko": "EU", "Belgie": "EU", "Slovensko": "EU", "Česko": "CZ", "Spojené státy americké": "NA", "Argentina": "SA", "Kolumbie": "SA", "Austrálie": "OC", "Japonsko": "AS", "Korea": "AS", "Čína": "AS", "Indie": "AS", "Irák": "AS", "Egypt": "AF", "Tanzanie": "AF", "Ghana": "AF", "Senegal": "AF", "Brazílie": "SA", "Uruguay": "SA", "Nový Zéland": "OC", "Jihoafrická republika": "AF" };
   const LENGTHS = { 5: "5 otázek", 10: "10 otázek", 20: "20 otázek", 0: "Nekonečná" };
 
   const inRegion = (q, region, country) =>

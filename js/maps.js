@@ -12,15 +12,15 @@ function regionPicker(sel, counts, onChange) {
   // Ilustrované mapy dodala uživatelka; kroužky po státech: [země, x, y, strana nápisu, svislý posun, kód světadílu, krátký název]
   const maps = {
     WORLD: { image: "obrazky/mapa-sveta.webp", w: 1536, h: 1024, pins: [] },
-    OC: { image: "obrazky/mapa-oceanie.webp", w: 1536, h: 1024, pins: [["Austrálie", 470, 480, "r", 0, "OC"]] },
+    OC: { image: "obrazky/mapa-oceanie.webp", w: 1536, h: 1024, pins: [["Austrálie", 470, 480, "r", 0, "OC"], ["Nový Zéland", 1190, 885, "r", 0, "OC"]] },
     EU: { image: "obrazky/mapa-evropy.webp", w: width, h: height, pins: [
       ["Dánsko", 735, 345, "l"], ["Spojené království", 470, 360, "l", 0, "EU", "Británie"], ["Francie", 560, 535, "l"], ["Itálie", 940, 720, "r"],
       ["Německo", 830, 440, "l"], ["Belgie", 640, 425, "l"], ["Polsko", 1010, 335, "r"], ["Česko", 1050, 452, "r", 0, "CZ"],
       ["Slovensko", 1170, 525, "r"], ["Rusko", 1290, 265, "r"]] },
     AS: { image: "obrazky/mapa-asie.webp", w: 1536, h: 1024, pins: [["Japonsko", 1370, 430, "l"], ["Korea", 1255, 505, "l"], ["Čína", 1060, 470, "l"], ["Indie", 570, 575, "r"], ["Irák", 250, 490, "r"]] },
     NA: { image: "obrazky/mapa-severni-ameriky.webp", w: 765, h: 1023, pins: [["Spojené státy americké", 440, 520, "r", 0, "NA", "USA"]] },
-    SA: { image: "obrazky/mapa-jizni-ameriky.webp", w: 764, h: 1023, pins: [["Kolumbie", 235, 190, "r"], ["Argentina", 330, 640, "r"]] },
-    AF: { image: "obrazky/mapa-afriky.webp", w: 1312, h: 1199, pins: [["Egypt", 830, 175, "r"], ["Tanzanie", 930, 395, "r"], ["Jihoafrická republika", 700, 1000, "r", 0, "AF", "JAR"]] },
+    SA: { image: "obrazky/mapa-jizni-ameriky.webp", w: 764, h: 1023, pins: [["Kolumbie", 235, 190, "r"], ["Brazílie", 520, 330, "r"], ["Uruguay", 500, 640, "r"], ["Argentina", 330, 640, "r"]] },
+    AF: { image: "obrazky/mapa-afriky.webp", w: 1312, h: 1199, pins: [["Egypt", 830, 175, "r"], ["Senegal", 185, 320, "r"], ["Ghana", 330, 465, "r"], ["Tanzanie", 930, 395, "r"], ["Jihoafrická republika", 700, 1000, "r", 0, "AF", "JAR"]] },
   };
   // Světadíly na mapě světa: poloha kroužku, klikací ovál [cx, cy, rx, ry] a výřez, na který se přiblíží [x, y, šířka, výška].
   const continents = [

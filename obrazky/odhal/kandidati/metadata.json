@@ -1,0 +1,429 @@
+{
+ "karkulka": [
+  {
+   "soubor": "Little Red Riding Hood c.1862 by Gustave Doré, 01.jpg",
+   "autor": "Chris Olszewski",
+   "nazev": "Little Red Riding Hood c.1862 by Gustave Doré, 01",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Little_Red_Riding_Hood_c.1862_by_Gustave_Dor%C3%A9,_01.jpg",
+   "datum": "2024-01-27 13:20:41",
+   "cesta": "obrazky/odhal/kandidati/karkulka-1.webp",
+   "sirka": 1200,
+   "vyska": 1023
+  }
+ ],
+ "popelka": [
+  {
+   "soubor": "MU KPB 022 Cinderella - Arthur Rackham 2.jpg",
+   "autor": "Arthur Rackham",
+   "nazev": "MU KPB 022 Cinderella - Arthur Rackham 2",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:MU_KPB_022_Cinderella_-_Arthur_Rackham_2.jpg",
+   "datum": "1919",
+   "cesta": "obrazky/odhal/kandidati/popelka-1.webp",
+   "sirka": 732,
+   "vyska": 997
+  }
+ ],
+ "snehurka": [
+  {
+   "soubor": "Snow White and the Seven Dwarfs, play (illustration facing page 214 crop).png",
+   "autor": "Charles Buckles Falls",
+   "nazev": "Snow White and the Seven Dwarfs, play (illustration facing page 214 crop)",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Snow_White_and_the_Seven_Dwarfs,_play_(illustration_facing_page_214_crop).png",
+   "datum": "Print date 1913",
+   "cesta": "obrazky/odhal/kandidati/snehurka-1.webp",
+   "sirka": 846,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Snow White and the Seven Dwarfs, play (illustration facing page 214).jpeg",
+   "autor": "Charles Buckles Falls",
+   "nazev": "Snow White and the Seven Dwarfs, play (illustration facing page 214)",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Snow_White_and_the_Seven_Dwarfs,_play_(illustration_facing_page_214).jpeg",
+   "datum": "Print date 1913",
+   "cesta": "obrazky/odhal/kandidati/snehurka-2.webp",
+   "sirka": 796,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Snow White and the Seven Dwarfs 1.png",
+   "autor": "neznámý autor",
+   "nazev": "Snow White and the Seven Dwarfs 1",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Snow_White_and_the_Seven_Dwarfs_1.png",
+   "datum": "",
+   "cesta": "obrazky/odhal/kandidati/snehurka-3.webp",
+   "sirka": 829,
+   "vyska": 553
+  },
+  {
+   "soubor": "Snow White and the Seven Dwarfs 2.png",
+   "autor": "neznámý autor",
+   "nazev": "Snow White and the Seven Dwarfs 2",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Snow_White_and_the_Seven_Dwarfs_2.png",
+   "datum": "",
+   "cesta": "obrazky/odhal/kandidati/snehurka-4.webp",
+   "sirka": 817,
+   "vyska": 562
+  }
+ ],
+ "ruzenka": [
+  {
+   "soubor": "Walter Crane - The sleeping Beauty.jpg",
+   "autor": "Walter Crane",
+   "nazev": "The sleeping Beauty",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Walter_Crane_-_The_sleeping_Beauty.jpg",
+   "datum": "1882",
+   "cesta": "obrazky/odhal/kandidati/ruzenka-1.webp",
+   "sirka": 707,
+   "vyska": 1200
+  }
+ ],
+ "pernik": [
+  {
+   "soubor": "Hansel and Gretel Kubel.jpg",
+   "autor": "Otto Kubel (1868 – 1951)",
+   "nazev": "Hansel and Gretel Kubel",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Hansel_and_Gretel_Kubel.jpg",
+   "datum": "1930",
+   "cesta": "obrazky/odhal/kandidati/pernik-1.webp",
+   "sirka": 510,
+   "vyska": 751
+  }
+ ],
+ "kocour": [
+  {
+   "soubor": "Gustave Doré Puss in Boots.jpg",
+   "autor": "Gustave Doré",
+   "nazev": "Gustave Doré Puss in Boots",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_Puss_in_Boots.jpg",
+   "datum": "1862",
+   "cesta": "obrazky/odhal/kandidati/kocour-1.webp",
+   "sirka": 500,
+   "vyska": 658
+  }
+ ],
+ "zabiprinc": [],
+ "kraska": [],
+ "vila": [],
+ "kacatko": [
+  {
+   "soubor": "Ugly Duckling 2.jpg",
+   "autor": "Alfred Walter Bayes, Dalziel Brothers",
+   "nazev": "Ugly Duckling 2",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Ugly_Duckling_2.jpg",
+   "datum": "1895",
+   "cesta": "obrazky/odhal/kandidati/kacatko-1.webp",
+   "sirka": 576,
+   "vyska": 574
+  }
+ ],
+ "cisar": [
+  {
+   "soubor": "Emperor Clothes 01.jpg",
+   "autor": "Vilhelm Pedersen (1820 - 1859)",
+   "nazev": "Emperor Clothes 01",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Emperor_Clothes_01.jpg",
+   "datum": "1849",
+   "cesta": "obrazky/odhal/kandidati/cisar-1.webp",
+   "sirka": 730,
+   "vyska": 562
+  }
+ ],
+ "aladin": [],
+ "alibaba": [],
+ "sindibad": [
+  {
+   "soubor": "Sinbad the sailor & other stories from the Arabian nights - Dulac color plate facing page 024.jpg",
+   "autor": "Edmund Dulac",
+   "nazev": "Sinbad the sailor & other stories from the Arabian nights - Dulac color plate facing page 024",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Sinbad_the_sailor_%26_other_stories_from_the_Arabian_nights_-_Dulac_color_plate_facing_page_024.jpg",
+   "datum": "1914",
+   "cesta": "obrazky/odhal/kandidati/sindibad-1.webp",
+   "sirka": 943,
+   "vyska": 1200
+  }
+ ],
+ "momotaro": [
+  {
+   "soubor": "Momotarō ehon.jpg",
+   "autor": "国立国会図書館",
+   "nazev": "Momotarō ehon",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Momotar%C5%8D_ehon.jpg",
+   "datum": "1804",
+   "cesta": "obrazky/odhal/kandidati/momotaro-1.webp",
+   "sirka": 1200,
+   "vyska": 843
+  }
+ ],
+ "opicikral": [],
+ "anansi": [],
+ "saci": [],
+ "babajaga": [],
+ "vasilisa": [],
+ "ohnivak": [],
+ "medvedi": [],
+ "zlatovlaska": [],
+ "otesanek": [],
+ "budulinek": [],
+ "dlouhy": [],
+ "hrasek": [
+  {
+   "soubor": "Edmund Dulac - Princess and pea.jpg",
+   "autor": "Edmund Dulac. Original uploader was BryanBot at en.wikipedia . Later version(s) were uploaded by DreamGuy at en.wikipedia .",
+   "nazev": "Edmund Dulac - Princess and pea",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_Princess_and_pea.jpg",
+   "datum": "1911 (24 November 2007 (first version); 8 June 2009 (last version))",
+   "cesta": "obrazky/odhal/kandidati/hrasek-1.webp",
+   "sirka": 906,
+   "vyska": 1200
+  }
+ ],
+ "slavik": [],
+ "pinocchio": [
+  {
+   "soubor": "Carlo collodi, le avventura di pinocchio, con illustrazioni di attilio mussino, bemporad, firenze 1934.jpg",
+   "autor": "Francesco Bini",
+   "nazev": "Carlo collodi, le avventura di pinocchio, con illustrazioni di attilio mussino, bemporad, firenze 1934",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Carlo_collodi,_le_avventura_di_pinocchio,_con_illustrazioni_di_attilio_mussino,_bemporad,_firenze_1934.jpg",
+   "datum": "2016-02-11 15:33:05",
+   "cesta": "obrazky/odhal/kandidati/pinocchio-1.webp",
+   "sirka": 874,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Autoritratto di Attilio Mussino.jpg",
+   "autor": "Attilio Mussino",
+   "nazev": "Autoritratto di Attilio Mussino",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Autoritratto_di_Attilio_Mussino.jpg",
+   "datum": "2017-01-04",
+   "cesta": "obrazky/odhal/kandidati/pinocchio-2.webp",
+   "sirka": 900,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Illustrazione per Le avventure di Capperina, Attilio Mussino, MUSLI, Torino, Italia.jpg",
+   "autor": "Simona Gallina",
+   "nazev": "Illustrazione per Le avventure di Capperina, Attilio Mussino, MUSLI, Torino, Italia",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Illustrazione_per_Le_avventure_di_Capperina,_Attilio_Mussino,_MUSLI,_Torino,_Italia.jpg",
+   "datum": "2024-09-29",
+   "cesta": "obrazky/odhal/kandidati/pinocchio-3.webp",
+   "sirka": 899,
+   "vyska": 1036
+  },
+  {
+   "soubor": "Diapositief glaspositief toverlantaarnplaat – reeks 010.828 – Pinokkio, II (naar C. Collodi, tekeningen van Mussino) – nr. 35, asset d2UiYnjiOWXJKXRaCp2QfktY.tif",
+   "autor": "Lichtbeelden Vereeniging (verspreider)",
+   "nazev": "Diapositief glaspositief toverlantaarnplaat – reeks 010.828 – Pinokkio, II (naar C. Collodi, tekeningen van Mussino) – nr. 35, asset d2UiYnjiOWXJKXRaCp2QfktY",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Diapositief_glaspositief_toverlantaarnplaat_%E2%80%93_reeks_010.828_%E2%80%93_Pinokkio,_II_(naar_C._Collodi,_tekeningen_van_Mussino)_%E2%80%93_nr._35,_asset_d2UiYnjiOWXJKXRaCp2QfktY.tif",
+   "datum": "1930",
+   "cesta": "obrazky/odhal/kandidati/pinocchio-4.webp",
+   "sirka": 1200,
+   "vyska": 1174
+  }
+ ],
+ "alenka": [],
+ "snehkralovna": [
+  {
+   "soubor": "Snow Queen 01.jpg",
+   "autor": "Vilhelm Pedersen",
+   "nazev": "Snow Queen 01",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Snow_Queen_01.jpg",
+   "datum": "1845-01-01",
+   "cesta": "obrazky/odhal/kandidati/snehkralovna-1.webp",
+   "sirka": 669,
+   "vyska": 493
+  }
+ ],
+ "carodejoz": [
+  {
+   "soubor": "The Wonderful Wizard of Oz, Dorothy gazed thoughtfully at the Scarecrow.jpg",
+   "autor": "W. W. Denslow",
+   "nazev": "The Wonderful Wizard of Oz, Dorothy gazed thoughtfully at the Scarecrow",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:The_Wonderful_Wizard_of_Oz,_Dorothy_gazed_thoughtfully_at_the_Scarecrow.jpg",
+   "datum": "1900",
+   "cesta": "obrazky/odhal/kandidati/carodejoz-1.webp",
+   "sirka": 865,
+   "vyska": 1200
+  }
+ ],
+ "brementi": [
+  {
+   "soubor": "Herrfurth Bremer Stadtmusikanten.jpg",
+   "autor": "Oskar Herrfurth",
+   "nazev": "Herrfurth Bremer Stadtmusikanten",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Herrfurth_Bremer_Stadtmusikanten.jpg",
+   "datum": "before 1934 date QS:P,+1934-00-00T00:00:00Z/7,P1326,+1934-00-00T00:00:00Z/9",
+   "cesta": "obrazky/odhal/kandidati/brementi-1.webp",
+   "sirka": 500,
+   "vyska": 786
+  },
+  {
+   "soubor": "Stadtmusikanten 3 Herrfurth 500x798.jpg",
+   "autor": "Oskar Herrfurth",
+   "nazev": "Stadtmusikanten 3 Herrfurth 500x798",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Stadtmusikanten_3_Herrfurth_500x798.jpg",
+   "datum": "before 1934 date QS:P,+1934-00-00T00:00:00Z/7,P1326,+1934-00-00T00:00:00Z/9",
+   "cesta": "obrazky/odhal/kandidati/brementi-2.webp",
+   "sirka": 500,
+   "vyska": 798
+  },
+  {
+   "soubor": "Stadtmusikanten 4 Herrfurth 500x795.jpg",
+   "autor": "Oskar Herrfurth",
+   "nazev": "Stadtmusikanten 4 Herrfurth 500x795",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Stadtmusikanten_4_Herrfurth_500x795.jpg",
+   "datum": "before 1934 date QS:P,+1934-00-00T00:00:00Z/7,P1326,+1934-00-00T00:00:00Z/9",
+   "cesta": "obrazky/odhal/kandidati/brementi-3.webp",
+   "sirka": 500,
+   "vyska": 795
+  },
+  {
+   "soubor": "Stadtmusikanten 6 Herrfurth 500x798.jpg",
+   "autor": "Oskar Herrfurth",
+   "nazev": "Stadtmusikanten 6 Herrfurth 500x798",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Stadtmusikanten_6_Herrfurth_500x798.jpg",
+   "datum": "before 1934 date QS:P,+1934-00-00T00:00:00Z/7,P1326,+1934-00-00T00:00:00Z/9",
+   "cesta": "obrazky/odhal/kandidati/brementi-4.webp",
+   "sirka": 500,
+   "vyska": 798
+  }
+ ],
+ "rumpl": [],
+ "zlatovlasky": [
+  {
+   "soubor": "Johnny Gruelle illustration - Rapunzel - Project Gutenberg etext 11027.jpg",
+   "autor": "Johnny Gruelle",
+   "nazev": "Johnny Gruelle illustration - Rapunzel - Project Gutenberg etext 11027",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Johnny_Gruelle_illustration_-_Rapunzel_-_Project_Gutenberg_etext_11027.jpg",
+   "datum": "1922",
+   "cesta": "obrazky/odhal/kandidati/zlatovlasky-1.webp",
+   "sirka": 700,
+   "vyska": 950
+  },
+  {
+   "soubor": "Arthur Rackham Rapunzel.jpg",
+   "autor": "Arthur Rackham",
+   "nazev": "Arthur Rackham Rapunzel",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Arthur_Rackham_Rapunzel.jpg",
+   "datum": "1909",
+   "cesta": "obrazky/odhal/kandidati/zlatovlasky-2.webp",
+   "sirka": 735,
+   "vyska": 1200
+  }
+ ],
+ "urashima": [
+  {
+   "soubor": "Jinjyoshogakukokugotokuhon-v3-p040&041.jpg",
+   "autor": "Japanese Ministry of Education",
+   "nazev": "Jinjyoshogakukokugotokuhon-v3-p040&041",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Jinjyoshogakukokugotokuhon-v3-p040%26041.jpg",
+   "datum": "1928",
+   "cesta": "obrazky/odhal/kandidati/urashima-1.webp",
+   "sirka": 1200,
+   "vyska": 902
+  }
+ ],
+ "kintaro": [
+  {
+   "soubor": "Kintoki Playing with a Bear (Kintoki kuma asobi), unsigned woodblock print, private collection.jpg",
+   "autor": "Wmpearl",
+   "nazev": "Kintoki Playing with a Bear (Kintoki kuma asobi), unsigned woodblock print, private collection",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Kintoki_Playing_with_a_Bear_(Kintoki_kuma_asobi),_unsigned_woodblock_print,_private_collection.jpg",
+   "datum": "19th century",
+   "cesta": "obrazky/odhal/kandidati/kintaro-1.webp",
+   "sirka": 548,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Torii Kiyomasu I - Kintoki Wrestling with a Black Bear, c. 1700, Honolulu Academy of Arts.jpg",
+   "autor": "Torii Kiyomasu",
+   "nazev": "Torii Kiyomasu I - Kintoki Wrestling with a Black Bear, c. 1700, Honolulu Academy of Arts",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Torii_Kiyomasu_I_-_Kintoki_Wrestling_with_a_Black_Bear,_c._1700,_Honolulu_Academy_of_Arts.jpg",
+   "datum": "circa 1700 date QS:P,+1700-00-00T00:00:00Z/9,P1480,Q5727902",
+   "cesta": "obrazky/odhal/kandidati/kintaro-2.webp",
+   "sirka": 690,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Kintarô droomt van zijn jeugd, RP-P-1958-587.jpg",
+   "autor": "Rijksmuseum",
+   "nazev": "Kintarô droomt van zijn jeugd, RP-P-1958-587",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Kintar%C3%B4_droomt_van_zijn_jeugd,_RP-P-1958-587.jpg",
+   "datum": "1829",
+   "cesta": "obrazky/odhal/kandidati/kintaro-3.webp",
+   "sirka": 1034,
+   "vyska": 1200
+  },
+  {
+   "soubor": "Taian 大安(A Good Day for Travelling) (BM 2008,3037.14203).jpg",
+   "autor": "Print artist:Utagawa Kuniyoshi (歌川国芳)",
+   "nazev": "Taian 大安(A Good Day for Travelling)",
+   "licence": "Public domain",
+   "licence_url": "",
+   "puvodni_url": "https://commons.wikimedia.org/wiki/File:Taian_%E5%A4%A7%E5%AE%89(A_Good_Day_for_Travelling)_(BM_2008,3037.14203).jpg",
+   "datum": "1860 (10th month)",
+   "cesta": "obrazky/odhal/kandidati/kintaro-4.webp",
+   "sirka": 808,
+   "vyska": 1200
+  }
+ ]
+}

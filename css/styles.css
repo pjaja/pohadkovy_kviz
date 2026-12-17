@@ -262,3 +262,31 @@ button.answer:not(:disabled):hover { border-color: var(--gold); background: var(
 }
 @media (max-height: 640px) and (min-width: 641px) { .start .rows { display: none; } #app:has(.start) { padding-bottom: 110px; } }
 @media (prefers-reduced-motion: reduce) { .stage .pins, .progress i { transition: none; } .celebration { display: none; } }
+
+/* Atlas pohádek */
+.atlas-menu .quick { min-height: 58px; }
+.emoji-ico { font-size: 28px; line-height: 1; }
+.panel { background: var(--paper); color: var(--ink); border-radius: 16px; padding: 14px; margin: 12px 0; }
+.panel summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.plain { padding-left: 18px; }
+.cards { list-style: none; padding: 0; margin: 10px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.card button, .card.locked { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; text-align: center; border-radius: 14px; border: 1px solid var(--gold); background: var(--cream); color: var(--ink); }
+.card.locked { border-style: dashed; background: transparent; color: var(--on-dark-soft); }
+.panel .card.locked { color: var(--soft); }
+.card .art { font-size: 38px; line-height: 1.2; }
+.big-art { font-size: 64px; text-align: center; margin: 0; }
+.pill { min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold); background: var(--cream); color: var(--ink); }
+.searchbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-weight: 700; color: var(--on-dark); margin-bottom: 8px; }
+.panel .field, .question .field { color: var(--ink); }
+.field input, .field select { min-height: 44px; padding: 6px 10px; font: inherit; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); width: 100%; }
+/* Odhal pohádku: rám drží poměr stran obrázku, takže mřížka sedí stejně na všech zařízeních. */
+.reveal-frame { position: relative; margin: 0 auto 8px; width: min(100%, calc(62vh * var(--ratio))); aspect-ratio: var(--ratio); }
+.reveal-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.tile { border: 2px solid var(--gold); border-radius: 0; padding: 0; background: var(--navy); transition: opacity .35s ease; }
+.tile:hover { background: #31497a; }
+.tile.open { opacity: 0; pointer-events: none; }
+.tiles-left { text-align: center; }
+.reveal-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }

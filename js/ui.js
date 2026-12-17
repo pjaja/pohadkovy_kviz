@@ -94,6 +94,7 @@ function showHome(focusTitle) {
       quick("kostka", "Náhodná výzva", "místo a oblast vybere los", startRandom),
       quick("chyby", "Procvičit chyby", wrong.length ? `čeká ${questionsWord(wrong.length)}` : "zatím žádné chyby", () => startGame(Game.shuffle(wrong).slice(0, 20), { label: "Procvičování chyb", repeat: true }), !wrong.length),
       quick("pohar", "Moje úspěchy", "rekordy a odznaky", showStats)),
+    atlasMenu(),
     miniMenu(),
     picker,
     el("div", { class: "filters" },
@@ -103,7 +104,7 @@ function showHome(focusTitle) {
     el("h2", { class: "onDark" }, "Okruhy otázek"),
     el("p", { class: "lead" }, "Můžeš zaškrtnout i několik okruhů najednou."),
     groupsBox,
-    el("footer", {}, `Celkem ${Q.length} otázek. Fakta vycházejí z české Wikipedie, z webů D. L. Ashlimana (Pittsburghská univerzita), SurLaLune Fairy Tales, BnF Fantasy a dalších uvedených zdrojů, úryvky z Wikizdrojů (volná díla). Autor a licence obrázku z Wikimedia Commons se ukážou po odpovědi; u ostatních obrázků zatím ověřeny nejsou. Mapy: vlastní ilustrace. Vzhled vychází z kvízu Poznávání přírody.`),
+    el("footer", {}, `Celkem ${Q.length} otázek. Fakta vycházejí z české Wikipedie, z anglické Wikipedie, Te Ara, z webů D. L. Ashlimana (Pittsburghská univerzita), SurLaLune Fairy Tales, BnF Fantasy a dalších uvedených zdrojů, úryvky z Wikizdrojů (volná díla). Autor a licence obrázku z Wikimedia Commons se ukážou po odpovědi; u ostatních obrázků zatím ověřeny nejsou. Mapy: vlastní ilustrace. Vzhled vychází z kvízu Poznávání přírody.`),
     start,
   );
   render();
@@ -131,7 +132,7 @@ function startDaily() {
 // Náhodná výzva: los vybere světadíl a skupinu okruhů, ve kterých je aspoň 10 otázek.
 function startRandom() {
   const options = [];
-  for (const r of ["CZ", "EU", "NA", "AS", "WORLD"]) for (const g of GROUPS) {
+  for (const r of Game.REGIONS.map((x) => x.code).concat("WORLD")) for (const g of GROUPS) {
     const cats = new Set(CATEGORIES.filter((c) => c.group === g.id).map((c) => c.id));
     const found = Game.filter(Q, { region: r, country: null, level: sel.level, era: 0, cats });
     if (Game.unique(found).length >= 10) options.push({ r, g, found });
@@ -196,7 +197,7 @@ function nextQuestion() {
   const title = el("h1", { class: "prompt", tabIndex: -1 }, game.endless ? `Otázka ${game.index}` : `Otázka ${game.index} z ${game.total}`);
   const emoji = q.c === "emoji";
   card.append(...[title,
-    el("div", { class: "tags" }, el("span", { class: "tag" }, iconEl(cat.id, 24), cat.label), el("span", { class: "tag" }, q.z || regionName(q.r)), el("span", { class: "tag" }, LEVELS[q.l][0])),
+    el("div", { class: "tags" }, el("span", { class: "tag" }, iconEl(cat.id, 24), cat.label), el("span", { class: "tag" }, q.z || q.o || regionName(q.r)), el("span", { class: "tag" }, LEVELS[q.l][0])),
     emoji
       ? el("div", { class: "statement" }, "Který film nebo seriál je zašifrovaný v emoji?", el("span", { class: "emojis", role: "img", "aria-label": `Hádanka: ${q.q}` }, q.q))
       : el("p", { class: "statement" }, q.q),
@@ -265,6 +266,7 @@ function answer(q, chosen, buttons, card, shownAt, e) {
     q.s ? el("li", {}, link(wiki(q.s), `Wikipedie – ${q.s}`)) : null,
     q.src ? el("li", {}, "Úryvek: ", link(`https://cs.wikisource.org/wiki/${encodeURIComponent(q.src.replace(/ /g, "_")).replace(/%2F/g, "/")}`, `Wikizdroje – ${q.src}`)) : null,
     credit ? el("li", {}, "Obrázek: ", link(imgPage(q.img), `Wikimedia Commons – ${credit[0]}, ${credit[1]}`)) : null,
+    q.u2 ? el("li", {}, link(q.u2, q.un2 || q.u2)) : null,
     q.pic ? el("li", {}, "Obrázek: autor a licence zatím nejsou ověřeny.") : null,
   ].filter(Boolean);
   card.append(...[el("div", { class: `feedback ${right ? "good" : "bad"}` },
@@ -367,4 +369,5 @@ function showStats() {
   title.querySelector("h1").focus({ preventScroll: true });
 }
 
+Store.migrate();
 showHome();

@@ -1,3 +1,15 @@
+# 3.0 – 2026-12-17
+- Nová sekce Atlas pohádek: Prozkoumat svět, Pohádkové sbírky (16), Postavy a předměty (hledání a filtry), Moje sbírka (35 kartiček).
+- Nová hra Odhal pohádku (32 obrázků, mřížka 3×3, denní výzva, opakování, statistiky, historie, stažení pro offline).
+- 63 nových otázek se zdroji, nový okruh Mýty a legendy světa.
+- Nové státy na mapě: Finsko, Etiopie, Írán, Filipíny, Indonésie, Mexiko, Guatemala, Peru.
+- Náhodná výzva vybírá ze všech světadílů.
+- Service worker: nová verze mezipaměti; uložený postup zachován a doplněn o kartičky.
+
+---
+
+# Starší záznamy
+
 # Změny – verze 2.0 (větev dokonceni-2.0, nezveřejněno)
 
 ## Obrázky

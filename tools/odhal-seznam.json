@@ -1,0 +1,359 @@
+[
+ {
+  "id": "karkulka",
+  "files": [
+   "Little Red Riding Hood c.1862 by Gustave Doré, 01.jpg"
+  ],
+  "q": [
+   "Red Riding Hood wolf Doré",
+   "Rotkäppchen Offterdinger",
+   "Red Riding Hood Jessie Willcox Smith"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "popelka",
+  "files": [
+   "MU KPB 022 Cinderella - Arthur Rackham 2.jpg"
+  ],
+  "q": [
+   "Cinderella Doré",
+   "Aschenputtel",
+   "Cinderella Rackham"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "snehurka",
+  "q": [
+   "Snow White seven dwarfs illustration",
+   "Schneewittchen Illustration Franz Jüttner"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "ruzenka",
+  "files": [
+   "Walter Crane - The sleeping Beauty.jpg"
+  ],
+  "q": [
+   "Dornröschen",
+   "Sleeping Beauty Doré"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "pernik",
+  "files": [
+   "Hansel and Gretel Kubel.jpg"
+  ],
+  "q": [
+   "Hänsel und Gretel",
+   "Hansel Gretel Rackham"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "kocour",
+  "files": [
+   "Gustave Doré Puss in Boots.jpg"
+  ],
+  "q": [
+   "Puss in Boots",
+   "Chat botté Doré"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "zabiprinc",
+  "q": [
+   "Frog Prince Walter Crane illustration",
+   "Froschkönig Zeichnung"
+  ],
+  "cats": [
+   "The Frog Prince",
+   "Der Froschkönig",
+   "Illustrations of The Frog Prince"
+  ]
+ },
+ {
+  "id": "kraska",
+  "q": [
+   "Beauty and the Beast Walter Crane",
+   "Beauty Beast Dulac",
+   "Beauty Beast Goble"
+  ],
+  "cats": [
+   "Beauty and the Beast",
+   "Beauty and the Beast in illustration"
+  ]
+ },
+ {
+  "id": "vila",
+  "files": [
+   "Vilhelm Pedersen-Little mermaid.jpg"
+  ],
+  "q": [
+   "Little Mermaid Dulac",
+   "Little Mermaid illustration",
+   "lille havfrue"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "kacatko",
+  "files": [
+   "Ugly Duckling 2.jpg"
+  ],
+  "q": [
+   "Ugly Duckling",
+   "grimme ælling"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "cisar",
+  "files": [
+   "Emperor Clothes 01.jpg"
+  ],
+  "q": [
+   "Emperor's New Clothes",
+   "Keiserens nye Klæder"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "aladin",
+  "q": [
+   "Aladdin magician Dulac",
+   "Aladdin Arabian Nights illustration"
+  ],
+  "cats": [
+   "Aladdin",
+   "Aladdin in art"
+  ]
+ },
+ {
+  "id": "alibaba",
+  "q": [
+   "Ali Baba thieves",
+   "Forty Thieves Arabian Nights"
+  ],
+  "cats": [
+   "Ali Baba",
+   "Ali Baba and the Forty Thieves"
+  ]
+ },
+ {
+  "id": "sindibad",
+  "q": [
+   "Sindbad roc",
+   "Sinbad Parrish",
+   "Sindbad Dulac"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "momotaro",
+  "q": [
+   "Momotaro",
+   "Momotarō ukiyo-e"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "opicikral",
+  "q": [
+   "Sun Wukong",
+   "Journey to the West Monkey"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "anansi",
+  "q": [
+   "Ananse spider story",
+   "Jamaican song and story"
+  ],
+  "cats": [
+   "Anansi"
+  ]
+ },
+ {
+  "id": "saci",
+  "q": [
+   "Saci Pererê",
+   "Saci"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "babajaga",
+  "q": [
+   "Baba Yaga Bilibin",
+   "Баба-Яга Билибин",
+   "Baba Yaga"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "vasilisa",
+  "q": [
+   "Vasilisa Bilibin",
+   "Василиса Прекрасная"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "ohnivak",
+  "q": [
+   "Жар-птица Билибин",
+   "Firebird Bilibin",
+   "Ivan Tsarevich Firebird"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "medvedi",
+  "q": [
+   "Story of the Three Bears Brooke",
+   "Goldilocks Rackham"
+  ],
+  "cats": [
+   "Goldilocks and the Three Bears"
+  ]
+ },
+ {
+  "id": "zlatovlaska",
+  "q": [
+   "Scheiner pohádky",
+   "Zlatovláska"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "otesanek",
+  "q": [
+   "Otesánek",
+   "Artuš Scheiner"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "budulinek",
+  "q": [
+   "Budulínek"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "dlouhy",
+  "q": [
+   "Dlouhý Široký",
+   "Long Broad Sharpsight"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "hrasek",
+  "files": [
+   "Edmund Dulac - Princess and pea.jpg"
+  ],
+  "q": [
+   "Princess and the Pea",
+   "Prinsessen paa Ærten"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "slavik",
+  "q": [
+   "Nattergalen Pedersen",
+   "Nightingale Andersen Dulac"
+  ],
+  "cats": [
+   "The Nightingale (fairy tale)"
+  ]
+ },
+ {
+  "id": "pinocchio",
+  "files": [
+   "Pinocchio visto da Enrico Mazzanti (1883).jpg"
+  ],
+  "q": [
+   "Pinocchio Attilio Mussino"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "alenka",
+  "files": [
+   "Cheshire Cat Tenniel.png"
+  ],
+  "q": [
+   "Tenniel Alice",
+   "Alice Wonderland Rackham"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "snehkralovna",
+  "files": [
+   "Snow Queen 01.jpg"
+  ],
+  "q": [
+   "Snow Queen Dulac",
+   "Snedronningen"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "carodejoz",
+  "files": [
+   "The Wonderful Wizard of Oz, Dorothy gazed thoughtfully at the Scarecrow.jpg"
+  ],
+  "q": [
+   "Wizard of Oz Denslow"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "brementi",
+  "q": [
+   "Bremer Stadtmusikanten Illustration Oskar Herrfurth"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "rumpl",
+  "q": [
+   "Rumpelstiltskin Gruelle"
+  ],
+  "cats": [
+   "Rumpelstiltskin"
+  ]
+ },
+ {
+  "id": "zlatovlasky",
+  "q": [
+   "Rapunzel"
+  ],
+  "hotovo": true
+ },
+ {
+  "id": "urashima",
+  "q": [
+   "Urashima ukiyo-e turtle"
+  ],
+  "cats": [
+   "Urashima Tarō"
+  ]
+ },
+ {
+  "id": "kintaro",
+  "q": [
+   "Kintaro ukiyo-e bear"
+  ],
+  "hotovo": true
+ }
+]

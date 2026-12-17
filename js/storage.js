@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
   const KEY = "pohadkovy-kviz-v1";
-  const empty = () => ({ rounds: 0, answered: 0, correct: 0, bestStreak: 0, byCat: {}, records: {}, wrong: [], seen: [], countries: [], perfect: 0, daily: {}, badges: [], mini: {} });
+  const empty = () => ({ rounds: 0, answered: 0, correct: 0, bestStreak: 0, byCat: {}, records: {}, wrong: [], seen: [], countries: [], perfect: 0, daily: {}, badges: [], mini: {}, cards: [], reveal: {} });
   const GAME = `${KEY}-hra`;
   const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
   // Z uložených dat se převezme jen to, co má správný typ; zbytek dostane výchozí hodnotu.
@@ -26,6 +26,17 @@
       catch { root.localStorage.setItem(`${KEY}-poskozena`, text); } // poškozený záznam se neztratí
     }
   } catch { /* úložiště není dostupné */ }
+  // Starší záznamy kartičky neznaly: odemknou se za otázky, které hráč viděl a naposledy zodpověděl správně.
+  const unlock = (ids) => {
+    const fresh = ids.filter((id) => !data.cards.includes(id));
+    data.cards.push(...fresh);
+    return fresh;
+  };
+  const migrate = () => {
+    if (!root.Atlas || !root.QUESTIONS) return;
+    const right = new Set(data.seen.filter((id) => !data.wrong.includes(id)));
+    if (right.size) unlock(root.QUESTIONS.filter((q) => right.has(q.id)).flatMap(root.Atlas.cardsFor));
+  };
   const save = () => { try { root.localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* bez ukládání */ } };
   const inGroup = (d, group) => root.Game.CATEGORIES.filter((c) => c.group === group).reduce((n, c) => n + ((d.byCat[c.id] || {}).correct || 0), 0);
   const BADGES = [
@@ -52,6 +63,7 @@
         if (q.r === "CZ") data.czech = (data.czech || 0) + 1;
         if (q.z && !data.countries.includes(q.z)) data.countries.push(q.z);
         data.bestStreak = Math.max(data.bestStreak, streak);
+        if (root.Atlas) unlock(root.Atlas.cardsFor(q));
       } else data.wrong.push(q.id);
       data.seen = [...data.seen.filter((id) => id !== q.id), q.id].slice(-300);
       save();
@@ -79,9 +91,24 @@
       if (best) { data.mini[id] = { score, total }; save(); }
       return best && !!old;
     },
+    // Jeden dohraný obrázek hry Odhal pohádku.
+    reveal(item, { solved, open, score, day }) {
+      const r = data.reveal;
+      r.played = (r.played || 0) + 1;
+      r.solved = (r.solved || 0) + (solved ? 1 : 0);
+      r.points = (r.points || 0) + score;
+      r.missed = (r.missed || []).filter((id) => id !== item.id);
+      if (!solved) r.missed.push(item.id);
+      r.history = [{ id: item.id, solved, open, score, date: day }, ...(r.history || [])].slice(0, 50);
+      const fresh = solved && item.card ? unlock([item.card]) : [];
+      save();
+      return fresh;
+    },
+    revealDaily(day, result) { (data.reveal.daily ||= {})[day] ||= result; save(); },
     saveGame(g) { try { root.localStorage.setItem(GAME, JSON.stringify(g)); } catch { /* bez ukládání */ } },
     loadGame() { try { return JSON.parse(root.localStorage.getItem(GAME)); } catch { return null; } },
     clearGame() { try { root.localStorage.removeItem(GAME); } catch { /* bez ukládání */ } },
+    migrate() { const before = data.cards.length; migrate(); if (data.cards.length > before) save(); },
     reset() { data = empty(); save(); this.clearGame(); },
   };
 })(window);

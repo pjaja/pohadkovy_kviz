@@ -132,6 +132,63 @@ const check = (ok, label, extra = "") => { ok ? passed++ : failed++; console.log
   check((await page.locator("h1.big").textContent()) === "10 z 15", "Hádej z nápověd – bodování");
   await context.close();
 
+  // Atlas
+  ({ context, page } = await open());
+  for (const [label, run] of [["Prozkoumat svět", "showExplore()"], ["Sbírky", "showCollections()"], ["Katalog", "showCatalog()"], ["Moje sbírka", "showMyCards()"], ["Odhal pohádku", "showRevealMenu()"]]) {
+    await page.evaluate(run);
+    check((await page.locator("#app h1").count()) === 1 && (await page.locator(".card, .field, .panel").count()) > 0, label);
+  }
+  await page.evaluate(() => showExplore());
+  const all = await page.locator(".panel h2").textContent();
+  await page.locator(".mlist button, .world .area, .pin").first().waitFor({ state: "attached" });
+  await page.evaluate(() => { atlasSel.region = "AF"; atlasSel.country = "Ghana"; document.querySelector(".panel").remove(); showExplore(); });
+  check(all === "Celý svět" && (await page.locator(".panel h2").textContent()) === "Ghana" && (await page.locator(".panel .card").count()) === 1, "mapa v atlasu filtruje obsah");
+  await page.evaluate(() => showCatalog());
+  await page.locator("input[type=search]").fill("sipk");
+  const none = await page.locator(".cards li").count();
+  await page.locator("input[type=search]").fill("karkul");
+  check(none === 0 && (await page.locator(".cards li").count()) === 1, "vyhledávání v katalogu bez diakritiky");
+  await page.locator("input[type=search]").fill("");
+  await page.locator("select").nth(1).selectOption("OC");
+  check((await page.locator(".cards li").count()) === 3, "filtr podle původu");
+  await page.evaluate(() => { localStorage.clear(); });
+  await page.evaluate(() => { localStorage.setItem("pohadkovy-kviz-v1", JSON.stringify({ rounds: 1, answered: 1, correct: 1, seen: ["q0635"], wrong: [] })); });
+  await page.reload();
+  check(await page.evaluate(() => Store.data.cards.includes("anansi") && Store.data.rounds === 1), "starší záznam: kartičky se doplní, historie zůstane");
+  await page.evaluate(() => { localStorage.clear(); });
+  await page.reload();
+  await page.evaluate(() => { const q = Q.find((x) => x.id === "q0635"); Store.answer(q, true, 1); });
+  check(await page.evaluate(() => Store.data.cards.join() === "anansi"), "správná odpověď odemkne kartičku");
+  await page.evaluate(() => startReveal(REVEAL.slice(0, 2)));
+  check((await page.locator(".answer:not(:disabled)").count()) === 0 && (await page.locator(".tile").count()) === 9, "Odhal pohádku: před prvním polem nejde hádat");
+  await page.locator(".tile").first().press("Enter");
+  check((await page.locator(".answer:not(:disabled)").count()) === 4, "pole jde odkrýt klávesnicí");
+  const right = await page.evaluate(() => REVEAL[0].answer);
+  await page.locator(`.answer:not([value="${right}"])`).first().click();
+  check((await page.locator(".answer:not(:disabled)").count()) === 0, "po chybě se čeká na další pole");
+  await page.locator(".reveal-tools button").first().click();
+  await page.locator(`.answer[value="${right}"]`).click();
+  check((await page.locator(".feedback h2").textContent()).includes("100 bodů"), "bodování po dvou polích");
+  await page.locator(".feedback ~ .primary, .question .primary").first().click();
+  for (let i = 0; i < 9; i++) await page.locator(".tile:not(.open)").first().click();
+  const second = await page.evaluate(() => REVEAL[1].answer);
+  await page.locator(`.answer[value="${second}"]`).click();
+  check((await page.locator(".feedback h2").textContent()).includes("20 bodů"), "celý obrázek = 20 bodů");
+  await page.reload();
+  check(await page.evaluate(() => Store.data.reveal.played === 2 && Store.data.reveal.points === 120 && Store.data.reveal.history.length === 2), "výsledky hry se uloží");
+  const sizes = await page.evaluate(async () => { const bad = []; for (const x of REVEAL) { const i = new Image(); i.src = x.img; try { await i.decode(); if (i.naturalWidth !== x.w || i.naturalHeight !== x.h) bad.push(x.id); } catch { bad.push(x.id); } } return bad; });
+  check(!sizes.length, "všechny obrázky hry se načtou bez deformace", sizes.join(" "));
+  if (name === "chromium") {
+    ({ context, page } = await open({ serviceWorkers: "allow" }));
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.evaluate(() => showRevealMenu());
+    await page.locator("button", { hasText: "bez připojení" }).click();
+    await page.locator("button", { hasText: "Obrázky jsou uložené" }).waitFor();
+    await context.setOffline(true);
+    check(await page.evaluate(async () => { for (const x of REVEAL) { const r = await fetch(x.img).catch(() => null); if (!r?.ok) return false; } return true; }), "stažené obrázky hry fungují bez připojení");
+  }
+  await context.close();
+
   // Šířky displeje a velikost dotykových prvků
   for (const [w, h] of [[320, 640], [360, 740], [375, 667], [390, 844], [430, 932], [768, 1024], [1024, 768], [1440, 900], [844, 390]]) {
     ({ context, page } = await open({ viewport: { width: w, height: h }, hasTouch: w < 800 }));
@@ -146,7 +203,7 @@ const check = (ok, label, extra = "") => { ok ? passed++ : failed++; console.log
       if (r.small.length) problems.push(`${screen}: malé prvky ${[...new Set(r.small)].join(", ")}`);
     };
     await audit("domů");
-    for (const [screen, run] of [["šaty", "startGame([Q.find(q=>q.c==='princezny')],{label:'t'})"], ["mapa JA", "sel.region='SA';showHome()"], ["mapa Afriky", "sel.region='AF';showHome()"], ["statistiky", "showStats()"], ["děj", "startMini('dej')"], ["nápovědy", "startMini('napovedy')"], ["dlouhá otázka", "startGame([...Q].sort((a,b)=>(b.q+b.a+b.w.join('')).length-(a.q+a.a+a.w.join('')).length).slice(0,1),{label:'t'})"]]) {
+    for (const [screen, run] of [["šaty", "startGame([Q.find(q=>q.c==='princezny')],{label:'t'})"], ["mapa JA", "sel.region='SA';showHome()"], ["mapa Afriky", "sel.region='AF';showHome()"], ["statistiky", "showStats()"], ["děj", "startMini('dej')"], ["nápovědy", "startMini('napovedy')"], ["atlas", "showExplore()"], ["katalog", "showCatalog()"], ["moje sbírka", "showMyCards()"], ["sbírky", "showCollections()"], ["odhal menu", "showRevealMenu()"], ["odhal hra", "startReveal([REVEAL[0]])"], ["dlouhá otázka", "startGame([...Q].sort((a,b)=>(b.q+b.a+b.w.join('')).length-(a.q+a.a+a.w.join('')).length).slice(0,1),{label:'t'})"]]) {
       await page.evaluate(run);
       await audit(screen);
     }
@@ -158,7 +215,7 @@ const check = (ok, label, extra = "") => { ok ? passed++ : failed++; console.log
   try {
     const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
     ({ context, page } = await open({ reducedMotion: "reduce" }));
-    for (const [screen, run] of [["domů", "0"], ["otázka", "startGame(Game.pick(Q,2),{label:'t'})"], ["po odpovědi", "document.querySelector('.answer').click()"], ["statistiky", "showStats()"], ["nová hra", "startMini('dej')"]]) {
+    for (const [screen, run] of [["domů", "0"], ["otázka", "startGame(Game.pick(Q,2),{label:'t'})"], ["po odpovědi", "document.querySelector('.answer').click()"], ["statistiky", "showStats()"], ["nová hra", "startMini('dej')"], ["atlas", "showExplore()"], ["katalog", "showCatalog()"], ["moje sbírka", "showMyCards()"], ["odhal menu", "showRevealMenu()"], ["odhal hra", "startReveal([REVEAL[0]])"]]) {
       await page.evaluate(run); await wait(page, 500);
       await page.evaluate(axe);
       const v = await page.evaluate(async () => (await window.axe.run({ runOnly: ["wcag2a", "wcag2aa", "wcag21aa"] })).violations.map((x) => `${x.id} (${x.nodes.length}: ${x.nodes[0].target})`));

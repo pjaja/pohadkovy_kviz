@@ -3,6 +3,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const Game = require("../js/game.js");
 const root = path.join(__dirname, "..");
+const COLLECTIONS = new Set(require("../js/atlas-data.js").COLLECTIONS.map((c) => c.id));
 const box = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "js/data.js"), "utf8"), box);
 const { QUESTIONS: Q, IMAGES, PICS } = box.window;
@@ -25,7 +26,9 @@ for (const [i, q] of Q.entries()) {
   if (!["CZ", "EU", "NA", "SA", "AS", "AF", "OC"].includes(q.r)) err(`neplatný světadíl „${q.r}“`);
   if (q.z && !Game.CONTINENT_OF[q.z]) err(`neznámá země „${q.z}“`);
   if (q.z && Game.CONTINENT_OF[q.z] && Game.CONTINENT_OF[q.z] !== q.r) warn(`země ${q.z} neodpovídá světadílu ${q.r}`);
-  if (!q.z) warn("chybí země");
+  if (!q.z && !q.o) warn("chybí země i oblast");
+  if (q.t && q.t.some((t) => !COLLECTIONS.has(t))) err(`neznámá sbírka v „t“`);
+  if (q.c === "myty" && (!q.kt || !q.typ || !q.u || !q.t)) err("nová otázka musí mít tradici, typ příběhu, štítky a adresu zdroje");
   if (q.y !== undefined && !(Number.isInteger(q.y) && q.y > 1500 && q.y < 2100)) err(`neplatný rok „${q.y}“`);
   if (q.u && !httpOk(q.u)) err("neplatná adresa zdroje");
   if (q.u && !q.un) warn("zdroj bez názvu");

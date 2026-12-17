@@ -1,3 +1,145 @@
+# Obsahová kontrola – nové otázky (2026-12-17)
+
+63 nových otázek (q0643–q0705). Fakta byla 17. 12. 2026 dohledána v uvedených článcích anglické Wikipedie (přes strojový výtah stránky, ne celým čtením). Nesprávné odpovědi a české formulace jsou nové.
+
+## K ověření autorkou
+- Jde o jeden zdroj na otázku, a to encyklopedický. U méně známých příběhů doplnit druhý.
+- Český název filmu Odvážná Vaiana a české přepisy jmen (Kintaró, Jorimicu) nejsou v uvedených zdrojích.
+- Vyprávění původních obyvatel Austrálie: použity jen obecné, veřejně popisované údaje, žádné obřady ani posvátné příběhy.
+- Temnější témata (La Llorona, Malin Kundang): v otázkách nejsou kruté podrobnosti; v popisu legendy v otázkách se neuvádějí.
+
+## Tematické sbírky
+| Sbírka | Otázek |
+|---|---|
+| Bájná stvoření | 41 |
+| Čarodějnice a kouzelníci | 13 |
+| Bohové a bohyně | 12 |
+| Hrdinové a hrdinky | 31 |
+| Kouzelné předměty | 36 |
+| Proměny a zakletí | 17 |
+| Pohádková zvířata | 24 |
+| Příběhy o odvaze | 9 |
+| Příběhy o důvtipu | 9 |
+| Vznik světa a přírody | 15 |
+| Strašidelné příběhy | 24 |
+| Pohádky a jejich filmy | 154 |
+| Sourozenci a dvojice | 15 |
+| Cesty a putování | 19 |
+| Přátelství a pomoc | 5 |
+| Zvířecí hrdinové | 20 |
+
+U nových otázek jsou sbírky přiřazeny ručně, u starších podle klíčových slov, takže v nich mohou být nepřesnosti.
+
+## Seznam nových otázek
+| ID | Země / oblast | Typ | Otázka | Odpověď | Zdroj |
+|---|---|---|---|---|---|
+| q0643 | Ghana | lidová pohádka | Jakému lidu z dnešní Ghany se připisuje původ příběhů o pavouku Anansim? | Akanům | https://en.wikipedia.org/wiki/Anansi |
+| q0644 | Ghana | lidová pohádka | Co chtěl Anansi získat od nebeského boha Nyameho? | Příběhy | https://en.wikipedia.org/wiki/Anansi |
+| q0645 | Ghana | lidová pohádka | Kterého hada musel Anansi pro boha Nyameho chytit? | Krajtu Onini | https://en.wikipedia.org/wiki/Anansi |
+| q0646 | Ghana | lidová pohádka | Jak se jmenuje Anansiho prvorozený syn? | Ntikuma | https://en.wikipedia.org/wiki/Anansi |
+| q0647 | Ghana | lidová pohádka | Díky čemu se příběhy o Anansim dostaly z Afriky na karibské ostrovy? | Kvůli obchodu s otroky | https://en.wikipedia.org/wiki/Anansi |
+| q0648 | Brazílie | lidová pohádka | Kolik nohou má rošťácký Saci z brazilského folkloru? | Jednu | https://en.wikipedia.org/wiki/Saci_(Brazilian_folklore) |
+| q0649 | Brazílie | lidová pohádka | V čem má brazilský Saci svou kouzelnou moc? | V červené čepičce | https://en.wikipedia.org/wiki/Saci_(Brazilian_folklore) |
+| q0650 | Brazílie | lidová pohádka | Do čeho lze podle pověsti Saciho chytit, když má podobu vírku prachu? | Do lahve se zátkou | https://en.wikipedia.org/wiki/Saci_(Brazilian_folklore) |
+| q0651 | Brazílie | lidová pohádka | Co Saciho podle vyprávění zastaví, protože se u toho musí zdržet? | Provaz s uzly, které musí rozvázat | https://en.wikipedia.org/wiki/Saci_(Brazilian_folklore) |
+| q0652 | Brazílie | lidová pohádka | Který den slaví Brazílie jako Den Saciho? | 31. října | https://en.wikipedia.org/wiki/Saci_(Brazilian_folklore) |
+| q0653 | Brazílie | lidová pohádka | Čím mate stopaře Curupira, ochránce brazilského pralesa? | Má chodidla obrácená dozadu | https://en.wikipedia.org/wiki/Curupira |
+| q0654 | Brazílie | lidová pohádka | Koho Curupira v příbězích trestá tím, že zabloudí? | Ty, kdo nadměrně kácejí les | https://en.wikipedia.org/wiki/Curupira |
+| q0655 | Brazílie | lidová pohádka | Čím si podle vyprávění mohou lovci Curupiru naklonit? | Tabákem a pálenkou cachaça | https://en.wikipedia.org/wiki/Curupira |
+| q0656 | Mexiko | legenda | Co znamená jméno La Llorona z latinskoamerické legendy? | Plačící žena | https://en.wikipedia.org/wiki/La_Llorona |
+| q0657 | Mexiko | legenda | Kde se podle legendy zjevuje La Llorona, když hledá své děti? | Poblíž vody | https://en.wikipedia.org/wiki/La_Llorona |
+| q0658 | Mexiko | legenda | Který španělský mnich v 16. století zaznamenal příbuzný příběh o plačící ženě Chocacíhuatl? | Bernardino de Sahagún | https://en.wikipedia.org/wiki/La_Llorona |
+| q0659 | Guatemala | mýtus | Z čeho byli podle mayské knihy Popol Vuh nakonec stvořeni lidé? | Z kukuřice | https://en.wikipedia.org/wiki/Popol_Vuh |
+| q0660 | Guatemala | mýtus | Jak se jmenují Hrdinská dvojčata z Popol Vuhu? | Hunahpú a Xbalanqué | https://en.wikipedia.org/wiki/Popol_Vuh |
+| q0661 | Guatemala | mýtus | Co se podle Popol Vuhu stalo s lidmi ze dřeva? | Spláchla je potopa a přeživší se stali opicemi | https://en.wikipedia.org/wiki/Popol_Vuh |
+| q0662 | Guatemala | mýtus | Který mnich kolem roku 1701–1715 opsal a přeložil rukopis Popol Vuhu? | Francisco Ximénez | https://en.wikipedia.org/wiki/Popol_Vuh |
+| q0663 | Peru | mýtus | Které město podle incké tradice založil Manco Cápac? | Cusco | https://en.wikipedia.org/wiki/Manco_C%C3%A1pac |
+| q0664 | Peru | mýtus | Co Manco Cápac podle legendy nesl, aby poznal místo pro nový domov? | Zlatou hůl | https://en.wikipedia.org/wiki/Manco_C%C3%A1pac |
+| q0665 | Peru | mýtus | Jak se jmenuje sestra a manželka Manca Cápaca? | Mama Ocllo | https://en.wikipedia.org/wiki/Manco_C%C3%A1pac |
+| q0666 | Austrálie | mýtus | S čím je v tradicích mnoha původních obyvatel Austrálie nejvíc spojen Duhový had? | S vodou a deštěm | https://en.wikipedia.org/wiki/Rainbow_Serpent |
+| q0667 | Austrálie | mýtus | Kde podle tradice Duhový had trvale sídlí? | Ve spolehlivých vodních tůních | https://en.wikipedia.org/wiki/Rainbow_Serpent |
+| q0668 | Austrálie | mýtus | Který z názvů patří Duhovému hadovi u lidu Noongar? | Wagyl | https://en.wikipedia.org/wiki/Rainbow_Serpent |
+| q0669 | Polynésie | mýtus | Jaký kouzelný nástroj nosí polynéský hrdina Māui? | Rybářský háček | https://en.wikipedia.org/wiki/M%C4%81ui_(mythology) |
+| q0670 | Polynésie | mýtus | Ve kterém animovaném filmu z roku 2016 vystupuje polobůh Maui? | Odvážná Vaiana: Legenda o konci světa | https://en.wikipedia.org/wiki/M%C4%81ui_(mythology) |
+| q0671 | Východní Evropa | lidová pohádka | Na čem stojí chaloupka Baby Jagy? | Na kuřích nožkách | https://en.wikipedia.org/wiki/Baba_Yaga |
+| q0672 | Východní Evropa | lidová pohádka | V čem Baba Jaga létá? | V moždíři | https://en.wikipedia.org/wiki/Baba_Yaga |
+| q0673 | Východní Evropa | lidová pohádka | Ve kterém roce je jméno Baby Jagy poprvé doloženo v tištěném díle M. V. Lomonosova? | 1755 | https://en.wikipedia.org/wiki/Baba_Yaga |
+| q0674 | Východní Evropa | lidová pohádka | Kdo zapsal ruskou pohádku Vasilisa Překrásná, v níž vystupuje Baba Jaga? | Alexandr Afanasjev | https://en.wikipedia.org/wiki/Baba_Yaga |
+| q0675 | Východní Evropa | lidová pohádka | Co zůstává kouzelné i po vypadnutí z těla Ptáka Ohniváka? | Pero, které dál svítí | https://en.wikipedia.org/wiki/Firebird_(Slavic_folklore) |
+| q0676 | Východní Evropa | lidová pohádka | Které plody Pták Ohnivák v nejčastější verzi krade z carovy zahrady? | Zlatá jablka | https://en.wikipedia.org/wiki/Firebird_(Slavic_folklore) |
+| q0677 | Východní Evropa | lidová pohádka | Který skladatel napsal hudbu k baletu Pták Ohnivák pro Ďagilevův Ruský balet? | Igor Stravinskij | https://en.wikipedia.org/wiki/Firebird_(Slavic_folklore) |
+| q0678 | Finsko | báje | Kdo sestavil finský epos Kalevala? | Elias Lönnrot | https://en.wikipedia.org/wiki/Kalevala |
+| q0679 | Finsko | báje | Jak se jmenuje kouzelný předmět z Kalevaly, který přináší blahobyt? | Sampo | https://en.wikipedia.org/wiki/Kalevala |
+| q0680 | Finsko | báje | Který kovář v Kalevale vyková Sampo? | Ilmarinen | https://en.wikipedia.org/wiki/Kalevala |
+| q0681 | Finsko | báje | Který anglický spisovatel se inspiroval postavou Kullerva z Kalevaly? | J. R. R. Tolkien | https://en.wikipedia.org/wiki/Kalevala |
+| q0682 | Skandinávie | lidová pohádka | Co se podle mnoha severských vyprávění stane trollovi na slunci? | Zkamení | https://en.wikipedia.org/wiki/Troll |
+| q0683 | Skandinávie | lidová pohádka | Jaký zvuk podle folkloru vyhnal trolly z některých krajů? | Vyzvánění kostelních zvonů | https://en.wikipedia.org/wiki/Troll |
+| q0684 | Japonsko | lidová pohádka | Jaké zvíře je kitsune z japonských vyprávění? | Liška | https://en.wikipedia.org/wiki/Kitsune |
+| q0685 | Japonsko | lidová pohádka | Kolik ocasů může mít nejvýše japonská liška kitsune? | Devět | https://en.wikipedia.org/wiki/Kitsune |
+| q0686 | Japonsko | lidová pohádka | Se kterým šintoistickým božstvem rýže jsou lišky kitsune spojovány jako poslové? | Inari | https://en.wikipedia.org/wiki/Kitsune |
+| q0687 | Korea | lidová pohádka | Kolik ocasů podle svého jména má korejská bytost kumiho? | Devět | https://en.wikipedia.org/wiki/Kumiho |
+| q0688 | Korea | lidová pohádka | V koho se kumiho v korejských příbězích často promění? | V krásnou ženu | https://en.wikipedia.org/wiki/Kumiho |
+| q0689 | Japonsko | legenda | Jaký nástroj nosí malý silák Kintaró? | Sekeru | https://en.wikipedia.org/wiki/Kintar%C5%8D |
+| q0690 | Japonsko | legenda | Jaké jméno nese Kintaró v dospělosti? | Sakata no Kintoki | https://en.wikipedia.org/wiki/Kintar%C5%8D |
+| q0691 | Japonsko | legenda | S kterým japonským svátkem 5. května jsou spojeny figurky Kintara? | S Dnem dětí | https://en.wikipedia.org/wiki/Kintar%C5%8D |
+| q0692 | Čína | mýtus | Z čeho podle čínského mýtu uhnětla bohyně Nüwa první lidi? | Ze žlutého jílu | https://en.wikipedia.org/wiki/N%C3%BCwa |
+| q0693 | Čína | mýtus | Čím Nüwa zalátala poškozené nebe? | Roztavenými pětibarevnými kameny | https://en.wikipedia.org/wiki/N%C3%BCwa |
+| q0694 | Čína | mýtus | Kdo bývá zobrazován po boku Nüwy, také s hadím tělem? | Fu-si | https://en.wikipedia.org/wiki/N%C3%BCwa |
+| q0695 | Filipíny | lidová pohádka | Jakou moc má zpěv ptáka Adarny z filipínského vyprávění? | Uzdravuje | https://en.wikipedia.org/wiki/Ibong_Adarna |
+| q0696 | Filipíny | lidová pohádka | Co se stane princům, které pták Adarna uspí a potřísní? | Promění se v kámen | https://en.wikipedia.org/wiki/Ibong_Adarna |
+| q0697 | Filipíny | lidová pohádka | Který ze tří princů ptáka Adarnu nakonec chytí? | Don Juan | https://en.wikipedia.org/wiki/Ibong_Adarna |
+| q0698 | Indonésie | pověst | Jaký trest postihne v indonéské pověsti Malina Kundanga, který zapře svou matku? | Promění se v kámen | https://en.wikipedia.org/wiki/Malin_Kundang |
+| q0699 | Indonésie | pověst | Proč Malin Kundang po návratu odmítne svou matku? | Stydí se za její chudý vzhled | https://en.wikipedia.org/wiki/Malin_Kundang |
+| q0700 | Írán | báje | Kterého odloženého chlapce vychová pták Simurg v perské Knize králů? | Zála | https://en.wikipedia.org/wiki/Simurgh |
+| q0701 | Írán | báje | Čím může Zál ptáka Simurga přivolat na pomoc? | Spálením jeho pera | https://en.wikipedia.org/wiki/Simurgh |
+| q0702 | Írán | báje | Jak se jmenuje Firdausího epos, v němž pták Simurg vystupuje? | Šáhnáme (Kniha králů) | https://en.wikipedia.org/wiki/Simurgh |
+| q0703 | Etiopie | legenda | Jak se v etiopské tradici jmenuje královna ze Sáby? | Makeda | https://en.wikipedia.org/wiki/Kebra_Nagast |
+| q0704 | Etiopie | legenda | Jak se jmenuje syn královny Makedy a krále Šalomouna? | Menelik | https://en.wikipedia.org/wiki/Kebra_Nagast |
+| q0705 | Etiopie | legenda | V jakém starém jazyce je sepsán etiopský spis Kebra Nagast? | V jazyce ge'ez | https://en.wikipedia.org/wiki/Kebra_Nagast |
+
+## Katalog kartiček
+| Název | Druh | Zdroj |
+|---|---|---|
+| Červená Karkulka | Postava | https://cs.wikipedia.org/wiki/Červená_karkulka |
+| Sněhurka | Postava | https://cs.wikipedia.org/wiki/Sněhurka |
+| Popelka | Postava | https://surlalunefairytales.com/oldsite/cinderella/history.html |
+| Pinocchio | Postava | https://cs.wikipedia.org/wiki/Pinocchio |
+| Momotaró | Postava | https://cs.wikipedia.org/wiki/Momotaró |
+| Opičí král Sun Wu-kchung | Postava | https://cs.wikipedia.org/wiki/Sun_Wu-kchung |
+| Kintaró | Postava | https://en.wikipedia.org/wiki/Kintar%C5%8D |
+| Anansi | Postava | https://en.wikipedia.org/wiki/Anansi |
+| Māui | Postava | https://en.wikipedia.org/wiki/M%C4%81ui_(mythology) |
+| Nüwa | Postava | https://en.wikipedia.org/wiki/N%C3%BCwa |
+| Manco Cápac | Postava | https://en.wikipedia.org/wiki/Manco_C%C3%A1pac |
+| Baba Jaga | Postava | https://en.wikipedia.org/wiki/Baba_Yaga |
+| La Llorona | Postava | https://en.wikipedia.org/wiki/La_Llorona |
+| Pták Ohnivák | Bájná bytost | https://en.wikipedia.org/wiki/Firebird_(Slavic_folklore) |
+| Kitsune | Bájná bytost | https://en.wikipedia.org/wiki/Kitsune |
+| Kumiho | Bájná bytost | https://en.wikipedia.org/wiki/Kumiho |
+| Saci-Pererê | Bájná bytost | https://en.wikipedia.org/wiki/Saci_(Brazilian_folklore) |
+| Curupira | Bájná bytost | https://en.wikipedia.org/wiki/Curupira |
+| Duhový had | Bájná bytost | https://en.wikipedia.org/wiki/Rainbow_Serpent |
+| Pták Adarna | Bájná bytost | https://en.wikipedia.org/wiki/Ibong_Adarna |
+| Simurg | Bájná bytost | https://en.wikipedia.org/wiki/Simurgh |
+| Trollové | Bájná bytost | https://en.wikipedia.org/wiki/Troll |
+| Krakonoš | Bájná bytost | https://cs.wikipedia.org/wiki/Krakonoš |
+| Kouzelná lampa | Kouzelný předmět | https://cs.wikipedia.org/wiki/Aladin |
+| Sampo | Kouzelný předmět | https://en.wikipedia.org/wiki/Kalevala |
+| Māuiův háček | Kouzelný předmět | https://teara.govt.nz/en/artwork/5982/maui-fishes-up-the-north-island |
+| Saciho čepička | Kouzelný předmět | https://en.wikipedia.org/wiki/Saci_(Brazilian_folklore) |
+| Chaloupka na kuřích nožkách | Pohádkové místo | https://en.wikipedia.org/wiki/Baba_Yaga |
+| Cusco | Pohádkové místo | https://en.wikipedia.org/wiki/Manco_C%C3%A1pac |
+| Lohr am Main | Pohádkové místo | https://cs.wikipedia.org/wiki/Sněhurka |
+| Hans Christian Andersen | Autor a sběratel | https://cs.wikipedia.org/wiki/Hans_Christian_Andersen |
+| Bratři Grimmové | Autor a sběratel | https://cs.wikipedia.org/wiki/Bratři_Grimmové |
+| Karel Jaromír Erben | Autor a sběratel | https://cs.wikipedia.org/wiki/Karel_Jaromír_Erben |
+| Charles Perrault | Autor a sběratel | https://surlalunefairytales.com/oldsite/cinderella/history.html |
+| Elias Lönnrot | Autor a sběratel | https://en.wikipedia.org/wiki/Kalevala |
+
+---
+
+# Starší záznamy
+
 # Obsahová kontrola (2026-12-16)
 
 ## Čísla

@@ -8,7 +8,8 @@
    "Red Riding Hood wolf Doré",
    "Rotkäppchen Offterdinger",
    "Red Riding Hood Jessie Willcox Smith"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "popelka",
@@ -19,14 +20,16 @@
    "Cinderella Doré",
    "Aschenputtel",
    "Cinderella Rackham"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "snehurka",
   "q": [
    "Snow White seven dwarfs illustration",
    "Schneewittchen Illustration Franz Jüttner"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "ruzenka",
@@ -36,7 +39,8 @@
   "q": [
    "Dornröschen",
    "Sleeping Beauty Doré"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "pernik",
@@ -46,7 +50,8 @@
   "q": [
    "Hänsel und Gretel",
    "Hansel Gretel Rackham"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "kocour",
@@ -56,21 +61,31 @@
   "q": [
    "Puss in Boots",
    "Chat botté Doré"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "zabiprinc",
   "q": [
-   "Froschkönig",
-   "Frog Prince Crane",
-   "Frog King Rackham"
+   "Frog Prince Walter Crane illustration",
+   "Froschkönig Zeichnung"
+  ],
+  "cats": [
+   "The Frog Prince",
+   "Der Froschkönig",
+   "Illustrations of The Frog Prince"
   ]
  },
  {
   "id": "kraska",
   "q": [
+   "Beauty and the Beast Walter Crane",
+   "Beauty Beast Dulac",
+   "Beauty Beast Goble"
+  ],
+  "cats": [
    "Beauty and the Beast",
-   "Belle et la Bête Crane"
+   "Beauty and the Beast in illustration"
   ]
  },
  {
@@ -82,7 +97,8 @@
    "Little Mermaid Dulac",
    "Little Mermaid illustration",
    "lille havfrue"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "kacatko",
@@ -92,7 +108,8 @@
   "q": [
    "Ugly Duckling",
    "grimme ælling"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "cisar",
@@ -102,21 +119,29 @@
   "q": [
    "Emperor's New Clothes",
    "Keiserens nye Klæder"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "aladin",
   "q": [
-   "Aladdin lamp",
-   "Aladdin Parrish",
-   "Aladdin Robinson"
+   "Aladdin magician Dulac",
+   "Aladdin Arabian Nights illustration"
+  ],
+  "cats": [
+   "Aladdin",
+   "Aladdin in art"
   ]
  },
  {
   "id": "alibaba",
   "q": [
+   "Ali Baba thieves",
+   "Forty Thieves Arabian Nights"
+  ],
+  "cats": [
    "Ali Baba",
-   "Ali Baba Dulac"
+   "Ali Baba and the Forty Thieves"
   ]
  },
  {
@@ -125,28 +150,33 @@
    "Sindbad roc",
    "Sinbad Parrish",
    "Sindbad Dulac"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "momotaro",
   "q": [
    "Momotaro",
    "Momotarō ukiyo-e"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "opicikral",
   "q": [
    "Sun Wukong",
    "Journey to the West Monkey"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "anansi",
   "q": [
-   "Anansi",
-   "Anancy",
-   "Ananse"
+   "Ananse spider story",
+   "Jamaican song and story"
+  ],
+  "cats": [
+   "Anansi"
   ]
  },
  {
@@ -154,7 +184,8 @@
   "q": [
    "Saci Pererê",
    "Saci"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "babajaga",
@@ -162,14 +193,16 @@
    "Baba Yaga Bilibin",
    "Баба-Яга Билибин",
    "Baba Yaga"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "vasilisa",
   "q": [
    "Vasilisa Bilibin",
    "Василиса Прекрасная"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "ohnivak",
@@ -177,13 +210,17 @@
    "Жар-птица Билибин",
    "Firebird Bilibin",
    "Ivan Tsarevich Firebird"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "medvedi",
   "q": [
-   "Three Bears",
-   "Goldilocks"
+   "Story of the Three Bears Brooke",
+   "Goldilocks Rackham"
+  ],
+  "cats": [
+   "Goldilocks and the Three Bears"
   ]
  },
  {
@@ -191,27 +228,31 @@
   "q": [
    "Scheiner pohádky",
    "Zlatovláska"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "otesanek",
   "q": [
    "Otesánek",
    "Artuš Scheiner"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "budulinek",
   "q": [
    "Budulínek"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "dlouhy",
   "q": [
    "Dlouhý Široký",
    "Long Broad Sharpsight"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "hrasek",
@@ -221,13 +262,17 @@
   "q": [
    "Princess and the Pea",
    "Prinsessen paa Ærten"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "slavik",
   "q": [
-   "Nightingale Dulac",
-   "Andersen Nightingale"
+   "Nattergalen Pedersen",
+   "Nightingale Andersen Dulac"
+  ],
+  "cats": [
+   "The Nightingale (fairy tale)"
   ]
  },
  {
@@ -237,7 +282,8 @@
   ],
   "q": [
    "Pinocchio Attilio Mussino"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "alenka",
@@ -247,7 +293,8 @@
   "q": [
    "Tenniel Alice",
    "Alice Wonderland Rackham"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "snehkralovna",
@@ -257,7 +304,8 @@
   "q": [
    "Snow Queen Dulac",
    "Snedronningen"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "carodejoz",
@@ -266,18 +314,22 @@
   ],
   "q": [
    "Wizard of Oz Denslow"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "brementi",
   "q": [
    "Bremer Stadtmusikanten Illustration Oskar Herrfurth"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "rumpl",
   "q": [
-   "Rumpelstilzchen",
+   "Rumpelstiltskin Gruelle"
+  ],
+  "cats": [
    "Rumpelstiltskin"
   ]
  },
@@ -285,19 +337,23 @@
   "id": "zlatovlasky",
   "q": [
    "Rapunzel"
-  ]
+  ],
+  "hotovo": true
  },
  {
   "id": "urashima",
   "q": [
-   "Urashima Taro",
-   "浦島太郎"
+   "Urashima ukiyo-e turtle"
+  ],
+  "cats": [
+   "Urashima Tarō"
   ]
  },
  {
   "id": "kintaro",
   "q": [
    "Kintaro ukiyo-e bear"
-  ]
+  ],
+  "hotovo": true
  }
 ]

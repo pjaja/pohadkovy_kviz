@@ -47,7 +47,7 @@ def main():
     for story in json.load(open("tools/odhal-seznam.json", encoding="utf-8")):
         print(story["id"])
         found = result.get(story["id"], [])
-        if len(found) >= 4:
+        if story.get("hotovo") or len(found) >= 4:
             continue
         seen = {item["soubor"] for item in found}
         pages = []
@@ -55,6 +55,8 @@ def main():
             pages += api(titles="File:" + name)
         for query in story["q"]:
             pages += api(generator="search", gsrsearch=query, gsrnamespace="6", gsrlimit="20")
+        for cat in story.get("cats", []):
+            pages += api(generator="categorymembers", gcmtitle="Category:" + cat, gcmtype="file", gcmlimit="30")
         for page in pages:
             if len(found) >= 6:
                 break

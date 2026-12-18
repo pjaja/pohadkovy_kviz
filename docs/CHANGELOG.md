@@ -1,3 +1,12 @@
+# 3.1 – 2026-12-18
+- Nové akvarelové mapy ve stejném stylu (pergamen, zlatý rám): svět a 6 světadílů, všechny 16:9, uložené v `assets/map/` (`map-world-main`, `map-europe`, `map-asia`, `map-africa`, `map-north-america`, `map-south-america`, `map-oceania`, formát WebP). Staré mapy z `obrazky/` odstraněny (zůstávají v historii gitu).
+- Přepočítané souřadnice světadílů a kroužků všech států; data map jsou přehledně na jednom místě v `js/maps.js` (objekty `maps` a `continents`).
+- Tlačítko „← Zpět na mapu světa“ vlevo nahoře (na úzkém telefonu zkrácené na „← Svět“), návrat také klávesou Esc.
+- Podrobné mapy se po načtení světa potichu přednačtou (ne při úsporném režimu dat), takže první kliknutí na světadíl nebliká.
+- Service worker: nová verze mezipaměti.
+
+---
+
 # 3.0 – 2026-12-17
 - Nová sekce Atlas pohádek: Prozkoumat svět, Pohádkové sbírky (16), Postavy a předměty (hledání a filtry), Moje sbírka (35 kartiček).
 - Nová hra Odhal pohádku (32 obrázků, mřížka 3×3, denní výzva, opakování, statistiky, historie, stažení pro offline).

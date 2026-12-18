@@ -56,7 +56,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--turquoise); out
 .regions legend, .options legend { float: left; width: 100%; padding: 0; margin-bottom: 6px; font: 700 18px var(--serif); }
 .regions { background: var(--navy); color: var(--on-dark); border: 2px solid var(--gold); margin-top: 14px; }
 .maphelp { clear: both; font-size: 14px; color: var(--on-dark-soft); margin-bottom: 8px; }
-.stage { position: relative; clear: both; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 12px; background: #e9d9ac; }
+.stage { position: relative; clear: both; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #e9d9ac; }
 .stage[data-failed]::after { content: "Obrázek mapy se nenačetl. Místo vyber tlačítky pod mapou."; position: absolute; inset: auto 8px 8px; padding: 6px 10px; border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 14px; }
 .world { display: block; }
 .stage .world { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 0 0; cursor: default; }
@@ -87,9 +87,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--turquoise); out
 .world .dim { opacity: 0; transition: opacity .35s; pointer-events: none; }
 .world .dim.on { opacity: 1; }
 .world .hint { font: italic 22px var(--serif); fill: #3b2a14; stroke: #f6ecd3; stroke-width: 6; paint-order: stroke; pointer-events: none; }
-.back { position: absolute; top: 8px; right: 8px; z-index: 2; min-height: 44px; padding: 4px 14px; border-radius: 999px; border: 2px solid var(--gold); background: var(--midnight); color: #fff; font: 700 15px var(--serif); }
+.back { position: absolute; top: 8px; left: 8px; z-index: 2; min-height: 44px; padding: 4px 14px; border-radius: 999px; border: 2px solid var(--gold); background: var(--midnight); color: #fff; font: 700 15px var(--serif); }
 .back:hover { background: var(--gold); color: var(--midnight); }
 .back[hidden] { display: none; }
+.back .short { display: none; }
+@media (max-width: 560px) { .back .long { display: none; } .back .short { display: inline; } }
 
 .mlist { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
 .mlist button { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 4px 6px 4px 12px; border-radius: 999px; border: 2px solid var(--gold); background: var(--midnight); color: #fff; font-weight: 700; font-size: 15px; }

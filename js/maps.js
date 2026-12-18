@@ -2,34 +2,36 @@
 function regionPicker(sel, counts, onChange) {
   const { WORLD, REGIONS, CONTINENT_OF } = Game;
   const Q = window.QUESTIONS;
-  const width = 1672, height = 941; // rozměry ilustrace Evropy
+  // Všechny ilustrace jsou 16:9 (1344 × 756 px); souřadnice jsou v soustavě 1536 × 864, takže kroužky mají na každé mapě stejnou velikost.
+  const W = 1536, H = 864;
   // Česko je třikrát zvětšené, aby se na něj dalo kliknout.
-  const areas = { CZ: '<ellipse cx="1050" cy="452" rx="78" ry="46"/>' };
+  const areas = { CZ: '<ellipse cx="775" cy="522" rx="62" ry="34"/>' };
   const regionName = (code) => (code === WORLD.code ? "Celý svět" : REGIONS.find((r) => r.code === code).name);
   const svgEl = (name, attrs = {}) => { const n = document.createElementNS("http://www.w3.org/2000/svg", name); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
   const totalOf = (z) => Q.filter((q) => q.z === z).length;
   const countOf = (z) => Q.filter((q) => q.z === z && counts(q)).length;
-  // Ilustrované mapy dodala uživatelka; kroužky po státech: [země, x, y, strana nápisu, svislý posun, kód světadílu, krátký název]
+  // Ilustrované mapy dodala uživatelka (assets/map/). Kroužky po státech: [země, x, y, strana nápisu, svislý posun, kód světadílu, krátký název]
+  // Nová země nebo pohádka = jeden řádek v seznamu pins příslušného světadílu.
   const maps = {
-    WORLD: { image: "obrazky/mapa-sveta.webp", w: 1536, h: 1024, pins: [] },
-    OC: { image: "obrazky/mapa-oceanie.webp", w: 1536, h: 1024, pins: [["Austrálie", 470, 480, "r", 0, "OC"], ["Nový Zéland", 1190, 885, "r", 0, "OC"]] },
-    EU: { image: "obrazky/mapa-evropy.webp", w: width, h: height, pins: [
-      ["Dánsko", 735, 345, "l"], ["Spojené království", 470, 360, "l", 0, "EU", "Británie"], ["Francie", 560, 535, "l"], ["Itálie", 940, 720, "r"],
-      ["Německo", 830, 440, "l"], ["Belgie", 640, 425, "l"], ["Polsko", 1010, 335, "r"], ["Česko", 1050, 452, "r", 0, "CZ"],
-      ["Slovensko", 1170, 525, "r"], ["Rusko", 1290, 265, "r"], ["Finsko", 1040, 150, "r"]] },
-    AS: { image: "obrazky/mapa-asie.webp", w: 1536, h: 1024, pins: [["Japonsko", 1370, 430, "l"], ["Korea", 1255, 505, "l"], ["Čína", 1060, 470, "l"], ["Indie", 570, 575, "r"], ["Irák", 250, 490, "r"], ["Írán", 370, 400, "r"], ["Filipíny", 1265, 720, "r"], ["Indonésie", 830, 885, "r"]] },
-    NA: { image: "obrazky/mapa-severni-ameriky.webp", w: 765, h: 1023, pins: [["Spojené státy americké", 440, 520, "r", 0, "NA", "USA"], ["Mexiko", 365, 690, "l"], ["Guatemala", 500, 815, "r"]] },
-    SA: { image: "obrazky/mapa-jizni-ameriky.webp", w: 764, h: 1023, pins: [["Kolumbie", 235, 190, "r"], ["Brazílie", 520, 330, "r"], ["Uruguay", 500, 640, "r"], ["Argentina", 330, 640, "r"], ["Peru", 190, 370, "r"]] },
-    AF: { image: "obrazky/mapa-afriky.webp", w: 1312, h: 1199, pins: [["Egypt", 830, 175, "r"], ["Senegal", 185, 320, "r"], ["Ghana", 330, 465, "r"], ["Tanzanie", 930, 395, "r"], ["Jihoafrická republika", 700, 1000, "r", 0, "AF", "JAR"], ["Etiopie", 1020, 300, "r"]] },
+    WORLD: { image: "assets/map/map-world-main.webp", pins: [] },
+    OC: { image: "assets/map/map-oceania.webp", pins: [["Austrálie", 560, 520, "r", 0, "OC"], ["Nový Zéland", 950, 630, "r", 0, "OC"]] },
+    EU: { image: "assets/map/map-europe.webp", pins: [
+      ["Dánsko", 700, 405, "l"], ["Spojené království", 480, 440, "l", 0, "EU", "Británie"], ["Francie", 540, 570, "l"], ["Itálie", 780, 710, "l"],
+      ["Německo", 705, 468, "r"], ["Belgie", 585, 510, "l"], ["Polsko", 860, 430, "r"], ["Česko", 775, 522, "l", 0, "CZ"],
+      ["Slovensko", 890, 552, "r"], ["Rusko", 1180, 430, "r"], ["Finsko", 910, 250, "r"]] },
+    AS: { image: "assets/map/map-asia.webp", pins: [["Japonsko", 1270, 440, "r"], ["Korea", 1148, 415, "l"], ["Čína", 1020, 470, "l"], ["Indie", 650, 600, "l"], ["Irák", 365, 465, "l"], ["Írán", 480, 470, "r"], ["Filipíny", 1140, 650, "r"], ["Indonésie", 1090, 740, "l"]] },
+    NA: { image: "assets/map/map-north-america.webp", pins: [["Spojené státy americké", 780, 560, "l", 0, "NA", "USA"], ["Mexiko", 690, 650, "r"], ["Guatemala", 815, 775, "r"]] },
+    SA: { image: "assets/map/map-south-america.webp", pins: [["Kolumbie", 625, 165, "l"], ["Brazílie", 880, 400, "r"], ["Uruguay", 830, 585, "r"], ["Argentina", 730, 640, "r"], ["Peru", 640, 340, "l"]] },
+    AF: { image: "assets/map/map-africa.webp", pins: [["Egypt", 865, 255, "l"], ["Senegal", 440, 375, "l"], ["Ghana", 585, 420, "l"], ["Tanzanie", 930, 550, "r"], ["Jihoafrická republika", 810, 735, "r", 0, "AF", "JAR"], ["Etiopie", 935, 370, "r"]] },
   };
   // Světadíly na mapě světa: poloha kroužku, klikací ovál [cx, cy, rx, ry] a výřez, na který se přiblíží [x, y, šířka, výška].
   const continents = [
-    { code: "NA", pin: [285, 300], hit: [290, 275, 240, 200], box: [30, 30, 660, 440] },
-    { code: "SA", pin: [425, 645], hit: [420, 700, 135, 220], box: [105, 490, 690, 460] },
-    { code: "EU", pin: [790, 280], hit: [790, 250, 165, 130], box: [565, 90, 480, 320] },
-    { code: "AF", pin: [765, 570], hit: [790, 620, 195, 220], box: [455, 380, 720, 480] },
-    { code: "AS", pin: [1140, 325], hit: [1180, 330, 270, 210], box: [770, 60, 750, 500] },
-    { code: "OC", pin: [1335, 770], hit: [1360, 790, 175, 140], box: [1110, 650, 420, 280] },
+    { code: "NA", pin: [300, 330], hit: [310, 330, 240, 150], box: [70, 190, 540, 330] },
+    { code: "SA", pin: [525, 590], hit: [525, 625, 100, 140], box: [370, 470, 340, 300] },
+    { code: "EU", pin: [830, 285], hit: [830, 305, 110, 85], box: [680, 200, 330, 200] },
+    { code: "AF", pin: [830, 530], hit: [835, 545, 130, 150], box: [660, 390, 350, 310] },
+    { code: "AS", pin: [1190, 330], hit: [1190, 350, 270, 150], box: [880, 200, 600, 360] },
+    { code: "OC", pin: [1310, 615], hit: [1320, 635, 140, 85], box: [1150, 530, 390, 220] },
   ];
   const contOf = (z) => (z === "Česko" ? "CZ" : CONTINENT_OF[z]);
   const nodes = [];
@@ -71,7 +73,7 @@ function regionPicker(sel, counts, onChange) {
   // Přechod mezi mapami: svět se přibližuje ke světadílu a jeho podrobná mapa se v tomtéž pohybu prolíná z jeho místa na celé plátno (zpět obráceně).
   // Animuje se jen transform a průhlednost celých vrstev, plátno nemění velikost, takže nic neposkočí ani neproblikne.
   const stage = el("div", { class: "stage" });
-  const back = el("button", { class: "back", type: "button", onclick: () => choose(WORLD.code) }, "← Celý svět");
+  const back = el("button", { class: "back", type: "button", "aria-label": "Zpět na mapu světa", onclick: () => choose(WORLD.code) }, "← ", el("span", { class: "long" }, "Zpět na mapu světa"), el("span", { class: "short" }, "Svět"));
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Podrobné mapy se stahují, až když jsou potřeba.
   const ready = {};
@@ -94,13 +96,13 @@ function regionPicker(sel, counts, onChange) {
   // Při oddalování se mapa světadílu hned stahuje a rozpouští, takže pod ní je okamžitě vidět svět.
   const fly = (code, inward, ms) => {
     const [bx, by, bw, bh] = continents.find((c) => c.code === code).box, world = [], detail = [];
-    const cx = (bx + bw / 2) / 1536, cy = (by + bh / 2) / 1024, Z = Math.min(1536 / bw, 2.2), w1 = 1536 / Z;
-    const x1 = Math.min(1536 - w1, Math.max(0, cx * 1536 - w1 / 2)), y1 = Math.min(1024 - w1 / 1.5, Math.max(0, cy * 1024 - w1 / 3));
+    const cx = (bx + bw / 2) / W, cy = (by + bh / 2) / H, Z = Math.min(W / bw, 2.2), w1 = W / Z, h1 = w1 * H / W;
+    const x1 = Math.min(W - w1, Math.max(0, cx * W - w1 / 2)), y1 = Math.min(H - h1, Math.max(0, cy * H - h1 / 2));
     for (let n = 0; n <= 48; n++) {
       const t = n / 48, e = 1 - Math.pow(1 - t, 3), depth = inward ? (1 - Math.cos(Math.PI * t)) / 2 : 1 - e;
-      const w = 1536 * Math.pow(w1 / 1536, depth), a = (1536 - w) / (1536 - w1), x = x1 * a, y = y1 * a;
+      const w = W * Math.pow(w1 / W, depth), a = (W - w) / (W - w1), x = x1 * a, y = y1 * a;
       const seen = inward ? 1 - smooth(t, .3, .85) : smooth(t, 0, .25) * .4 + .6;
-      world.push({ transform: `scale(${1536 / w}) translate(${(-x / 1536) * 100}%, ${(-y / 1024) * 100}%)`, opacity: seen, filter: `blur(${(inward ? smooth(t, .3, .85) : 1 - smooth(t, 0, .45)) * 6}px)` });
+      world.push({ transform: `scale(${W / w}) translate(${(-x / W) * 100}%, ${(-y / H) * 100}%)`, opacity: seen, filter: `blur(${(inward ? smooth(t, .3, .85) : 1 - smooth(t, 0, .45)) * 6}px)` });
       // k = 0: malá mapa na místě světadílu, k = 1: celé plátno
       const k = inward ? e : 1 - e, size = mix(.45, 1, k), px = mix(cx, .5, k) - size / 2, py = mix(cy, .5, k) - size / 2;
       const opacity = inward ? smooth(t, .05, .55) : 1 - smooth(t, 0, .42);
@@ -140,10 +142,9 @@ function regionPicker(sel, counts, onChange) {
   const pinLayers = {};
   const dimLayers = {};
   for (const [code, m] of Object.entries(maps)) {
-    const svg = svgEl("svg", { viewBox: `0 0 ${m.w} ${m.h}`, class: m.h > m.w ? "world portrait" : "world", "aria-hidden": "true" });
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "world", "aria-hidden": "true" });
     if (code === "WORLD") svg.classList.add("globe");
-    const picture = svgEl("image", { class: "art", width: m.w, height: m.h });
-    if (code === "EU") picture.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    const picture = svgEl("image", { class: "art", width: W, height: H, preserveAspectRatio: "none" });
     svg.append(picture);
     if (code === "EU") {
       // oválek kolem Česka (klikací)
@@ -152,7 +153,7 @@ function regionPicker(sel, counts, onChange) {
       const title = svgEl("title"); title.textContent = "Česko"; g.append(title);
       g.addEventListener("click", () => pick("Česko"));
       svg.append(g); nodes.push([g, "Česko"]);
-      const hint = svgEl("text", { class: "hint", x: width - 30, y: height - 30, "text-anchor": "end" });
+      const hint = svgEl("text", { class: "hint", x: W - 100, y: H - 36, "text-anchor": "end" });
       hint.textContent = "Kroužek = počet otázek ze státu";
       svg.append(hint);
     }
@@ -169,17 +170,12 @@ function regionPicker(sel, counts, onChange) {
       svgs[code] = svg;
       continue;
     }
-    const f = Math.round(m.w * 0.022), soft = svgEl("mask", { id: `soft-${code}`, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: m.w, height: m.h });
-    const blur = svgEl("filter", { id: `blur-${code}`, filterUnits: "userSpaceOnUse", x: 0, y: 0, width: m.w, height: m.h }); blur.append(svgEl("feGaussianBlur", { stdDeviation: f / 2 }));
-    soft.append(svgEl("rect", { x: f, y: f, width: m.w - 2 * f, height: m.h - 2 * f, rx: f, fill: "#fff", filter: `url(#blur-${code})` }));
-    svg.prepend(blur, soft);
-    picture.setAttribute("mask", `url(#soft-${code})`);
     // Ztmavení: po výběru země zůstane světlý jen kruh kolem ní a zbytek mapy se zatemní.
     const spotId = `spot-${code}`;
-    const defs = svgEl("defs"); const grad = svgEl("radialGradient", { id: spotId, gradientUnits: "userSpaceOnUse", cx: 0, cy: 0, r: m.w * 0.17 });
+    const defs = svgEl("defs"); const grad = svgEl("radialGradient", { id: spotId, gradientUnits: "userSpaceOnUse", cx: 0, cy: 0, r: W * 0.17 });
     for (const [off, op] of [[0, 0], [0.55, 0], [1, 0.66]]) grad.append(svgEl("stop", { offset: off, "stop-color": "#0d1426", "stop-opacity": op }));
     defs.append(grad); svg.append(defs);
-    const dim = svgEl("rect", { class: "dim", width: m.w, height: m.h, fill: `url(#${spotId})` });
+    const dim = svgEl("rect", { class: "dim", width: W, height: H, fill: `url(#${spotId})` });
     dimLayers[code] = [dim, grad]; svg.append(dim);
     pinLayers[code] = svgEl("g", { class: "pins" });
     svg.append(pinLayers[code]);
@@ -223,9 +219,17 @@ function regionPicker(sel, counts, onChange) {
     for (const [code, m] of Object.entries(maps)) pinLayers[code].replaceChildren(...(code === "WORLD" ? continents.map(mkCont) : m.pins.filter((p) => totalOf(p[0]) > 0).map(mkPin)));
     refresh();
   };
+  // Klávesa Esc vrátí podrobnou mapu zpět na mapu světa (posluchač se sám odpojí, když se výběr překreslí).
+  const onKey = (e) => {
+    if (!stage.isConnected) return document.removeEventListener("keydown", onKey);
+    if (e.key === "Escape" && shown && shown !== "WORLD" && !e.defaultPrevented) { e.preventDefault(); choose(WORLD.code); }
+  };
+  document.addEventListener("keydown", onKey);
   stage.append(...Object.values(svgs), back);
   if (calm) stage.classList.add("calm");
   showMap(sel.region === "CZ" ? "EU" : sel.region);
+  // Po načtení světa se podrobné mapy potichu přednačtou, aby první kliknutí na světadíl nebliklo.
+  if (!navigator.connection?.saveData) setTimeout(() => (window.requestIdleCallback || setTimeout)(() => Object.keys(maps).forEach((code) => load(code)), { timeout: 4000 }), 800);
   const box = el("fieldset", { class: "regions" },
     el("legend", {}, "Odkud pohádky pocházejí?"),
     el("p", { class: "maphelp" }, "Klikni na světadíl a mapa se přiblíží. Pak vyber stát, nebo hraj za celý světadíl."),

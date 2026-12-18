@@ -1,8 +1,28 @@
 {
  "generated": "2026-12-18",
- "note": "Optimalizované WebP z podkladů redesignu. Medailony jsou vycentrované a sjednocené na stejnou velikost. Varianta -sm (192 px ikony, 640 px hero) je pro mobil.",
- "count": 167,
+ "note": "Optimalizované WebP z podkladů redesignu. Medailony jsou vycentrované a sjednocené na stejnou velikost. Varianta -sm (192 px ikony, 640 px scény) je pro mobil.",
+ "count": 186,
  "assets": [
+  {
+   "file": "badge-bronze-sm.webp",
+   "path": "assets/art/badges/badge-bronze-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12922,
+   "variant": "small"
+  },
+  {
+   "file": "badge-bronze.webp",
+   "path": "assets/art/badges/badge-bronze.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 113956,
+   "variant": "main"
+  },
   {
    "file": "badge-common-book-sm.webp",
    "path": "assets/art/badges/badge-common-book-sm.webp",
@@ -24,6 +44,16 @@
    "variant": "main"
   },
   {
+   "file": "badge-epic-potion-sm.webp",
+   "path": "assets/art/badges/badge-epic-potion-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 15632,
+   "variant": "small"
+  },
+  {
    "file": "badge-epic-potion.webp",
    "path": "assets/art/badges/badge-epic-potion.webp",
    "group": "badges",
@@ -40,7 +70,7 @@
    "width": 192,
    "height": 192,
    "alpha": true,
-   "bytes": 12922,
+   "bytes": 14060,
    "variant": "small"
   },
   {
@@ -50,8 +80,18 @@
    "width": 768,
    "height": 768,
    "alpha": true,
-   "bytes": 113956,
+   "bytes": 140466,
    "variant": "main"
+  },
+  {
+   "file": "badge-legendary-crown-sm.webp",
+   "path": "assets/art/badges/badge-legendary-crown-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 15448,
+   "variant": "small"
   },
   {
    "file": "badge-legendary-crown.webp",
@@ -64,6 +104,16 @@
    "variant": "main"
   },
   {
+   "file": "badge-rare-key-sm.webp",
+   "path": "assets/art/badges/badge-rare-key-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14832,
+   "variant": "small"
+  },
+  {
    "file": "badge-rare-key.webp",
    "path": "assets/art/badges/badge-rare-key.webp",
    "group": "badges",
@@ -74,6 +124,16 @@
    "variant": "main"
   },
   {
+   "file": "badge-rare-sm.webp",
+   "path": "assets/art/badges/badge-rare-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14020,
+   "variant": "small"
+  },
+  {
    "file": "badge-rare.webp",
    "path": "assets/art/badges/badge-rare.webp",
    "group": "badges",
@@ -82,6 +142,16 @@
    "alpha": true,
    "bytes": 115322,
    "variant": "main"
+  },
+  {
+   "file": "badge-silver-sm.webp",
+   "path": "assets/art/badges/badge-silver-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14092,
+   "variant": "small"
   },
   {
    "file": "badge-silver.webp",
@@ -1424,6 +1494,16 @@
    "variant": "main"
   },
   {
+   "file": "map-symbol-character-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-character-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14624,
+   "variant": "small"
+  },
+  {
    "file": "map-symbol-character.webp",
    "path": "assets/art/map-symbols/map-symbol-character.webp",
    "group": "map-symbols",
@@ -1432,6 +1512,16 @@
    "alpha": true,
    "bytes": 64346,
    "variant": "main"
+  },
+  {
+   "file": "map-symbol-creature-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-creature-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14106,
+   "variant": "small"
   },
   {
    "file": "map-symbol-creature.webp",
@@ -1444,6 +1534,16 @@
    "variant": "main"
   },
   {
+   "file": "map-symbol-crown-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-crown-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14294,
+   "variant": "small"
+  },
+  {
    "file": "map-symbol-crown.webp",
    "path": "assets/art/map-symbols/map-symbol-crown.webp",
    "group": "map-symbols",
@@ -1452,6 +1552,16 @@
    "alpha": true,
    "bytes": 60884,
    "variant": "main"
+  },
+  {
+   "file": "map-symbol-fairy-tale-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-fairy-tale-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12154,
+   "variant": "small"
   },
   {
    "file": "map-symbol-fairy-tale.webp",
@@ -1464,6 +1574,16 @@
    "variant": "main"
   },
   {
+   "file": "map-symbol-film-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-film-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13752,
+   "variant": "small"
+  },
+  {
    "file": "map-symbol-film.webp",
    "path": "assets/art/map-symbols/map-symbol-film.webp",
    "group": "map-symbols",
@@ -1474,6 +1594,16 @@
    "variant": "main"
   },
   {
+   "file": "map-symbol-legend-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-legend-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11860,
+   "variant": "small"
+  },
+  {
    "file": "map-symbol-legend.webp",
    "path": "assets/art/map-symbols/map-symbol-legend.webp",
    "group": "map-symbols",
@@ -1482,6 +1612,16 @@
    "alpha": true,
    "bytes": 48082,
    "variant": "main"
+  },
+  {
+   "file": "map-symbol-myth-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-myth-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13184,
+   "variant": "small"
   },
   {
    "file": "map-symbol-myth.webp",
@@ -1564,6 +1704,16 @@
    "variant": "main"
   },
   {
+   "file": "result-new-badge-sm.webp",
+   "path": "assets/art/results/result-new-badge-sm.webp",
+   "group": "results",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13124,
+   "variant": "small"
+  },
+  {
    "file": "result-new-badge.webp",
    "path": "assets/art/results/result-new-badge.webp",
    "group": "results",
@@ -1574,6 +1724,16 @@
    "variant": "main"
   },
   {
+   "file": "result-new-story-sm.webp",
+   "path": "assets/art/results/result-new-story-sm.webp",
+   "group": "results",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13302,
+   "variant": "small"
+  },
+  {
    "file": "result-new-story.webp",
    "path": "assets/art/results/result-new-story.webp",
    "group": "results",
@@ -1582,6 +1742,16 @@
    "alpha": true,
    "bytes": 106228,
    "variant": "main"
+  },
+  {
+   "file": "result-personal-record-sm.webp",
+   "path": "assets/art/results/result-personal-record-sm.webp",
+   "group": "results",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14728,
+   "variant": "small"
   },
   {
    "file": "result-personal-record.webp",
@@ -1644,6 +1814,16 @@
    "variant": "main"
   },
   {
+   "file": "seal-correct-sm.webp",
+   "path": "assets/art/seals/seal-correct-sm.webp",
+   "group": "seals",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12632,
+   "variant": "small"
+  },
+  {
    "file": "seal-correct.webp",
    "path": "assets/art/seals/seal-correct.webp",
    "group": "seals",
@@ -1652,6 +1832,16 @@
    "alpha": true,
    "bytes": 54946,
    "variant": "main"
+  },
+  {
+   "file": "seal-incorrect-sm.webp",
+   "path": "assets/art/seals/seal-incorrect-sm.webp",
+   "group": "seals",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11466,
+   "variant": "small"
   },
   {
    "file": "seal-incorrect.webp",

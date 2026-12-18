@@ -215,8 +215,7 @@ button.answer:not(:disabled):hover { border-color: var(--gold); background: var(
 .thresholds, .settings { font-size: 14px; color: var(--on-dark-soft); }
 .record { font-weight: 700; color: var(--turquoise); }
 .medal { display: grid; justify-items: center; gap: 6px; font: 800 22px var(--serif); }
-.medal.silver .ico > circle:first-child { fill: #cfd6de; }
-.medal.bronze .ico > circle:first-child { fill: #c98a55; }
+.medal.bronze .icon img { filter: sepia(1) saturate(1.8) hue-rotate(-12deg) brightness(.95); }
 .medal.perfect .icon { filter: drop-shadow(0 0 14px rgba(255, 214, 120, .9)); }
 .summary { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; color: var(--ink); }
 .summary li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--paper); border-left: 6px solid var(--green); border-radius: 12px; }
@@ -313,3 +312,11 @@ button.answer:not(:disabled):hover { border-color: var(--gold); background: var(
   .storyhero .lead { color: var(--on-dark-soft); font-size: 16px; }
 }
 .divider { display: block; width: min(100%, 520px); height: auto; margin: 10px auto 2px; }
+
+/* Krok 3: herní obrazovky a výsledky */
+.feedback h2 { display: flex; align-items: center; gap: 10px; }
+.feedback h2 .icon { flex: none; line-height: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.result-banner { display: block; width: min(100%, 640px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 auto 14px; border-radius: 18px; border: 2px solid var(--gold); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.medal .icon { line-height: 0; }
+.record { display: inline-flex; align-items: center; gap: 8px; justify-content: center; }
+.badges .icon { flex: none; line-height: 0; }

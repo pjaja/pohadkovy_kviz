@@ -275,7 +275,7 @@ function answer(q, chosen, buttons, card, shownAt, e) {
     q.pic ? el("li", {}, "Obrázek: autor a licence zatím nejsou ověřeny.") : null,
   ].filter(Boolean);
   card.append(...[el("div", { class: `feedback ${right ? "good" : "bad"}` },
-    el("h2", {}, right ? "✓ " : "✗ ", verdict),
+    el("h2", {}, iconEl(right ? "seal-correct" : "seal-incorrect", 40), el("span", { class: "sr-only" }, right ? "Správně. " : "Špatně. "), verdict),
     q.f ? el("p", { class: "fact" }, q.f) : null,
     q.y ? el("p", { class: "year" }, `Rok filmu nebo seriálu: ${q.y}`) : null,
     sources.length ? el("div", { class: "sources" }, el("b", {}, "Zdroje"), el("ul", {}, ...sources)) : null),
@@ -294,8 +294,12 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- Výsledek ---------- */
+function resultBanner(share) {
+  const name = share >= 0.5 ? "result-achievement" : "result-return-to-game";
+  return el("img", { class: "result-banner", src: `assets/art/results/${name}-sm.webp`, srcset: `assets/art/results/${name}-sm.webp 640w, assets/art/results/${name}.webp 1200w`, sizes: "(max-width: 700px) 100vw, 640px", width: 640, height: 360, alt: "", decoding: "async" });
+}
 function medalEl(kind) {
-  return el("div", { class: `medal ${kind}` }, iconEl(kind === "perfect" ? "slunce" : "pohar", 72), el("b", {}, MEDALS[kind]));
+  return el("div", { class: `medal ${kind}` }, iconEl(`medal-${kind}`, 120), el("b", {}, MEDALS[kind]));
 }
 function showResult() {
   if (!game) return;
@@ -316,12 +320,13 @@ function showResult() {
   const title = el("h1", { class: "big", tabIndex: -1 }, `${g.score} z ${total} · ${percent} %`);
   mount(el("section", { class: "result" },
     kind === "perfect" ? celebration() : null,
+    resultBanner(share),
     kind ? medalEl(kind) : null,
     title,
     el("p", { class: "lead" }, words),
     el("p", { class: "thresholds" }, "Bronzová medaile od 50 %, stříbrná od 70 %, zlatá od 90 %, zvláštní ocenění za kolo bez chyby (aspoň 5 otázek)."),
-    record ? el("p", { class: "record" }, "Nový osobní rekord!") : null,
-    badges.map((b) => el("p", { class: "record" }, `Nový odznak: ${b.name}`)),
+    record ? el("p", { class: "record" }, iconEl("res-record", 36), "Nový osobní rekord!") : null,
+    badges.map((b) => el("p", { class: "record" }, iconEl(`badge-${b.id}`, 36), `Nový odznak: ${b.name}`)),
     el("p", { class: "settings" }, g.label, g.best > 1 ? ` · nejdelší šňůra ${g.best}` : "", g.skipped ? ` · přeskočeno: ${g.skipped}` : ""),
     missed.length ? btn("primary", `Zopakovat chyby (${missed.length})`, () => startGame(Game.shuffle(missed), { label: `Opakování chyb · ${g.label}`, repeat: true, again: g.again })) : null,
     g.again ? btn(missed.length ? "secondary" : "primary", "Hrát znovu", again) : null,
@@ -367,7 +372,7 @@ function showStats() {
       el("h2", {}, "Odznaky"),
       el("ul", { class: "badges" }, ...Store.BADGES.map((b) => {
         const got = d.badges.includes(b.id);
-        return el("li", { class: got ? "got" : "" }, iconEl("pohar", 36), el("span", {}, el("b", {}, b.name), el("small", {}, b.how), el("small", {}, got ? "✓ získáno" : `${Math.min(b.value(d), b.goal)} z ${b.goal}`)));
+        return el("li", { class: got ? "got" : "" }, iconEl(`badge-${b.id}`, 44), el("span", {}, el("b", {}, b.name), el("small", {}, b.how), el("small", {}, got ? "✓ získáno" : `${Math.min(b.value(d), b.goal)} z ${b.goal}`)));
       }))),
     el("button", { class: "primary", type: "button", onclick: () => showHome(true) }, "Zpět na výběr"),
     el("button", { class: "secondary", type: "button", onclick: () => { if (window.confirm("Opravdu smazat všechny rekordy, odznaky a seznam chyb? Nejde to vrátit.")) { Store.reset(); showStats(); announce("Úspěchy byly smazány."); } } }, "Smazat moje úspěchy")));

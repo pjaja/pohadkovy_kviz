@@ -8,7 +8,12 @@
 ## Krok 2: Atlas pohádek
 - Emoji v Atlasu nahrazena ilustrovanými medailony: nabídka Atlasu, 16 sbírek, druhy záznamů (postava, bytost, předmět, místo, autor), detail záznamu (velký obrázek), uzamčené kartičky jsou šedé.
 - Medailony ikon, odznaků a map. symbolů jsou oříznuty a vycentrovány na stejnou velikost (481 px z 512), aby si v mřížce nepřekážely. Service worker v6.
-- Zatím beze změny: herní obrazovky, výsledky, odznaky.
+## Krok 3: hra a výsledky
+- Po odpovědi místo ✓/✗ voskové pečeti (zelená a rudá); pro čtečky zůstává skrytý text „Správně“ / „Špatně“.
+- Výsledek kola: ilustrace nahoře (při 50 % a víc knihovna s listinou, pod 50 % psací stůl s knihou), medaile jako ilustrované odznaky (bronzová zatím jen barevně upravená kniha, chybí samostatná ilustrace), ikony u rekordu a nového odznaku.
+- Moje úspěchy: každý odznak má vlastní ilustraci, nezískané jsou šedé.
+- Service worker v7.
+- Zatím beze změny: mini hry (Pravda nebo lež, Seřaď děj, Hádej z nápovědy), Odhal pohádku, denní výzva.
 
 ---
 

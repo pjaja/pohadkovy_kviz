@@ -38,6 +38,13 @@ const ICON_ART = {
   "col-strasidelne": "icons/icon-dark-tales", "col-film": "icons/icon-films", "col-dvojice": "icons/icon-czech-fairy-tales", "col-cesty": "map-symbols/map-compass", "col-pratelstvi": "icons/icon-evening-tales", "col-zvireci_hrdinove": "icons/icon-animation",
   kostka: "icons/icon-random", chyby: "icons/icon-mistake-practice", pohar: "icons/icon-achievements", denni: "badges/badge-streak",
 };
+Object.assign(ICON_ART, {
+  "seal-correct": "seals/seal-correct", "seal-incorrect": "seals/seal-incorrect",
+  "medal-perfect": "badges/badge-legendary-crown", "medal-gold": "badges/badge-gold", "medal-silver": "badges/badge-silver", "medal-bronze": "badges/badge-common-book",
+  "badge-cz": "badges/badge-gold", "badge-svet": "badges/badge-rare-key", "badge-knihy": "badges/badge-common-book", "badge-film": "badges/badge-rare",
+  "badge-detektiv": "badges/badge-epic-potion", "badge-rada": "badges/badge-streak", "badge-bezchyb": "badges/badge-legendary-crown", "badge-denni": "results/result-personal-record",
+  "res-record": "results/result-personal-record", "res-badge": "results/result-new-badge",
+});
 const ICON_SMALL = 96; // do této velikosti se načítá malá varianta (192 px)
 const iconEl = (id, size) => {
   const art = ICON_ART[id];

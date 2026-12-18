@@ -215,7 +215,6 @@ button.answer:not(:disabled):hover { border-color: var(--gold); background: var(
 .thresholds, .settings { font-size: 14px; color: var(--on-dark-soft); }
 .record { font-weight: 700; color: var(--turquoise); }
 .medal { display: grid; justify-items: center; gap: 6px; font: 800 22px var(--serif); }
-.medal.bronze .icon img { filter: sepia(1) saturate(1.8) hue-rotate(-12deg) brightness(.95); }
 .medal.perfect .icon { filter: drop-shadow(0 0 14px rgba(255, 214, 120, .9)); }
 .summary { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; color: var(--ink); }
 .summary li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--paper); border-left: 6px solid var(--green); border-radius: 12px; }

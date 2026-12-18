@@ -129,6 +129,7 @@ function showRevealMenu() {
   } }, "Stáhnout obrázky pro hraní bez připojení");
   if (!stories().length) return page("Odhal pohádku", "Ilustrace se teprve připravují.");
   page("Odhal pohádku", "Obrázek se odkrývá po polích. Čím méně jich potřebuješ, tím víc bodů.",
+    sceneBanner("games", "game-image-reveal"),
     el("section", { class: "panel" },
       el("p", {}, "Body: 1–2 pole 100 · 3–4 pole 80 · 5–6 polí 60 · 7–8 polí 40 · celý obrázek 20. Po chybném tipu nic neztrácíš, jen odkryj další pole."),
       radioGroup("Počet obrázků", "rcount", { 5: "5", 10: "10", 20: "20" }, revealSetup.count, (v) => { revealSetup.count = v; }, render),
@@ -155,6 +156,7 @@ function startReveal(items, { day = null } = {}) {
       if (day) Store.revealDaily(day, total);
       announce(`Konec hry. ${total} bodů.`);
       return page(`${total} bodů`, `Z možných ${items.length * 100}.`,
+        sceneBanner("games", "game-image-reveal"),
         el("button", { class: "primary", type: "button", onclick: showRevealMenu }, "Zpět na Odhal pohádku"));
     }
     playReveal(items[index++], index, items.length, total, (score) => { total += score; }, next, day);
@@ -218,7 +220,7 @@ function playReveal(item, number, count, total, addScore, next, day) {
     const go = el("button", { class: "primary", type: "button", onclick: next }, number >= count ? "Ukázat výsledek" : "Další obrázek →");
     const questions = Atlas.related({ find: new RegExp(item.find, "i") }, Q);
     feedback.replaceChildren(el("div", { class: `feedback ${solved ? "good" : "bad"}` },
-      el("h2", {}, solved ? "✓ " : "✗ ", verdict),
+      el("h2", {}, iconEl(solved ? "seal-correct" : "seal-incorrect", 40), el("span", { class: "sr-only" }, solved ? "Správně. " : "Špatně. "), verdict),
       el("p", {}, `Původ: ${item.origin}`),
       el("p", { class: "fact" }, item.fact),
       fresh.length ? el("p", {}, "Nová kartička v Moje sbírka!") : null,

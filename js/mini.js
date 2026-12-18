@@ -43,8 +43,8 @@ function miniRun(id, items, total, render) {
       const record = Store.mini(id, score, total);
       announce(`Konec hry. ${score} z ${total}.`);
       const t = el("h1", { class: "big", tabIndex: -1 }, `${score} z ${total}`);
-      mount(el("section", { class: "result" }, el("p", { class: "lead" }, MINI_NAMES[id]), t,
-        record ? el("p", { class: "record" }, "Nový osobní rekord!") : null,
+      mount(el("section", { class: "result" }, sceneBanner("games", { pravda: "game-truth-or-lie", dej: "game-arrange-story", napovedy: "game-guess-clues" }[id]), el("p", { class: "lead" }, MINI_NAMES[id]), t,
+        record ? el("p", { class: "record" }, iconEl("res-record", 36), "Nový osobní rekord!") : null,
         el("button", { class: "primary", type: "button", onclick: () => startMini(id) }, "Hrát znovu"),
         el("button", { class: "secondary", type: "button", onclick: () => showHome(true) }, "Zpět na výběr")));
       return t.focus({ preventScroll: true });
@@ -56,7 +56,7 @@ function miniRun(id, items, total, render) {
       score += points;
       announce(text);
       const next = el("button", { class: "primary", type: "button", onclick: step }, index >= items.length ? "Ukázat výsledek" : "Další →");
-      card.append(el("div", { class: `feedback ${right ? "good" : "bad"}` }, el("h2", {}, right ? "✓ " : "✗ ", text), extra || null), next);
+      card.append(el("div", { class: `feedback ${right ? "good" : "bad"}` }, el("h2", {}, iconEl(right ? "seal-correct" : "seal-incorrect", 40), el("span", { class: "sr-only" }, right ? "Správně. " : "Špatně. "), text), extra || null), next);
       next.focus({ preventScroll: true });
       next.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
     };

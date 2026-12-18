@@ -294,9 +294,12 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- Výsledek ---------- */
-function resultBanner(share) {
-  const name = share >= 0.5 ? "result-achievement" : "result-return-to-game";
-  return el("img", { class: "result-banner", src: `assets/art/results/${name}-sm.webp`, srcset: `assets/art/results/${name}-sm.webp 640w, assets/art/results/${name}.webp 1200w`, sizes: "(max-width: 700px) 100vw, 640px", width: 640, height: 360, alt: "", decoding: "async" });
+function sceneBanner(group, name, w = 640, h = 360) {
+  return el("img", { class: "result-banner", src: `assets/art/${group}/${name}-sm.webp`, srcset: `assets/art/${group}/${name}-sm.webp ${w}w, assets/art/${group}/${name}.webp 1200w`, sizes: "(max-width: 700px) 100vw, 640px", width: w, height: h, style: `aspect-ratio:${w} / ${h}`, alt: "", decoding: "async" });
+}
+function resultBanner(share, day) {
+  if (day) return sceneBanner("games", "game-daily-challenge", 640, 480);
+  return sceneBanner("results", share >= 0.5 ? "result-achievement" : "result-return-to-game");
 }
 function medalEl(kind) {
   return el("div", { class: `medal ${kind}` }, iconEl(`medal-${kind}`, 120), el("b", {}, MEDALS[kind]));
@@ -320,7 +323,7 @@ function showResult() {
   const title = el("h1", { class: "big", tabIndex: -1 }, `${g.score} z ${total} · ${percent} %`);
   mount(el("section", { class: "result" },
     kind === "perfect" ? celebration() : null,
-    resultBanner(share),
+    resultBanner(share, g.day),
     kind ? medalEl(kind) : null,
     title,
     el("p", { class: "lead" }, words),

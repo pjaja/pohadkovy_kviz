@@ -40,7 +40,7 @@ const ICON_ART = {
 };
 Object.assign(ICON_ART, {
   "seal-correct": "seals/seal-correct", "seal-incorrect": "seals/seal-incorrect",
-  "medal-perfect": "badges/badge-legendary-crown", "medal-gold": "badges/badge-gold", "medal-silver": "badges/badge-silver", "medal-bronze": "badges/badge-common-book",
+  "medal-perfect": "badges/badge-legendary-crown", "medal-gold": "badges/badge-gold", "medal-silver": "badges/badge-silver", "medal-bronze": "badges/badge-bronze",
   "badge-cz": "badges/badge-gold", "badge-svet": "badges/badge-rare-key", "badge-knihy": "badges/badge-common-book", "badge-film": "badges/badge-rare",
   "badge-detektiv": "badges/badge-epic-potion", "badge-rada": "badges/badge-streak", "badge-bezchyb": "badges/badge-legendary-crown", "badge-denni": "results/result-personal-record",
   "res-record": "results/result-personal-record", "res-badge": "results/result-new-badge",

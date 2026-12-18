@@ -14,7 +14,10 @@
 - Moje úspěchy: každý odznak má vlastní ilustraci, nezískané jsou šedé.
 - Service worker v7.
 - Mapové symboly (10) mají jednotný zdobený zlatý rám a krémový střed; původně volné symboly (bytost, pohádka, legenda, mýtus) jsou do rámu vsazené, tenké rámy (postava, film) vyměněné. V aplikaci se zatím nepoužívají.
-- Zatím beze změny: mini hry (Pravda nebo lež, Seřaď děj, Hádej z nápovědy), Odhal pohádku, denní výzva.
+## Krok 4: mini hry, Odhal pohádku, denní výzva
+- Pečeti u odpovědí i v mini hrách a v Odhal pohádku. Na konci každé mini hry a Odhal pohádku je ilustrace hry (`game-*`), u denní výzvy `game-daily-challenge` (poměr 4:3), úvod Odhal pohádku má vlastní scénu.
+- Bronzová medaile (`badge-bronze`) a nový `badge-gold` od autorky; náhradní úprava knihy odstraněna. Service worker v8.
+- Sbírky „Sourozenci a dvojice“ a „Přátelství a pomoc“ mají zatím zástupnou ikonu, vlastní ilustrace doplní autorka.
 
 ---
 

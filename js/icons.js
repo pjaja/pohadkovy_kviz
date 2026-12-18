@@ -13,7 +13,6 @@ const iconSvg = (id, size) => {
     `<path d="M9 26A24 24 0 0 1 55 26 30 30 0 0 0 9 26Z" fill="url(#icoH)" opacity=".7"/>` +
     `<g transform="translate(32 33) scale(.66) translate(-32 -32)" class="sh">${b}</g><g transform="translate(32 32) scale(.66) translate(-32 -32)">${b}</g></svg>`;
 };
-const iconEl = (id, size) => { const s = document.createElement("span"); s.className = "icon"; s.setAttribute("aria-hidden", "true"); s.innerHTML = iconSvg(id, size); return s; };
 document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="icoG" cx=".3" cy=".25" r=".95"><stop offset="0" stop-color="#ffe19a"/><stop offset=".55" stop-color="#f3b04a"/><stop offset="1" stop-color="#d98a1f"/></radialGradient><linearGradient id="icoH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>`);
 // Ikony nových funkcí ve stejném stylu.
 Object.assign(ICON_SVG, {
@@ -23,3 +22,25 @@ Object.assign(ICON_SVG, {
   chyby: '<path class="o" d="M47 22A18 18 0 1 0 50 32"/><path class="f" d="M50 9v17H33Z"/>',
   pohar: '<path class="f" d="M18 8h28v13c0 9-6 15-14 15s-14-6-14-15Z"/><path class="o" d="M18 13H9c0 9 4 13 11 13M46 13h9c0 9-4 13-11 13"/><path class="f" d="M28 35h8v12h-8ZM19 47h26v9H19Z"/>',
 });
+
+// Redesign: ilustrované ikony (assets/art). Kdo nemá obrázek, zůstane u původní SVG ikony.
+const ICON_ART = {
+  svet: "icons/icon-book-wreath", cesti: "icons/icon-czech-fairy-tales", uryvky: "icons/icon-excerpts", temne: "icons/icon-dark-tales", myty: "icons/icon-world-mythology",
+  filmy: "icons/icon-films", vecernicky: "icons/icon-evening-tales", animace: "icons/icon-animation", japonsko: "icons/icon-asian-mythology",
+  herci: "icons/icon-actors", oceneni: "icons/icon-awards", pisne: "icons/icon-songs",
+  emoji: "icons/icon-emojis", hlasky: "icons/icon-quotes", princezny: "icons/icon-princesses", zabery: "icons/icon-scenes", presmycky: "icons/icon-anagrams",
+  mix: "icons/icon-mix", misto: "icons/icon-place", obdobi: "icons/icon-era", obtiznost: "icons/icon-difficulty",
+  kostka: "icons/icon-random", chyby: "icons/icon-mistake-practice", pohar: "icons/icon-achievements", denni: "badges/badge-streak",
+};
+const ICON_SMALL = 96; // do této velikosti se načítá malá varianta (192 px)
+const iconEl = (id, size) => {
+  const art = ICON_ART[id];
+  const s = document.createElement("span"); s.className = "icon"; s.setAttribute("aria-hidden", "true");
+  if (!art) { s.innerHTML = iconSvg(id, size); return s; }
+  const img = document.createElement("img");
+  img.src = `assets/art/${art}${size <= ICON_SMALL ? "-sm" : ""}.webp`;
+  img.width = size; img.height = size; img.alt = ""; img.decoding = "async";
+  img.addEventListener("error", () => { s.innerHTML = iconSvg(id, size); }, { once: true });
+  s.append(img);
+  return s;
+};

@@ -1,3 +1,14 @@
+# 4.0 (rozpracováno, větev redesign-vizual) – 2026-12-18
+## Krok 1: paleta a úvodní obrazovka
+- Nová paleta jako CSS proměnné (`:root` v `css/styles.css`): starozlatá `#d2b17a` místo původní oranžové zlaté, krémová a slonovinová, písková, hnědá; doplňkové barvy připravené (teal, mech, vínová, levandulová, růžová). Barvy stavů (správně/špatně) zůstávají čitelné.
+- Úvodní obrazovka: akvarelová ilustrace `hero-storybook-world` s nadpisem jako skutečným textem (na telefonu pod obrázkem), ornamentální oddělovač před okruhy, pergamenová textura na dlaždicích okruhů.
+- Ikony okruhů, rychlých her a souhrnu nastavení jsou ilustrované medailony z `assets/art/icons` (malá varianta 192 px do velikosti 96 px). Když obrázek chybí, použije se původní SVG ikona.
+- Optimalizované obrázky redesignu: 118 souborů WebP, celkem 9 MB (`assets/art`, popis v `assets/art/manifest.json`).
+- Service worker v5: předem se stahuje hero, oddělovač, textura a malé ikony.
+- Zatím beze změny: Atlas pohádek (emoji v tlačítkách), herní obrazovky, výsledky, odznaky, sbírky.
+
+---
+
 # 3.1 – 2026-12-18
 - Nové akvarelové mapy ve stejném stylu (pergamen, zlatý rám): svět a 6 světadílů, všechny 16:9, uložené v `assets/map/` (`map-world-main`, `map-europe`, `map-asia`, `map-africa`, `map-north-america`, `map-south-america`, `map-oceania`, formát WebP). Staré mapy z `obrazky/` odstraněny (zůstávají v historii gitu).
 - Přepočítané souřadnice světadílů a kroužků všech států; data map jsou přehledně na jednom místě v `js/maps.js` (objekty `maps` a `continents`).

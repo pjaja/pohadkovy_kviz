@@ -142,5 +142,5 @@ function miniMenu() {
   const info = { pravda: ["mix", "10 rychlých tvrzení podle tvého výběru"], dej: ["svet", "poskládej příběh do správného pořadí"], napovedy: ["presmycky", "čím dřív uhodneš, tím víc bodů"] };
   return el("section", { class: "minis", "aria-label": "Další hry" }, el("h2", {}, "Další hry"),
     el("div", { class: "quicks" }, ...Object.entries(MINI_NAMES).map(([id, name]) => el("button", { class: "quick", type: "button", onclick: () => startMini(id) },
-      iconEl(info[id][0], 34), el("span", {}, el("b", {}, name), el("small", {}, info[id][1]))))));
+      iconEl(info[id][0], 44), el("span", {}, el("b", {}, name), el("small", {}, info[id][1]))))));
 }

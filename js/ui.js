@@ -33,6 +33,10 @@ const pool = () => Game.filter(Q, sel);
 const catLabel = () => (!sel.cats.size ? "Všechno dohromady" : sel.cats.size === 1 ? catOf([...sel.cats][0]).label : `${sel.cats.size} ${sel.cats.size < 5 ? "okruhy" : "okruhů"}`);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const mount = (...nodes) => { app.replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); };
+const storyHero = (title, lead) => el("header", { class: "storyhero" },
+  el("img", { src: "assets/art/hero/hero-storybook-world.webp", srcset: "assets/art/hero/hero-storybook-world-sm.webp 640w, assets/art/hero/hero-storybook-world.webp 1200w", sizes: "(min-width: 960px) 940px, 100vw", width: 1200, height: 675, alt: "", decoding: "async" }),
+  el("div", { class: "txt" }, el("h1", { tabIndex: -1 }, title), el("p", { class: "lead" }, lead)));
+const divider = () => el("img", { class: "divider", src: "assets/art/decor/ornament-divider-horizontal.webp", width: 1408, height: 176, alt: "", loading: "lazy", decoding: "async" });
 const header = (title, lead) => el("header", { class: "hero" }, iconEl("slunce", 56), el("div", {}, el("h1", { tabIndex: -1 }, title), lead ? el("p", { class: "lead" }, lead) : null));
 
 /* ---------- Domů ---------- */
@@ -55,7 +59,7 @@ function showHome(focusTitle) {
       : n < sel.length ? `jen ${questionsWord(n)} místo ${sel.length}` : `${questionsWord(sel.length)} z ${n}`;
   };
   const tile = (id, label, hint, n, pressed, onclick, cls = "") => el("button", { class: `kingdom ${cls}`, type: "button", disabled: n === 0 && !pressed, onclick, "aria-pressed": String(pressed), "data-cat": id },
-    iconEl(id, 40), el("span", { class: "name" }, label), el("small", {}, hint), el("small", { class: "n" }, n ? questionsWord(n) : "pro tento výběr nic"));
+    iconEl(id, 64), el("span", { class: "name" }, label), el("small", {}, hint), el("small", { class: "n" }, n ? questionsWord(n) : "pro tento výběr nic"));
   const renderCats = () => {
     const base = Game.filter(Q, { ...sel, cats: null });
     const focused = document.activeElement?.dataset?.cat;
@@ -82,12 +86,12 @@ function showHome(focusTitle) {
 
   const wrong = Store.data.wrong.map((id) => byId.get(id)).filter(Boolean);
   const dailyDone = Store.data.daily[today()];
-  const quick = (icon, title, text, onclick, disabled = false) => el("button", { class: "quick", type: "button", onclick, disabled }, iconEl(icon, 34), el("span", {}, el("b", {}, title), el("small", {}, text)));
+  const quick = (icon, title, text, onclick, disabled = false) => el("button", { class: "quick", type: "button", onclick, disabled }, iconEl(icon, 44), el("span", {}, el("b", {}, title), el("small", {}, text)));
   const saved = savedGame();
-  const title = header("Pohádkový kvíz", "Knížky, filmy i večerníčky. Vyber si místo, období, obtížnost a okruhy.");
+  const title = storyHero("Pohádkový kvíz", "Knížky, filmy i večerníčky. Vyber si místo, období, obtížnost a okruhy.");
   mount(
     title,
-    saved ? el("button", { class: "quick resume", type: "button", onclick: () => resumeGame(saved) }, iconEl("kostka", 34),
+    saved ? el("button", { class: "quick resume", type: "button", onclick: () => resumeGame(saved) }, iconEl("kostka", 44),
       el("span", {}, el("b", {}, "Pokračovat v rozehrané hře"), el("small", {}, `${saved.label} · vyřízeno ${saved.index} z ${saved.questions.length}`))) : null,
     el("nav", { class: "quicks", "aria-label": "Rychlé hry" },
       quick("denni", "Denní výzva", dailyDone ? `dnes hotovo: ${dailyDone.score} z ${dailyDone.total}` : "10 otázek, každý den nové", startDaily),
@@ -101,6 +105,7 @@ function showHome(focusTitle) {
       radioGroup("Úroveň obtížnosti", "level", LEVELS, sel.level, (v) => { sel.level = v; }, render, "level"),
       eraBox,
       radioGroup("Délka hry", "length", LENGTHS, sel.length, (v) => { sel.length = v; }, renderStart)),
+    divider(),
     el("h2", { class: "onDark" }, "Okruhy otázek"),
     el("p", { class: "lead" }, "Můžeš zaškrtnout i několik okruhů najednou."),
     groupsBox,

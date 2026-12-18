@@ -13,6 +13,7 @@
 - Výsledek kola: ilustrace nahoře (při 50 % a víc knihovna s listinou, pod 50 % psací stůl s knihou), medaile jako ilustrované odznaky (bronzová zatím jen barevně upravená kniha, chybí samostatná ilustrace), ikony u rekordu a nového odznaku.
 - Moje úspěchy: každý odznak má vlastní ilustraci, nezískané jsou šedé.
 - Service worker v7.
+- Mapové symboly (10) mají jednotný zdobený zlatý rám a krémový střed; původně volné symboly (bytost, pohádka, legenda, mýtus) jsou do rámu vsazené, tenké rámy (postava, film) vyměněné. V aplikaci se zatím nepoužívají.
 - Zatím beze změny: mini hry (Pravda nebo lež, Seřaď děj, Hádej z nápovědy), Odhal pohádku, denní výzva.
 
 ---

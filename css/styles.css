@@ -328,3 +328,7 @@ button.answer:not(:disabled):hover { border-color: var(--gold); background: var(
 .maplegend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 4px; padding: 0; font-size: 14px; color: var(--on-dark-soft, #c9cfdd); }
 .maplegend li { display: inline-flex; align-items: center; gap: 6px; }
 .maplegend img { display: block; }
+
+.atlas-pic{margin:0 0 14px;text-align:center}
+.atlas-pic img{max-width:100%;height:auto;max-height:420px;border-radius:14px;border:2px solid var(--gold,#c9a24b);background:#fff}
+.atlas-pic figcaption{font-size:.78rem;color:var(--muted,#6b5b4b);margin-top:6px;overflow-wrap:anywhere}

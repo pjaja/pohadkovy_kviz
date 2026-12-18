@@ -5,7 +5,9 @@ from PIL import Image
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "PohadkovyKviz/3.0 (https://github.com/pjaja/pohadkovy_kviz; vzdelavaci kviz)"
-OUT = "obrazky/odhal/kandidati"
+import sys
+SEZNAM = sys.argv[1] if len(sys.argv) > 1 else "tools/odhal-seznam.json"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "obrazky/odhal/kandidati"
 OK_LICENSE = re.compile(r"public domain|^pd\b|^cc0|^cc[ -]by([ -]sa)?\b|volné dílo", re.I)
 
 def get(url, tries=4):
@@ -44,7 +46,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     meta_path = OUT + "/metadata.json"
     result = json.load(open(meta_path, encoding="utf-8")) if os.path.exists(meta_path) else {}
-    for story in json.load(open("tools/odhal-seznam.json", encoding="utf-8")):
+    for story in json.load(open(SEZNAM, encoding="utf-8")):
         print(story["id"])
         found = result.get(story["id"], [])
         if story.get("hotovo") or len(found) >= 4:

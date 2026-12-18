@@ -65,3 +65,8 @@
 
 ## Vývoj
 - tools/test-browser.js, tools/check-images.js, automatické testy na GitHubu.
+
+
+## Krok 6 – obrázky z Wikimedia Commons v Atlasu
+- 25 položek má obrázek (volné dílo, CC0, CC BY, CC BY-SA) s řádkem „Obrázek: dílo, autor, licence“ v detailu; ostatní zůstávají s ilustrovaným symbolem.
+- Nové: `js/atlas-img.js`, `assets/atlas/`, `docs/ATLAS_IMAGES.md`, `tools/atlas-seznam.json`, workflow `obrazky-atlas.yml`; cache `pohadky-v10`.

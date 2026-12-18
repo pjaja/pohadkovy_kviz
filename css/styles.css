@@ -78,10 +78,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--turquoise); out
 .world .pin { cursor: pointer; }
 .world .pin rect { fill: var(--midnight); stroke: var(--gold); stroke-width: 2.5; }
 .world .pin text { font: 700 22px var(--serif); fill: #fff; }
-.world .pin text.num { font-size: 24px; fill: var(--midnight); }
+.world .pin text.num { font-size: 19px; fill: #fff; }
+.world .pin circle.badge, .world .pin:hover circle.badge, .world .pin.sel circle.badge { fill: var(--midnight); stroke: var(--gold); stroke-width: 2.5; filter: none; }
+.world .pin.cont circle.badge { r: 20px; }
+.world .pin .medal { pointer-events: none; }
 .world .pin circle { fill: var(--gold); stroke: var(--midnight); stroke-width: 4; }
-.world .pin.cont circle { r: 40px; }
-.world .pin.cont text.num { font-size: 32px; }
+.world .pin.cont circle:not(.badge) { r: 45px; }
+.world .pin.cont text.num { font-size: 25px; }
 .world .pin:hover circle { fill: #ffd27a; }
 .world .pin:hover rect { stroke: #fff6dc; }
 .world .pin.off { opacity: .45; }
@@ -248,17 +251,18 @@ button.answer:not(:disabled):hover { border-color: var(--gold); background: var(
   #app { padding: 8px; }
   #app:has(.start) { padding-bottom: 190px; }
   .world .pin rect, .world .pin text:not(.num), .world .hint { display: none; }
-  .world .pin text.num { font-size: 30px; }
+  .world .pin text.num { font-size: 19px; }
   .world .pin.cont .in { transform: scale(1.5); }
-  .world .pin.cont text.num { font-size: 34px; }
+  .world .pin.cont text.num { font-size: 25px; }
   .stage .world:not(.globe) .pin:not(.sel), .world .area.cz { display: none; }
   .regions { padding: 10px 8px; }
   .mlist { display: grid; grid-template-columns: 1fr 1fr; }
   .mlist button { min-height: 44px; border-radius: 12px; text-align: left; }
   .mlist button.all { grid-column: 1 / -1; }
   .kingdoms { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-  .quicks { grid-template-columns: 1fr 1fr; }
-  .quick { padding: 6px 8px; gap: 8px; }
+  .quicks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick { padding: 6px 8px; gap: 8px; min-width: 0; }
+  .quick > span:not(.icon) { min-width: 0; overflow-wrap: anywhere; }
   .start { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; padding: 6px 10px 8px; }
   .start .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
   .start .row span:not(.icon) { display: none; }
@@ -319,3 +323,8 @@ button.answer:not(:disabled):hover { border-color: var(--gold); background: var(
 .medal .icon { line-height: 0; }
 .record { display: inline-flex; align-items: center; gap: 8px; justify-content: center; }
 .badges .icon { flex: none; line-height: 0; }
+
+/* Legenda symbolů na mapě */
+.maplegend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 4px; padding: 0; font-size: 14px; color: var(--on-dark-soft, #c9cfdd); }
+.maplegend li { display: inline-flex; align-items: center; gap: 6px; }
+.maplegend img { display: block; }

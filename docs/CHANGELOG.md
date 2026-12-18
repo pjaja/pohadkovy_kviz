@@ -5,7 +5,10 @@
 - Ikony okruhů, rychlých her a souhrnu nastavení jsou ilustrované medailony z `assets/art/icons` (malá varianta 192 px do velikosti 96 px). Když obrázek chybí, použije se původní SVG ikona.
 - Optimalizované obrázky redesignu: 118 souborů WebP, celkem 9 MB (`assets/art`, popis v `assets/art/manifest.json`).
 - Service worker v5: předem se stahuje hero, oddělovač, textura a malé ikony.
-- Zatím beze změny: Atlas pohádek (emoji v tlačítkách), herní obrazovky, výsledky, odznaky, sbírky.
+## Krok 2: Atlas pohádek
+- Emoji v Atlasu nahrazena ilustrovanými medailony: nabídka Atlasu, 16 sbírek, druhy záznamů (postava, bytost, předmět, místo, autor), detail záznamu (velký obrázek), uzamčené kartičky jsou šedé.
+- Medailony ikon, odznaků a map. symbolů jsou oříznuty a vycentrovány na stejnou velikost (481 px z 512), aby si v mřížce nepřekážely. Service worker v6.
+- Zatím beze změny: herní obrazovky, výsledky, odznaky.
 
 ---
 

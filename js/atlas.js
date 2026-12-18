@@ -14,16 +14,16 @@ const inPlace = (e) => (atlasSel.region === "WORLD" || e.r === atlasSel.region |
 const unique = (list) => [...new Set(list.filter(Boolean))];
 
 function cardEl(entry, { locked = false } = {}) {
-  if (locked) return el("li", { class: "card locked" }, el("span", { class: "art", "aria-hidden": "true" }, "❔"), el("b", {}, "Neodemčená kartička"), el("small", {}, `${Atlas.KINDS[entry.kind]} · ${entry.origin}`));
+  if (locked) return el("li", { class: "card locked" }, el("span", { class: "art" }, iconEl(`kind-${entry.kind}`, 64)), el("b", {}, "Neodemčená kartička"), el("small", {}, `${Atlas.KINDS[entry.kind]} · ${entry.origin}`));
   return el("li", { class: "card" }, el("button", { type: "button", onclick: () => showEntry(entry) },
-    el("span", { class: "art", "aria-hidden": "true" }, entry.emoji), el("b", {}, entry.name), el("small", {}, `${Atlas.KINDS[entry.kind]} · ${entry.origin}`)));
+    el("span", { class: "art" }, iconEl(`kind-${entry.kind}`, 64)), el("b", {}, entry.name), el("small", {}, `${Atlas.KINDS[entry.kind]} · ${entry.origin}`)));
 }
 
 function showEntry(entry) {
   const questions = Atlas.related(entry, Q);
   page(entry.name, `${Atlas.KINDS[entry.kind]} · ${entry.origin}`,
     el("section", { class: "panel" },
-      el("p", { class: "art big-art", "aria-hidden": "true" }, entry.emoji),
+      el("p", { class: "art big-art" }, iconEl(`kind-${entry.kind}`, 128)),
       el("p", {}, entry.text),
       el("p", { class: "fact" }, entry.fact),
       el("p", {}, `Pohádka nebo okruh: ${entry.story}`),
@@ -53,7 +53,7 @@ function showExplore() {
       entries.length ? el("h3", {}, "Postavy, bytosti, předměty a místa") : null,
       entries.length ? el("ul", { class: "cards" }, ...entries.map((e) => cardEl(e))) : null,
       collections.length ? el("h3", {}, "Tematické sbírky odtud") : null,
-      el("div", { class: "chips" }, ...collections.map(({ c, list }) => el("button", { class: "pill", type: "button", onclick: () => playList(list, `${c.name} · ${place}`) }, `${c.emoji} ${c.name} (${list.length})`))),
+      el("div", { class: "chips" }, ...collections.map(({ c, list }) => el("button", { class: "pill", type: "button", onclick: () => playList(list, `${c.name} · ${place}`) }, iconEl(`col-${c.id}`, 28), `${c.name} (${list.length})`))),
     ].filter(Boolean));
   };
   const picker = regionPicker(atlasSel, () => true, render);
@@ -68,7 +68,7 @@ function showCollections() {
     el("ul", { class: "cards" }, ...Atlas.COLLECTIONS.map((c) => {
       const list = Q.filter((q) => Atlas.inCollection(q, c.id));
       return el("li", { class: "card" }, el("button", { type: "button", disabled: !list.length, onclick: () => playList(list, c.name) },
-        el("span", { class: "art", "aria-hidden": "true" }, c.emoji), el("b", {}, c.name), el("small", {}, questionsWord(list.length))));
+        el("span", { class: "art" }, iconEl(`col-${c.id}`, 64)), el("b", {}, c.name), el("small", {}, questionsWord(list.length))));
     })));
 }
 
@@ -235,12 +235,12 @@ function playReveal(item, number, count, total, addScore, next, day) {
 
 function atlasMenu() {
   const item = (icon, title, text, onclick) => el("button", { class: "quick", type: "button", onclick },
-    el("span", { class: "emoji-ico", "aria-hidden": "true" }, icon), el("span", {}, el("b", {}, title), el("small", {}, text)));
+    iconEl(icon, 44), el("span", {}, el("b", {}, title), el("small", {}, text)));
   return el("section", { class: "minis atlas-menu", "aria-label": "Atlas pohádek" }, el("h2", {}, "Atlas pohádek"),
     el("div", { class: "quicks" },
-      item("🗺️", "Prozkoumat svět", "pohádky podle mapy", showExplore),
-      item("🧩", "Odhal pohádku", "poznej obrázek po částech", showRevealMenu),
-      item("📚", "Pohádkové sbírky", "draci, proměny, odvaha…", showCollections),
-      item("🐉", "Postavy a předměty", "katalog s vyhledáváním", showCatalog),
-      item("🃏", "Moje sbírka", `${Store.data.cards.length} z ${Atlas.CATALOG.length} kartiček`, showMyCards)));
+      item("atlas-explore", "Prozkoumat svět", "pohádky podle mapy", showExplore),
+      item("atlas-reveal", "Odhal pohádku", "poznej obrázek po částech", showRevealMenu),
+      item("atlas-collections", "Pohádkové sbírky", "draci, proměny, odvaha…", showCollections),
+      item("atlas-catalog", "Postavy a předměty", "katalog s vyhledáváním", showCatalog),
+      item("atlas-mycards", "Moje sbírka", `${Store.data.cards.length} z ${Atlas.CATALOG.length} kartiček`, showMyCards)));
 }

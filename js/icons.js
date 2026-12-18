@@ -30,6 +30,12 @@ const ICON_ART = {
   herci: "icons/icon-actors", oceneni: "icons/icon-awards", pisne: "icons/icon-songs",
   emoji: "icons/icon-emojis", hlasky: "icons/icon-quotes", princezny: "icons/icon-princesses", zabery: "icons/icon-scenes", presmycky: "icons/icon-anagrams",
   mix: "icons/icon-mix", misto: "icons/icon-place", obdobi: "icons/icon-era", obtiznost: "icons/icon-difficulty",
+  slunce: "icons/icon-book-wreath",
+  "atlas-explore": "map-symbols/map-compass", "atlas-reveal": "icons/icon-scenes", "atlas-collections": "badges/badge-common-book", "atlas-catalog": "icons/icon-fairy-tale-heroes", "atlas-mycards": "results/result-collection-complete",
+  "kind-postava": "icons/icon-fairy-tale-heroes", "kind-bytost": "icons/icon-dragons", "kind-predmet": "icons/icon-magic-items", "kind-misto": "icons/icon-castles-places", "kind-autor": "badges/badge-gold",
+  "col-bytosti": "icons/icon-dragons", "col-carodejove": "icons/icon-witches-wizards", "col-bohove": "icons/icon-gods-goddesses", "col-hrdinove": "icons/icon-fairy-tale-heroes", "col-predmety": "icons/icon-magic-items",
+  "col-promeny": "icons/icon-european-fairy-tales", "col-zvirata": "icons/icon-fairy-tale-animals", "col-odvaha": "icons/icon-heroic-epics", "col-chytrost": "icons/icon-folk-tales", "col-vznik": "icons/icon-creation-myths",
+  "col-strasidelne": "icons/icon-dark-tales", "col-film": "icons/icon-films", "col-dvojice": "icons/icon-czech-fairy-tales", "col-cesty": "map-symbols/map-compass", "col-pratelstvi": "icons/icon-evening-tales", "col-zvireci_hrdinove": "icons/icon-animation",
   kostka: "icons/icon-random", chyby: "icons/icon-mistake-practice", pohar: "icons/icon-achievements", denni: "badges/badge-streak",
 };
 const ICON_SMALL = 96; // do této velikosti se načítá malá varianta (192 px)

@@ -34,7 +34,7 @@ Stav k 18. 12. 2026. Pro další sezení (Claude nebo člověk), které na redes
 - `tools/check-images.js` v sandboxu padá kvůli blokovanému Wikimedia, na GitHubu prochází.
 
 ## Otevřené
-1. Ilustrace sbírek **Sourozenci a dvojice** a **Přátelství a pomoc** (zatím zástupné ikony `icon-czech-fairy-tales`, `icon-evening-tales` v `ICON_ART`: `col-dvojice`, `col-pratelstvi`). Prompt pro Gemini je v konverzaci; soubory `icon-siblings-pairs`, `icon-friendship-help`.
+1. ~~Ilustrace sbírek~~ hotovo (ikony `icon-siblings-pairs`, `icon-friendship-help`). Atlas: obrázky z Commons (`js/atlas-img.js`, `docs/ATLAS_IMAGES.md`) a vlastní medailony; chybí jen Māui (zatím rybářský háček z Commons) a oprava obrácených chodidel u Curupiry.
 2. Okruh „Postavy a předměty“ používá pro všechny postavy jednu ikonu (`kind-postava`), případně zvážit víc variant.
 3. `icon-japonsko` používá obecnou asijskou mytologii.
 4. Symboly meč, chrám, strom, bytost se na mapě nepoužívají (nemají odpovídající téma v datech).

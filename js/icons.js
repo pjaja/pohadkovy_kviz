@@ -49,10 +49,11 @@ const ICON_SMALL = 96; // do této velikosti se načítá malá varianta (192 px
 const iconEl = (id, size) => {
   const art = ICON_ART[id];
   const s = document.createElement("span"); s.className = "icon"; s.setAttribute("aria-hidden", "true");
+  s.style.setProperty("--s", `${size}px`); // pevný čtverec: medailon se nikdy nenatáhne
   if (!art) { s.innerHTML = iconSvg(id, size); return s; }
   const img = document.createElement("img");
   img.src = `assets/art/${art}${size <= ICON_SMALL ? "-sm" : ""}.webp`;
-  img.width = size; img.height = size; img.alt = ""; img.decoding = "async";
+  img.width = size; img.height = size; img.className = "medallion"; img.alt = ""; img.decoding = "async";
   img.addEventListener("error", () => { s.innerHTML = iconSvg(id, size); }, { once: true });
   s.append(img);
   return s;

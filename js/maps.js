@@ -42,7 +42,7 @@ function regionPicker(sel, counts, onChange) {
     for (const q of Q) if (q.z === z) { const k = SYMBOL_OF[q.c] || "fairy-tale"; n[k] = (n[k] || 0) + 1; }
     return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || "fairy-tale";
   };
-  const medal = (symbol, r) => svgEl("image", { href: `assets/art/map-symbols/map-symbol-${symbol}${r <= 48 ? "-sm" : ""}.webp`, x: -r, y: -r, width: 2 * r, height: 2 * r, class: "medal", "aria-hidden": "true" });
+  const medal = (symbol, r) => svgEl("image", { href: `assets/art/map-symbols/map-symbol-${symbol}${r <= 48 ? "-sm" : ""}.webp`, x: -r, y: -r, width: 2 * r, height: 2 * r, preserveAspectRatio: "xMidYMid meet", class: "medal", "aria-hidden": "true" });
   const nodes = [];
   // Je místo „rozsvícené“ (odpovídá výběru)? Bez výběru jsou rozsvícena všechna.
   const pinLit = (z) => sel.region === WORLD.code || (sel.country ? sel.country === z : sel.region === contOf(z) || (sel.region === "EU" && contOf(z) === "CZ"));

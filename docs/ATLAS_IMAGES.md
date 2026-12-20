@@ -16,7 +16,6 @@ V detailu položky se zobrazí obrázek a řádek s autorem, licencí a odkazem 
 | hacek | PapaRappa97 | CC BY 4.0 |
 | karkulka | Jessie Willcox Smith (1863 – 1935) | Public domain |
 | kintaro | Torii Kiyonaga | Public domain |
-| kumiho | Harukawa Goshichi | CC0 |
 | lampa | Arthur Rackham | Public domain |
 | llorona | Melvin Callejas | Public domain |
 | lohr | Benreis | CC BY-SA 4.0 |
@@ -33,5 +32,7 @@ V detailu položky se zobrazí obrázek a řádek s autorem, licencí a odkazem 
 | trollove | Theodor Kittelsen | Public domain |
 
 ## Bez volného obrázku → ilustrace v našem stylu (Gemini)
+
+Kumiho (korejská postava; všechny volné obrázky z Commons byly čínské nebo japonské).
 
 snehurka (Sněhurka), anansi (Anansi), maui (Māui), nuwa (Nü-wa), manco (Manco Cápac), kitsune (Kitsune), duhovy-had (Duhový had), curupira (Curupira), krakonos (Krakonoš)

@@ -74,3 +74,8 @@
 ## Krok 7 – vlastní ilustrace postav a sbírek
 - Atlas: vlastní medailony pro Sněhurku, Anansiho, Nü-wu, Manco Cápaca, Kitsune, Duhového hada, Curupiru a Krakonoše (Ilustrace: Pohádkový kvíz). Chybí Māui; Curupira má zatím obrácená chodidla jen v textu.
 - Sbírky „Sourozenci a dvojice“ a „Přátelství a pomoc“ mají vlastní ikony; cache `pohadky-v11`.
+
+## Krok 8 – kulturní kontrola
+- Ikona sbírky „Čarodějnice a kouzelníci“ ukazovala korunu a žezla; dočasně `icon-magic-items`, čeká na novou ikonu.
+- Kumiho: odstraněn japonský obrázek z Commons (postava je korejská); čeká na vlastní ilustraci.
+- Zbývá posoudit: kouzelný háček (moderní render), Manco Cápac (oděv), dreamcatcher u amerických tradic, pagoda u asijské mytologie.

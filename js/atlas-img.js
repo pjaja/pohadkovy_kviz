@@ -90,16 +90,6 @@ window.ATLAS_IMG = {
   "licenseUrl": "",
   "url": "https://commons.wikimedia.org/wiki/File:Ivan_Bilibin_-_illustration-for-the-tale-of-prince-ivan-the-firebird-and-the-grey-wolf-1899-11.jpg"
  },
- "kumiho": {
-  "img": "assets/atlas/kumiho.webp",
-  "w": 625,
-  "h": 720,
-  "author": "Harukawa Goshichi",
-  "work": "MET DP138369",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:MET_DP138369.jpg"
- },
  "saci": {
   "img": "assets/atlas/saci.webp",
   "w": 507,

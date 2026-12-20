@@ -34,6 +34,15 @@ function regionPicker(sel, counts, onChange) {
     { code: "OC", pin: [1310, 615], hit: [1320, 635, 140, 85], box: [1150, 530, 390, 220] },
   ];
   const contOf = (z) => (z === "Česko" ? "CZ" : CONTINENT_OF[z]);
+  // Symbol u státu = nejčastější téma jeho otázek (medailony z assets/art/map-symbols).
+  const SYMBOL_OF = { myty: "myth", temne: "legend", filmy: "film", vecernicky: "film", animace: "film", japonsko: "film", herci: "character", oceneni: "character", pisne: "character" };
+  const SYMBOLS = { myth: "Mýty a báje", legend: "Temné verze pohádek", film: "Filmy a seriály", character: "Lidé a tvůrci", "fairy-tale": "Pohádky a hádanky" };
+  const symbolOf = (z) => {
+    const n = {};
+    for (const q of Q) if (q.z === z) { const k = SYMBOL_OF[q.c] || "fairy-tale"; n[k] = (n[k] || 0) + 1; }
+    return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || "fairy-tale";
+  };
+  const medal = (symbol, r) => svgEl("image", { href: `assets/art/map-symbols/map-symbol-${symbol}${r <= 48 ? "-sm" : ""}.webp`, x: -r, y: -r, width: 2 * r, height: 2 * r, class: "medal", "aria-hidden": "true" });
   const nodes = [];
   // Je místo „rozsvícené“ (odpovídá výběru)? Bez výběru jsou rozsvícena všechna.
   const pinLit = (z) => sel.region === WORLD.code || (sel.country ? sel.country === z : sel.region === contOf(z) || (sel.region === "EU" && contOf(z) === "CZ"));
@@ -154,7 +163,7 @@ function regionPicker(sel, counts, onChange) {
       g.addEventListener("click", () => pick("Česko"));
       svg.append(g); nodes.push([g, "Česko"]);
       const hint = svgEl("text", { class: "hint", x: W - 100, y: H - 36, "text-anchor": "end" });
-      hint.textContent = "Kroužek = počet otázek ze státu";
+      hint.textContent = "Symbol = nejčastější téma, číslo = počet otázek ze státu";
       svg.append(hint);
     }
     if (code === "WORLD") {
@@ -192,8 +201,9 @@ function regionPicker(sel, counts, onChange) {
     const g = svgEl("g", { class: "pin", transform: `translate(${cx} ${cy})` });
     const text = svgEl("text", { x: left ? -32 : 32, y: 7 + dy, "text-anchor": left ? "end" : "start" }); text.textContent = label;
     if (dy) g.append(svgEl("path", { d: `M0,0 L${left ? -16 : 16},${dy}`, stroke: "#6a4b26", "stroke-width": 3, fill: "none" }));
-    g.append(svgEl("rect", { x: left ? -w - 14 : 14, y: -18 + dy, width: w, height: 36, rx: 9 }), text, svgEl("circle", { r: 26 }));
-    const num = svgEl("text", { class: "num", y: 8, "text-anchor": "middle" }); num.textContent = countOf(z);
+    g.append(svgEl("rect", { x: left ? -w - 14 : 14, y: -18 + dy, width: w, height: 36, rx: 9 }), text, svgEl("circle", { r: 31 }), medal(symbolOf(z), 29));
+    g.append(svgEl("circle", { class: "badge", cx: 22, cy: 23, r: 15 }));
+    const num = svgEl("text", { class: "num", x: 22, y: 30, "text-anchor": "middle" }); num.textContent = countOf(z);
     g.append(num);
     if (!countOf(z)) g.classList.add("empty");
     const title = svgEl("title"); title.textContent = countOf(z) ? `${z}: ${countOf(z)} otázek` : `${z}: žádné otázky pro zvolený výběr`; g.append(title);
@@ -207,9 +217,9 @@ function regionPicker(sel, counts, onChange) {
     const w = Math.ceil(labelWidth(name)) + 32;
     const g = svgEl("g", { class: "pin cont", transform: `translate(${cx} ${cy})` }), inner = svgEl("g", { class: "in" });
     const text = svgEl("text", { y: 65, "text-anchor": "middle" }); text.textContent = name;
-    const num = svgEl("text", { class: "num", y: 11, "text-anchor": "middle" }); num.textContent = n;
+    const num = svgEl("text", { class: "num", x: 32, y: 40, "text-anchor": "middle" }); num.textContent = n;
     const title = svgEl("title"); title.textContent = `${name}: ${n} otázek`;
-    inner.append(svgEl("rect", { x: -w / 2, y: 40, width: w, height: 36, rx: 9 }), text, svgEl("circle", { r: 40 }), num);
+    inner.append(svgEl("rect", { x: -w / 2, y: 40, width: w, height: 36, rx: 9 }), text, svgEl("circle", { r: 45 }), medal("crown", 42), svgEl("circle", { class: "badge", cx: 32, cy: 33, r: 20 }), num);
     g.append(inner, title);
     g.addEventListener("click", () => choose(code));
     return g;
@@ -233,7 +243,9 @@ function regionPicker(sel, counts, onChange) {
   const box = el("fieldset", { class: "regions" },
     el("legend", {}, "Odkud pohádky pocházejí?"),
     el("p", { class: "maphelp" }, "Klikni na světadíl a mapa se přiblíží. Pak vyber stát, nebo hraj za celý světadíl."),
-    stage, mlist);
+    stage,
+    el("ul", { class: "maplegend", "aria-label": "Význam symbolů na mapě" }, ...Object.entries(SYMBOLS).map(([k, name]) => el("li", {}, el("img", { src: `assets/art/map-symbols/map-symbol-${k}-sm.webp`, width: 28, height: 28, alt: "", decoding: "async" }), name))),
+    mlist);
   box.place = place;
   return box;
 }

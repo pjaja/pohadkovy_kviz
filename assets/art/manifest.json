@@ -1,0 +1,1867 @@
+{
+ "generated": "2026-12-18",
+ "note": "Optimalizované WebP z podkladů redesignu. Medailony jsou vycentrované a sjednocené na stejnou velikost. Varianta -sm (192 px ikony, 640 px scény) je pro mobil.",
+ "count": 186,
+ "assets": [
+  {
+   "file": "badge-bronze-sm.webp",
+   "path": "assets/art/badges/badge-bronze-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12922,
+   "variant": "small"
+  },
+  {
+   "file": "badge-bronze.webp",
+   "path": "assets/art/badges/badge-bronze.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 113956,
+   "variant": "main"
+  },
+  {
+   "file": "badge-common-book-sm.webp",
+   "path": "assets/art/badges/badge-common-book-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 9760,
+   "variant": "small"
+  },
+  {
+   "file": "badge-common-book.webp",
+   "path": "assets/art/badges/badge-common-book.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 88558,
+   "variant": "main"
+  },
+  {
+   "file": "badge-epic-potion-sm.webp",
+   "path": "assets/art/badges/badge-epic-potion-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 15632,
+   "variant": "small"
+  },
+  {
+   "file": "badge-epic-potion.webp",
+   "path": "assets/art/badges/badge-epic-potion.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 148324,
+   "variant": "main"
+  },
+  {
+   "file": "badge-gold-sm.webp",
+   "path": "assets/art/badges/badge-gold-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14060,
+   "variant": "small"
+  },
+  {
+   "file": "badge-gold.webp",
+   "path": "assets/art/badges/badge-gold.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 140466,
+   "variant": "main"
+  },
+  {
+   "file": "badge-legendary-crown-sm.webp",
+   "path": "assets/art/badges/badge-legendary-crown-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 15448,
+   "variant": "small"
+  },
+  {
+   "file": "badge-legendary-crown.webp",
+   "path": "assets/art/badges/badge-legendary-crown.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 144504,
+   "variant": "main"
+  },
+  {
+   "file": "badge-rare-key-sm.webp",
+   "path": "assets/art/badges/badge-rare-key-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14832,
+   "variant": "small"
+  },
+  {
+   "file": "badge-rare-key.webp",
+   "path": "assets/art/badges/badge-rare-key.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 141904,
+   "variant": "main"
+  },
+  {
+   "file": "badge-rare-sm.webp",
+   "path": "assets/art/badges/badge-rare-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14020,
+   "variant": "small"
+  },
+  {
+   "file": "badge-rare.webp",
+   "path": "assets/art/badges/badge-rare.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 115322,
+   "variant": "main"
+  },
+  {
+   "file": "badge-silver-sm.webp",
+   "path": "assets/art/badges/badge-silver-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14092,
+   "variant": "small"
+  },
+  {
+   "file": "badge-silver.webp",
+   "path": "assets/art/badges/badge-silver.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 124394,
+   "variant": "main"
+  },
+  {
+   "file": "badge-streak-sm.webp",
+   "path": "assets/art/badges/badge-streak-sm.webp",
+   "group": "badges",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 9690,
+   "variant": "small"
+  },
+  {
+   "file": "badge-streak.webp",
+   "path": "assets/art/badges/badge-streak.webp",
+   "group": "badges",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 84674,
+   "variant": "main"
+  },
+  {
+   "file": "banner-parchment-ribbon.webp",
+   "path": "assets/art/decor/banner-parchment-ribbon.webp",
+   "group": "decor",
+   "width": 1152,
+   "height": 384,
+   "alpha": true,
+   "bytes": 66960,
+   "variant": "main"
+  },
+  {
+   "file": "decor-botanical-sprig.webp",
+   "path": "assets/art/decor/decor-botanical-sprig.webp",
+   "group": "decor",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 22736,
+   "variant": "main"
+  },
+  {
+   "file": "decor-flowers-small.webp",
+   "path": "assets/art/decor/decor-flowers-small.webp",
+   "group": "decor",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 17848,
+   "variant": "main"
+  },
+  {
+   "file": "decor-moon-crescent.webp",
+   "path": "assets/art/decor/decor-moon-crescent.webp",
+   "group": "decor",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 16624,
+   "variant": "main"
+  },
+  {
+   "file": "decor-stars-sparkles.webp",
+   "path": "assets/art/decor/decor-stars-sparkles.webp",
+   "group": "decor",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 53618,
+   "variant": "main"
+  },
+  {
+   "file": "label-parchment-small.webp",
+   "path": "assets/art/decor/label-parchment-small.webp",
+   "group": "decor",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 15908,
+   "variant": "main"
+  },
+  {
+   "file": "ornament-book-small.webp",
+   "path": "assets/art/decor/ornament-book-small.webp",
+   "group": "decor",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 13346,
+   "variant": "main"
+  },
+  {
+   "file": "ornament-corner-gold.webp",
+   "path": "assets/art/decor/ornament-corner-gold.webp",
+   "group": "decor",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 53632,
+   "variant": "main"
+  },
+  {
+   "file": "ornament-divider-floral.webp",
+   "path": "assets/art/decor/ornament-divider-floral.webp",
+   "group": "decor",
+   "width": 1408,
+   "height": 176,
+   "alpha": true,
+   "bytes": 77694,
+   "variant": "main"
+  },
+  {
+   "file": "ornament-divider-horizontal.webp",
+   "path": "assets/art/decor/ornament-divider-horizontal.webp",
+   "group": "decor",
+   "width": 1408,
+   "height": 176,
+   "alpha": true,
+   "bytes": 72498,
+   "variant": "main"
+  },
+  {
+   "file": "ornament-frame-full.webp",
+   "path": "assets/art/decor/ornament-frame-full.webp",
+   "group": "decor",
+   "width": 1024,
+   "height": 1024,
+   "alpha": true,
+   "bytes": 99062,
+   "variant": "main"
+  },
+  {
+   "file": "game-arrange-story-sm.webp",
+   "path": "assets/art/games/game-arrange-story-sm.webp",
+   "group": "games",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 53056,
+   "variant": "small"
+  },
+  {
+   "file": "game-arrange-story.webp",
+   "path": "assets/art/games/game-arrange-story.webp",
+   "group": "games",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 171930,
+   "variant": "main"
+  },
+  {
+   "file": "game-classic-quiz-sm.webp",
+   "path": "assets/art/games/game-classic-quiz-sm.webp",
+   "group": "games",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 51954,
+   "variant": "small"
+  },
+  {
+   "file": "game-classic-quiz.webp",
+   "path": "assets/art/games/game-classic-quiz.webp",
+   "group": "games",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 164356,
+   "variant": "main"
+  },
+  {
+   "file": "game-daily-challenge-sm.webp",
+   "path": "assets/art/games/game-daily-challenge-sm.webp",
+   "group": "games",
+   "width": 640,
+   "height": 480,
+   "alpha": false,
+   "bytes": 59396,
+   "variant": "small"
+  },
+  {
+   "file": "game-daily-challenge.webp",
+   "path": "assets/art/games/game-daily-challenge.webp",
+   "group": "games",
+   "width": 1200,
+   "height": 900,
+   "alpha": false,
+   "bytes": 181636,
+   "variant": "main"
+  },
+  {
+   "file": "game-guess-clues-sm.webp",
+   "path": "assets/art/games/game-guess-clues-sm.webp",
+   "group": "games",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 55640,
+   "variant": "small"
+  },
+  {
+   "file": "game-guess-clues.webp",
+   "path": "assets/art/games/game-guess-clues.webp",
+   "group": "games",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 182050,
+   "variant": "main"
+  },
+  {
+   "file": "game-image-reveal-sm.webp",
+   "path": "assets/art/games/game-image-reveal-sm.webp",
+   "group": "games",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 49950,
+   "variant": "small"
+  },
+  {
+   "file": "game-image-reveal.webp",
+   "path": "assets/art/games/game-image-reveal.webp",
+   "group": "games",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 161298,
+   "variant": "main"
+  },
+  {
+   "file": "game-random-challenge-sm.webp",
+   "path": "assets/art/games/game-random-challenge-sm.webp",
+   "group": "games",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 48560,
+   "variant": "small"
+  },
+  {
+   "file": "game-random-challenge.webp",
+   "path": "assets/art/games/game-random-challenge.webp",
+   "group": "games",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 150904,
+   "variant": "main"
+  },
+  {
+   "file": "game-review-mistakes-sm.webp",
+   "path": "assets/art/games/game-review-mistakes-sm.webp",
+   "group": "games",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 53010,
+   "variant": "small"
+  },
+  {
+   "file": "game-review-mistakes.webp",
+   "path": "assets/art/games/game-review-mistakes.webp",
+   "group": "games",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 164726,
+   "variant": "main"
+  },
+  {
+   "file": "game-truth-or-lie-sm.webp",
+   "path": "assets/art/games/game-truth-or-lie-sm.webp",
+   "group": "games",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 50134,
+   "variant": "small"
+  },
+  {
+   "file": "game-truth-or-lie.webp",
+   "path": "assets/art/games/game-truth-or-lie.webp",
+   "group": "games",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 159112,
+   "variant": "main"
+  },
+  {
+   "file": "hero-atlas-sm.webp",
+   "path": "assets/art/hero/hero-atlas-sm.webp",
+   "group": "hero",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 36994,
+   "variant": "small"
+  },
+  {
+   "file": "hero-atlas.webp",
+   "path": "assets/art/hero/hero-atlas.webp",
+   "group": "hero",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 121060,
+   "variant": "main"
+  },
+  {
+   "file": "hero-characters-sm.webp",
+   "path": "assets/art/hero/hero-characters-sm.webp",
+   "group": "hero",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 34874,
+   "variant": "small"
+  },
+  {
+   "file": "hero-characters.webp",
+   "path": "assets/art/hero/hero-characters.webp",
+   "group": "hero",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 109112,
+   "variant": "main"
+  },
+  {
+   "file": "hero-collections-sm.webp",
+   "path": "assets/art/hero/hero-collections-sm.webp",
+   "group": "hero",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 51554,
+   "variant": "small"
+  },
+  {
+   "file": "hero-collections.webp",
+   "path": "assets/art/hero/hero-collections.webp",
+   "group": "hero",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 160018,
+   "variant": "main"
+  },
+  {
+   "file": "hero-mistakes-sm.webp",
+   "path": "assets/art/hero/hero-mistakes-sm.webp",
+   "group": "hero",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 44868,
+   "variant": "small"
+  },
+  {
+   "file": "hero-mistakes.webp",
+   "path": "assets/art/hero/hero-mistakes.webp",
+   "group": "hero",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 143366,
+   "variant": "main"
+  },
+  {
+   "file": "hero-my-collection-sm.webp",
+   "path": "assets/art/hero/hero-my-collection-sm.webp",
+   "group": "hero",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 38494,
+   "variant": "small"
+  },
+  {
+   "file": "hero-my-collection.webp",
+   "path": "assets/art/hero/hero-my-collection.webp",
+   "group": "hero",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 123812,
+   "variant": "main"
+  },
+  {
+   "file": "hero-reveal-sm.webp",
+   "path": "assets/art/hero/hero-reveal-sm.webp",
+   "group": "hero",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 33432,
+   "variant": "small"
+  },
+  {
+   "file": "hero-reveal.webp",
+   "path": "assets/art/hero/hero-reveal.webp",
+   "group": "hero",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 104106,
+   "variant": "main"
+  },
+  {
+   "file": "hero-storybook-world-sm.webp",
+   "path": "assets/art/hero/hero-storybook-world-sm.webp",
+   "group": "hero",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 30324,
+   "variant": "small"
+  },
+  {
+   "file": "hero-storybook-world.webp",
+   "path": "assets/art/hero/hero-storybook-world.webp",
+   "group": "hero",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 108020,
+   "variant": "main"
+  },
+  {
+   "file": "icon-achievements-sm.webp",
+   "path": "assets/art/icons/icon-achievements-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11572,
+   "variant": "small"
+  },
+  {
+   "file": "icon-achievements.webp",
+   "path": "assets/art/icons/icon-achievements.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 56984,
+   "variant": "main"
+  },
+  {
+   "file": "icon-actors-sm.webp",
+   "path": "assets/art/icons/icon-actors-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12920,
+   "variant": "small"
+  },
+  {
+   "file": "icon-actors.webp",
+   "path": "assets/art/icons/icon-actors.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 63750,
+   "variant": "main"
+  },
+  {
+   "file": "icon-african-traditions-sm.webp",
+   "path": "assets/art/icons/icon-african-traditions-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13458,
+   "variant": "small"
+  },
+  {
+   "file": "icon-african-traditions.webp",
+   "path": "assets/art/icons/icon-african-traditions.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 75684,
+   "variant": "main"
+  },
+  {
+   "file": "icon-american-traditions-sm.webp",
+   "path": "assets/art/icons/icon-american-traditions-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14088,
+   "variant": "small"
+  },
+  {
+   "file": "icon-american-traditions.webp",
+   "path": "assets/art/icons/icon-american-traditions.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 77536,
+   "variant": "main"
+  },
+  {
+   "file": "icon-anagrams-sm.webp",
+   "path": "assets/art/icons/icon-anagrams-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12680,
+   "variant": "small"
+  },
+  {
+   "file": "icon-anagrams.webp",
+   "path": "assets/art/icons/icon-anagrams.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 64564,
+   "variant": "main"
+  },
+  {
+   "file": "icon-animation-sm.webp",
+   "path": "assets/art/icons/icon-animation-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12322,
+   "variant": "small"
+  },
+  {
+   "file": "icon-animation.webp",
+   "path": "assets/art/icons/icon-animation.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 60628,
+   "variant": "main"
+  },
+  {
+   "file": "icon-asian-mythology-sm.webp",
+   "path": "assets/art/icons/icon-asian-mythology-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14442,
+   "variant": "small"
+  },
+  {
+   "file": "icon-asian-mythology.webp",
+   "path": "assets/art/icons/icon-asian-mythology.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 81054,
+   "variant": "main"
+  },
+  {
+   "file": "icon-awards-sm.webp",
+   "path": "assets/art/icons/icon-awards-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13376,
+   "variant": "small"
+  },
+  {
+   "file": "icon-awards.webp",
+   "path": "assets/art/icons/icon-awards.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 64974,
+   "variant": "main"
+  },
+  {
+   "file": "icon-book-wreath-sm.webp",
+   "path": "assets/art/icons/icon-book-wreath-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14060,
+   "variant": "small"
+  },
+  {
+   "file": "icon-book-wreath.webp",
+   "path": "assets/art/icons/icon-book-wreath.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 73994,
+   "variant": "main"
+  },
+  {
+   "file": "icon-castles-places-sm.webp",
+   "path": "assets/art/icons/icon-castles-places-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13122,
+   "variant": "small"
+  },
+  {
+   "file": "icon-castles-places.webp",
+   "path": "assets/art/icons/icon-castles-places.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 73766,
+   "variant": "main"
+  },
+  {
+   "file": "icon-creation-myths-sm.webp",
+   "path": "assets/art/icons/icon-creation-myths-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14268,
+   "variant": "small"
+  },
+  {
+   "file": "icon-creation-myths.webp",
+   "path": "assets/art/icons/icon-creation-myths.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 77112,
+   "variant": "main"
+  },
+  {
+   "file": "icon-czech-fairy-tales-sm.webp",
+   "path": "assets/art/icons/icon-czech-fairy-tales-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14092,
+   "variant": "small"
+  },
+  {
+   "file": "icon-czech-fairy-tales.webp",
+   "path": "assets/art/icons/icon-czech-fairy-tales.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 79944,
+   "variant": "main"
+  },
+  {
+   "file": "icon-dark-tales-sm.webp",
+   "path": "assets/art/icons/icon-dark-tales-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12254,
+   "variant": "small"
+  },
+  {
+   "file": "icon-dark-tales.webp",
+   "path": "assets/art/icons/icon-dark-tales.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 66862,
+   "variant": "main"
+  },
+  {
+   "file": "icon-difficulty-sm.webp",
+   "path": "assets/art/icons/icon-difficulty-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12424,
+   "variant": "small"
+  },
+  {
+   "file": "icon-difficulty.webp",
+   "path": "assets/art/icons/icon-difficulty.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 57888,
+   "variant": "main"
+  },
+  {
+   "file": "icon-dragons-sm.webp",
+   "path": "assets/art/icons/icon-dragons-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13276,
+   "variant": "small"
+  },
+  {
+   "file": "icon-dragons.webp",
+   "path": "assets/art/icons/icon-dragons.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 68524,
+   "variant": "main"
+  },
+  {
+   "file": "icon-egyptian-mythology-sm.webp",
+   "path": "assets/art/icons/icon-egyptian-mythology-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13726,
+   "variant": "small"
+  },
+  {
+   "file": "icon-egyptian-mythology.webp",
+   "path": "assets/art/icons/icon-egyptian-mythology.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 73848,
+   "variant": "main"
+  },
+  {
+   "file": "icon-emojis-sm.webp",
+   "path": "assets/art/icons/icon-emojis-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 10836,
+   "variant": "small"
+  },
+  {
+   "file": "icon-emojis.webp",
+   "path": "assets/art/icons/icon-emojis.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 51060,
+   "variant": "main"
+  },
+  {
+   "file": "icon-era-sm.webp",
+   "path": "assets/art/icons/icon-era-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12720,
+   "variant": "small"
+  },
+  {
+   "file": "icon-era.webp",
+   "path": "assets/art/icons/icon-era.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 63918,
+   "variant": "main"
+  },
+  {
+   "file": "icon-european-fairy-tales-sm.webp",
+   "path": "assets/art/icons/icon-european-fairy-tales-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14120,
+   "variant": "small"
+  },
+  {
+   "file": "icon-european-fairy-tales.webp",
+   "path": "assets/art/icons/icon-european-fairy-tales.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 70342,
+   "variant": "main"
+  },
+  {
+   "file": "icon-evening-tales-sm.webp",
+   "path": "assets/art/icons/icon-evening-tales-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11854,
+   "variant": "small"
+  },
+  {
+   "file": "icon-evening-tales.webp",
+   "path": "assets/art/icons/icon-evening-tales.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 60104,
+   "variant": "main"
+  },
+  {
+   "file": "icon-excerpts-sm.webp",
+   "path": "assets/art/icons/icon-excerpts-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 10462,
+   "variant": "small"
+  },
+  {
+   "file": "icon-excerpts.webp",
+   "path": "assets/art/icons/icon-excerpts.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 50454,
+   "variant": "main"
+  },
+  {
+   "file": "icon-fairy-tale-animals-sm.webp",
+   "path": "assets/art/icons/icon-fairy-tale-animals-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13496,
+   "variant": "small"
+  },
+  {
+   "file": "icon-fairy-tale-animals.webp",
+   "path": "assets/art/icons/icon-fairy-tale-animals.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 73440,
+   "variant": "main"
+  },
+  {
+   "file": "icon-fairy-tale-heroes-sm.webp",
+   "path": "assets/art/icons/icon-fairy-tale-heroes-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11536,
+   "variant": "small"
+  },
+  {
+   "file": "icon-fairy-tale-heroes.webp",
+   "path": "assets/art/icons/icon-fairy-tale-heroes.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 57394,
+   "variant": "main"
+  },
+  {
+   "file": "icon-films-sm.webp",
+   "path": "assets/art/icons/icon-films-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12996,
+   "variant": "small"
+  },
+  {
+   "file": "icon-films.webp",
+   "path": "assets/art/icons/icon-films.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 64292,
+   "variant": "main"
+  },
+  {
+   "file": "icon-folk-tales-sm.webp",
+   "path": "assets/art/icons/icon-folk-tales-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12412,
+   "variant": "small"
+  },
+  {
+   "file": "icon-folk-tales.webp",
+   "path": "assets/art/icons/icon-folk-tales.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 62492,
+   "variant": "main"
+  },
+  {
+   "file": "icon-gods-goddesses-sm.webp",
+   "path": "assets/art/icons/icon-gods-goddesses-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14498,
+   "variant": "small"
+  },
+  {
+   "file": "icon-gods-goddesses.webp",
+   "path": "assets/art/icons/icon-gods-goddesses.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 76184,
+   "variant": "main"
+  },
+  {
+   "file": "icon-greek-mythology-sm.webp",
+   "path": "assets/art/icons/icon-greek-mythology-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13580,
+   "variant": "small"
+  },
+  {
+   "file": "icon-greek-mythology.webp",
+   "path": "assets/art/icons/icon-greek-mythology.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 71618,
+   "variant": "main"
+  },
+  {
+   "file": "icon-heroic-epics-sm.webp",
+   "path": "assets/art/icons/icon-heroic-epics-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12578,
+   "variant": "small"
+  },
+  {
+   "file": "icon-heroic-epics.webp",
+   "path": "assets/art/icons/icon-heroic-epics.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 66232,
+   "variant": "main"
+  },
+  {
+   "file": "icon-magic-items-sm.webp",
+   "path": "assets/art/icons/icon-magic-items-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13534,
+   "variant": "small"
+  },
+  {
+   "file": "icon-magic-items.webp",
+   "path": "assets/art/icons/icon-magic-items.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 74194,
+   "variant": "main"
+  },
+  {
+   "file": "icon-mistake-practice-sm.webp",
+   "path": "assets/art/icons/icon-mistake-practice-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11212,
+   "variant": "small"
+  },
+  {
+   "file": "icon-mistake-practice.webp",
+   "path": "assets/art/icons/icon-mistake-practice.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 56402,
+   "variant": "main"
+  },
+  {
+   "file": "icon-mix-sm.webp",
+   "path": "assets/art/icons/icon-mix-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14096,
+   "variant": "small"
+  },
+  {
+   "file": "icon-mix.webp",
+   "path": "assets/art/icons/icon-mix.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 68528,
+   "variant": "main"
+  },
+  {
+   "file": "icon-norse-mythology-sm.webp",
+   "path": "assets/art/icons/icon-norse-mythology-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14224,
+   "variant": "small"
+  },
+  {
+   "file": "icon-norse-mythology.webp",
+   "path": "assets/art/icons/icon-norse-mythology.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 80990,
+   "variant": "main"
+  },
+  {
+   "file": "icon-oceania-traditions-sm.webp",
+   "path": "assets/art/icons/icon-oceania-traditions-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14092,
+   "variant": "small"
+  },
+  {
+   "file": "icon-oceania-traditions.webp",
+   "path": "assets/art/icons/icon-oceania-traditions.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 79062,
+   "variant": "main"
+  },
+  {
+   "file": "icon-place-sm.webp",
+   "path": "assets/art/icons/icon-place-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11902,
+   "variant": "small"
+  },
+  {
+   "file": "icon-place.webp",
+   "path": "assets/art/icons/icon-place.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 57644,
+   "variant": "main"
+  },
+  {
+   "file": "icon-princes-kings-sm.webp",
+   "path": "assets/art/icons/icon-princes-kings-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11554,
+   "variant": "small"
+  },
+  {
+   "file": "icon-princes-kings.webp",
+   "path": "assets/art/icons/icon-princes-kings.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 56866,
+   "variant": "main"
+  },
+  {
+   "file": "icon-princesses-sm.webp",
+   "path": "assets/art/icons/icon-princesses-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12420,
+   "variant": "small"
+  },
+  {
+   "file": "icon-princesses.webp",
+   "path": "assets/art/icons/icon-princesses.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 68682,
+   "variant": "main"
+  },
+  {
+   "file": "icon-quotes-sm.webp",
+   "path": "assets/art/icons/icon-quotes-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 10488,
+   "variant": "small"
+  },
+  {
+   "file": "icon-quotes.webp",
+   "path": "assets/art/icons/icon-quotes.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 47290,
+   "variant": "main"
+  },
+  {
+   "file": "icon-random-sm.webp",
+   "path": "assets/art/icons/icon-random-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12026,
+   "variant": "small"
+  },
+  {
+   "file": "icon-random.webp",
+   "path": "assets/art/icons/icon-random.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 56210,
+   "variant": "main"
+  },
+  {
+   "file": "icon-roman-mythology-sm.webp",
+   "path": "assets/art/icons/icon-roman-mythology-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12318,
+   "variant": "small"
+  },
+  {
+   "file": "icon-roman-mythology.webp",
+   "path": "assets/art/icons/icon-roman-mythology.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 60872,
+   "variant": "main"
+  },
+  {
+   "file": "icon-scenes-sm.webp",
+   "path": "assets/art/icons/icon-scenes-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12410,
+   "variant": "small"
+  },
+  {
+   "file": "icon-scenes.webp",
+   "path": "assets/art/icons/icon-scenes.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 67716,
+   "variant": "main"
+  },
+  {
+   "file": "icon-slavic-mythology-sm.webp",
+   "path": "assets/art/icons/icon-slavic-mythology-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13724,
+   "variant": "small"
+  },
+  {
+   "file": "icon-slavic-mythology.webp",
+   "path": "assets/art/icons/icon-slavic-mythology.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 78776,
+   "variant": "main"
+  },
+  {
+   "file": "icon-songs-sm.webp",
+   "path": "assets/art/icons/icon-songs-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12840,
+   "variant": "small"
+  },
+  {
+   "file": "icon-songs.webp",
+   "path": "assets/art/icons/icon-songs.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 64714,
+   "variant": "main"
+  },
+  {
+   "file": "icon-witches-wizards-sm.webp",
+   "path": "assets/art/icons/icon-witches-wizards-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11960,
+   "variant": "small"
+  },
+  {
+   "file": "icon-witches-wizards.webp",
+   "path": "assets/art/icons/icon-witches-wizards.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 59530,
+   "variant": "main"
+  },
+  {
+   "file": "icon-world-mythology-sm.webp",
+   "path": "assets/art/icons/icon-world-mythology-sm.webp",
+   "group": "icons",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14772,
+   "variant": "small"
+  },
+  {
+   "file": "icon-world-mythology.webp",
+   "path": "assets/art/icons/icon-world-mythology.webp",
+   "group": "icons",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 84172,
+   "variant": "main"
+  },
+  {
+   "file": "map-compass-sm.webp",
+   "path": "assets/art/map-symbols/map-compass-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11234,
+   "variant": "small"
+  },
+  {
+   "file": "map-compass.webp",
+   "path": "assets/art/map-symbols/map-compass.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 56250,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-character-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-character-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14624,
+   "variant": "small"
+  },
+  {
+   "file": "map-symbol-character.webp",
+   "path": "assets/art/map-symbols/map-symbol-character.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 64346,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-creature-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-creature-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14106,
+   "variant": "small"
+  },
+  {
+   "file": "map-symbol-creature.webp",
+   "path": "assets/art/map-symbols/map-symbol-creature.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 61662,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-crown-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-crown-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14294,
+   "variant": "small"
+  },
+  {
+   "file": "map-symbol-crown.webp",
+   "path": "assets/art/map-symbols/map-symbol-crown.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 60884,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-fairy-tale-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-fairy-tale-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12154,
+   "variant": "small"
+  },
+  {
+   "file": "map-symbol-fairy-tale.webp",
+   "path": "assets/art/map-symbols/map-symbol-fairy-tale.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 51854,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-film-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-film-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13752,
+   "variant": "small"
+  },
+  {
+   "file": "map-symbol-film.webp",
+   "path": "assets/art/map-symbols/map-symbol-film.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 56260,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-legend-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-legend-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11860,
+   "variant": "small"
+  },
+  {
+   "file": "map-symbol-legend.webp",
+   "path": "assets/art/map-symbols/map-symbol-legend.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 48082,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-myth-sm.webp",
+   "path": "assets/art/map-symbols/map-symbol-myth-sm.webp",
+   "group": "map-symbols",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13184,
+   "variant": "small"
+  },
+  {
+   "file": "map-symbol-myth.webp",
+   "path": "assets/art/map-symbols/map-symbol-myth.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 54648,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-sword.webp",
+   "path": "assets/art/map-symbols/map-symbol-sword.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 43944,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-temple.webp",
+   "path": "assets/art/map-symbols/map-symbol-temple.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 62562,
+   "variant": "main"
+  },
+  {
+   "file": "map-symbol-tree.webp",
+   "path": "assets/art/map-symbols/map-symbol-tree.webp",
+   "group": "map-symbols",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 66642,
+   "variant": "main"
+  },
+  {
+   "file": "result-achievement-sm.webp",
+   "path": "assets/art/results/result-achievement-sm.webp",
+   "group": "results",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 49382,
+   "variant": "small"
+  },
+  {
+   "file": "result-achievement.webp",
+   "path": "assets/art/results/result-achievement.webp",
+   "group": "results",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 149020,
+   "variant": "main"
+  },
+  {
+   "file": "result-collection-complete-sm.webp",
+   "path": "assets/art/results/result-collection-complete-sm.webp",
+   "group": "results",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13328,
+   "variant": "small"
+  },
+  {
+   "file": "result-collection-complete.webp",
+   "path": "assets/art/results/result-collection-complete.webp",
+   "group": "results",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 130220,
+   "variant": "main"
+  },
+  {
+   "file": "result-new-badge-sm.webp",
+   "path": "assets/art/results/result-new-badge-sm.webp",
+   "group": "results",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13124,
+   "variant": "small"
+  },
+  {
+   "file": "result-new-badge.webp",
+   "path": "assets/art/results/result-new-badge.webp",
+   "group": "results",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 114010,
+   "variant": "main"
+  },
+  {
+   "file": "result-new-story-sm.webp",
+   "path": "assets/art/results/result-new-story-sm.webp",
+   "group": "results",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 13302,
+   "variant": "small"
+  },
+  {
+   "file": "result-new-story.webp",
+   "path": "assets/art/results/result-new-story.webp",
+   "group": "results",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 106228,
+   "variant": "main"
+  },
+  {
+   "file": "result-personal-record-sm.webp",
+   "path": "assets/art/results/result-personal-record-sm.webp",
+   "group": "results",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 14728,
+   "variant": "small"
+  },
+  {
+   "file": "result-personal-record.webp",
+   "path": "assets/art/results/result-personal-record.webp",
+   "group": "results",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 122356,
+   "variant": "main"
+  },
+  {
+   "file": "result-return-to-game-sm.webp",
+   "path": "assets/art/results/result-return-to-game-sm.webp",
+   "group": "results",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 44030,
+   "variant": "small"
+  },
+  {
+   "file": "result-return-to-game.webp",
+   "path": "assets/art/results/result-return-to-game.webp",
+   "group": "results",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 133110,
+   "variant": "main"
+  },
+  {
+   "file": "result-success-sm.webp",
+   "path": "assets/art/results/result-success-sm.webp",
+   "group": "results",
+   "width": 640,
+   "height": 360,
+   "alpha": false,
+   "bytes": 35104,
+   "variant": "small"
+  },
+  {
+   "file": "result-success.webp",
+   "path": "assets/art/results/result-success.webp",
+   "group": "results",
+   "width": 1200,
+   "height": 675,
+   "alpha": false,
+   "bytes": 105222,
+   "variant": "main"
+  },
+  {
+   "file": "result-victory.webp",
+   "path": "assets/art/results/result-victory.webp",
+   "group": "results",
+   "width": 768,
+   "height": 768,
+   "alpha": true,
+   "bytes": 115084,
+   "variant": "main"
+  },
+  {
+   "file": "seal-correct-sm.webp",
+   "path": "assets/art/seals/seal-correct-sm.webp",
+   "group": "seals",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 12632,
+   "variant": "small"
+  },
+  {
+   "file": "seal-correct.webp",
+   "path": "assets/art/seals/seal-correct.webp",
+   "group": "seals",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 54946,
+   "variant": "main"
+  },
+  {
+   "file": "seal-incorrect-sm.webp",
+   "path": "assets/art/seals/seal-incorrect-sm.webp",
+   "group": "seals",
+   "width": 192,
+   "height": 192,
+   "alpha": true,
+   "bytes": 11466,
+   "variant": "small"
+  },
+  {
+   "file": "seal-incorrect.webp",
+   "path": "assets/art/seals/seal-incorrect.webp",
+   "group": "seals",
+   "width": 512,
+   "height": 512,
+   "alpha": true,
+   "bytes": 50150,
+   "variant": "main"
+  },
+  {
+   "file": "parchment-texture-seamless.webp",
+   "path": "assets/art/textures/parchment-texture-seamless.webp",
+   "group": "textures",
+   "width": 1024,
+   "height": 1024,
+   "alpha": false,
+   "bytes": 11698,
+   "variant": "main"
+  }
+ ]
+}

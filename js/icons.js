@@ -35,7 +35,7 @@ const ICON_ART = {
   "kind-postava": "icons/icon-fairy-tale-heroes", "kind-bytost": "icons/icon-dragons", "kind-predmet": "icons/icon-magic-items", "kind-misto": "icons/icon-castles-places", "kind-autor": "badges/badge-gold",
   "col-bytosti": "icons/icon-dragons", "col-carodejove": "icons/icon-witches-wizards", "col-bohove": "icons/icon-gods-goddesses", "col-hrdinove": "icons/icon-fairy-tale-heroes", "col-predmety": "icons/icon-magic-items",
   "col-promeny": "icons/icon-european-fairy-tales", "col-zvirata": "icons/icon-fairy-tale-animals", "col-odvaha": "icons/icon-heroic-epics", "col-chytrost": "icons/icon-folk-tales", "col-vznik": "icons/icon-creation-myths",
-  "col-strasidelne": "icons/icon-dark-tales", "col-film": "icons/icon-films", "col-dvojice": "icons/icon-czech-fairy-tales", "col-cesty": "map-symbols/map-compass", "col-pratelstvi": "icons/icon-evening-tales", "col-zvireci_hrdinove": "icons/icon-animation",
+  "col-strasidelne": "icons/icon-dark-tales", "col-film": "icons/icon-films", "col-dvojice": "icons/icon-siblings-pairs", "col-cesty": "map-symbols/map-compass", "col-pratelstvi": "icons/icon-friendship-help", "col-zvireci_hrdinove": "icons/icon-animation",
   kostka: "icons/icon-random", chyby: "icons/icon-mistake-practice", pohar: "icons/icon-achievements", denni: "badges/badge-streak",
 };
 Object.assign(ICON_ART, {

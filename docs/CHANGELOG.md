@@ -70,3 +70,7 @@
 ## Krok 6 – obrázky z Wikimedia Commons v Atlasu
 - 25 položek má obrázek (volné dílo, CC0, CC BY, CC BY-SA) s řádkem „Obrázek: dílo, autor, licence“ v detailu; ostatní zůstávají s ilustrovaným symbolem.
 - Nové: `js/atlas-img.js`, `assets/atlas/`, `docs/ATLAS_IMAGES.md`, `tools/atlas-seznam.json`, workflow `obrazky-atlas.yml`; cache `pohadky-v10`.
+
+## Krok 7 – vlastní ilustrace postav a sbírek
+- Atlas: vlastní medailony pro Sněhurku, Anansiho, Nü-wu, Manco Cápaca, Kitsune, Duhového hada, Curupiru a Krakonoše (Ilustrace: Pohádkový kvíz). Chybí Māui; Curupira má zatím obrácená chodidla jen v textu.
+- Sbírky „Sourozenci a dvojice“ a „Přátelství a pomoc“ mají vlastní ikony; cache `pohadky-v11`.

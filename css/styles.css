@@ -332,3 +332,4 @@ button.answer:not(:disabled):hover { border-color: var(--gold); background: var(
 .atlas-pic{margin:0 0 14px;text-align:center}
 .atlas-pic img{max-width:100%;height:auto;max-height:420px;border-radius:14px;border:2px solid var(--gold,#c9a24b);background:#fff}
 .atlas-pic figcaption{font-size:.78rem;color:var(--muted,#6b5b4b);margin-top:6px;overflow-wrap:anywhere}
+.atlas-pic.own img{border:0;background:transparent;border-radius:0;max-height:360px}

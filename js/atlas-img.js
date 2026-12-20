@@ -1,4 +1,4 @@
-// Obrázky do Atlasu z Wikimedia Commons (autor, licence a zdroj se zobrazují v detailu položky).
+// Obrázky do Atlasu: z Wikimedia Commons (autor, licence a zdroj se zobrazují v detailu) nebo vlastní ilustrace kvízu (own).
 window.ATLAS_IMG = {
  "karkulka": {
   "img": "assets/atlas/karkulka.webp",
@@ -249,5 +249,53 @@ window.ATLAS_IMG = {
   "license": "Public domain",
   "licenseUrl": "",
   "url": "https://commons.wikimedia.org/wiki/File:Elias_L%C3%B6nnrot_portrait.jpg"
+ },
+ "snehurka": {
+  "img": "assets/atlas/snehurka.webp",
+  "w": 720,
+  "h": 720,
+  "own": true
+ },
+ "anansi": {
+  "img": "assets/atlas/anansi.webp",
+  "w": 720,
+  "h": 720,
+  "own": true
+ },
+ "nuwa": {
+  "img": "assets/atlas/nuwa.webp",
+  "w": 720,
+  "h": 720,
+  "own": true
+ },
+ "manco": {
+  "img": "assets/atlas/manco.webp",
+  "w": 720,
+  "h": 720,
+  "own": true
+ },
+ "kitsune": {
+  "img": "assets/atlas/kitsune.webp",
+  "w": 720,
+  "h": 720,
+  "own": true
+ },
+ "duhovy-had": {
+  "img": "assets/atlas/duhovy-had.webp",
+  "w": 720,
+  "h": 720,
+  "own": true
+ },
+ "curupira": {
+  "img": "assets/atlas/curupira.webp",
+  "w": 720,
+  "h": 720,
+  "own": true
+ },
+ "krakonos": {
+  "img": "assets/atlas/krakonos.webp",
+  "w": 720,
+  "h": 720,
+  "own": true
  }
 };

@@ -22,9 +22,9 @@ function cardEl(entry, { locked = false } = {}) {
 function atlasPicture(entry) {
   const im = (window.ATLAS_IMG || {})[entry.id];
   if (!im) return el("p", { class: "art big-art" }, iconEl(`kind-${entry.kind}`, 128));
-  return el("figure", { class: "atlas-pic" },
+  return el("figure", { class: im.own ? "atlas-pic own" : "atlas-pic" },
     el("img", { src: im.img, width: im.w, height: im.h, alt: `${entry.name} – ilustrace nebo fotografie`, loading: "lazy" }),
-    el("figcaption", {}, "Obrázek: ", link(im.url, `${im.work}`), `, ${im.author}, `, im.licenseUrl ? link(im.licenseUrl, im.license) : im.license, " (Wikimedia Commons)."));
+    im.own ? el("figcaption", {}, "Ilustrace: Pohádkový kvíz.") : el("figcaption", {}, "Obrázek: ", link(im.url, `${im.work}`), `, ${im.author}, `, im.licenseUrl ? link(im.licenseUrl, im.license) : im.license, " (Wikimedia Commons)."));
 }
 
 function showEntry(entry) {

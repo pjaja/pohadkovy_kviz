@@ -252,6 +252,12 @@ window.ATLAS_IMG = {
   "h": 720,
   "own": true
  },
+ "maui": {
+  "img": "assets/atlas/maui.webp",
+  "w": 720,
+  "h": 720,
+  "own": true
+ },
  "nuwa": {
   "img": "assets/atlas/nuwa.webp",
   "w": 720,

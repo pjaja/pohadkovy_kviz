@@ -1,3 +1,7 @@
+# Opravy a doplňky – 2026-12-21/22
+- Medailony mají pevný čtverec 1 : 1 (`img.medallion`), obrázky v detailu Atlasu si drží poměr stran (`width:auto`, `object-fit:contain`).
+- Atlas: vlastní ilustrace pro Māuiho (`assets/atlas/maui.webp`, kánoe, kostěný háček a vylovený ostrov). Service worker v14.
+
 # 4.0 (rozpracováno, větev redesign-vizual) – 2026-12-18
 ## Krok 1: paleta a úvodní obrazovka
 - Nová paleta jako CSS proměnné (`:root` v `css/styles.css`): starozlatá `#d2b17a` místo původní oranžové zlaté, krémová a slonovinová, písková, hnědá; doplňkové barvy připravené (teal, mech, vínová, levandulová, růžová). Barvy stavů (správně/špatně) zůstávají čitelné.
